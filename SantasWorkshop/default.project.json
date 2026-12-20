@@ -1,0 +1,38 @@
+{
+  "name": "SantasWorkshopTycoon",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/ReplicatedStorage/Shared"
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/ServerScriptService/Server"
+      }
+    },
+    "ServerStorage": {
+      "Builders": {
+        "$path": "src/ServerStorage/Builders"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "src/StarterPlayer/StarterPlayerScripts/Client"
+        }
+      }
+    },
+    "Lighting": {
+      "$properties": {
+        "ClockTime": 17.6,
+        "Brightness": 2,
+        "GlobalShadows": true
+      }
+    },
+    "Workspace": {
+      "$properties": {}
+    }
+  }
+}
