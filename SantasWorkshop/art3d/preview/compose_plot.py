@@ -62,7 +62,21 @@ def load_sets():
 SCENE = None
 
 
-def place(name, pos, yaw=0.0, anchor=None, anchor_to=None, hide_parts=(), scale=1.0):
+def _srgb(c):
+    c = c / 255.0
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def anchor_world(name, pos, yaw, anchor):
+    """World (Roblox plot-local) position of a model anchor when placed at pos/yaw."""
+    a = MAN[name]["anchors"][anchor]
+    th = math.radians(yaw)
+    x = a[0] * math.cos(th) + a[2] * math.sin(th)
+    z = -a[0] * math.sin(th) + a[2] * math.cos(th)
+    return (pos[0] + x, pos[1] + a[1], pos[2] + z)
+
+
+def place(name, pos, yaw=0.0, anchor=None, anchor_to=None, hide_parts=(), scale=1.0, tints=None):
     """Place model `name` at plot-local Roblox pos with yaw (deg about up).
     If anchor is given, the model is moved so that anchor lands on anchor_to."""
     if name not in LIB:
@@ -75,11 +89,21 @@ def place(name, pos, yaw=0.0, anchor=None, anchor_to=None, hide_parts=(), scale=
         loc = r2b(anchor_to) - (rot.to_3x3() @ a_b)
     mat = Matrix.Translation(loc) @ rot @ Matrix.Scale(scale, 4)
     made = []
+    tint_of = {o["part"]: o.get("tint") for o in MAN[name]["objects"]}
     for src in LIB[name]:
         part = src.name.split("__", 1)[1].split(".")[0]
         if part in hide_parts:
             continue
         o = src.copy()
+        t = tint_of.get(part)
+        if tints and t in tints:
+            tmat = src.active_material.copy()
+            bsdf = tmat.node_tree.nodes.get("Principled BSDF")
+            if bsdf:
+                bsdf.inputs["Base Color"].default_value = (*[_srgb(c) for c in tints[t]], 1)
+            o.data = src.data.copy()
+            o.data.materials.clear()
+            o.data.materials.append(tmat)
         o.hide_render = False
         o.hide_viewport = False
         o.matrix_world = mat @ src.matrix_world
@@ -95,6 +119,15 @@ def arc_point(t, cx=0.0, cz=45.0, r=18.0):
     dx, dz = r * math.sin(th) * math.pi, -r * math.cos(th) * math.pi
     yaw = math.degrees(math.atan2(-dx, -dz))  # yaw so that -Z (front) points along travel
     return (x, z, yaw)
+
+
+BAY = [(204, 40, 48), (38, 140, 72), (52, 110, 200), (240, 186, 60)]
+GIFT_TINTS = [
+    {"Paper": (204, 40, 48), "Ribbon": (240, 186, 60), "Tag": (38, 140, 72)},
+    {"Paper": (38, 140, 72), "Ribbon": (248, 248, 250), "Tag": (204, 40, 48)},
+    {"Paper": (52, 110, 200), "Ribbon": (240, 186, 60), "Tag": (240, 186, 60)},
+    {"Paper": (128, 80, 180), "Ribbon": (248, 248, 250), "Tag": (52, 110, 200)},
+]
 
 
 def build_plot():
@@ -120,8 +153,8 @@ def build_plot():
         place("WallCorner", (x, 0, z))
     place("ElfDoor", (-50.2, 0, 10), 90)
     place("DoorFrame", (0, 0, -75))
-    place("BigDoorLeaf", (-20, 0, -75.6))
-    place("BigDoorLeaf", (20, 0, -75.6), 0)
+    place("BigDoorLeaf", (-20, 0, -75.6), 0, hide_parts=("Wreath", "Bow", "Berries"))
+    place("BigDoorLeaf", (20, 0, -75.6), 0, hide_parts=("Sign", "Snowflake"))
     # roof
     for z in range(-70, 75, 10):
         place("RoofSection", (0, 22, z))
@@ -130,14 +163,14 @@ def build_plot():
 
     # --- Dept 1: toy prep line
     place("Belt1Arc", (0, 0, 45))
-    place("ToyDropper", (-18, 0, 40), 0, anchor="Spout", anchor_to=(-18, 3.2, 45.5))
-    for name, t, side in (("TurnGate", 0.12, 3.4), ("DamageChecker", 0.35, 0), ("Repairer", 0.55, 4.2), ("MagicMaker", 0.75, 0)):
+    place("ToyDropper", (-18, 0, 45), -90)
+    for name, t in (("TurnGate", 0.12), ("DamageChecker", 0.35), ("Repairer", 0.55), ("MagicMaker", 0.75)):
         x, z, yaw = arc_point(t)
-        # offset outward from centre for side machines
-        dx, dz = x - 0, z - 45
-        L = math.hypot(dx, dz)
-        place(name, (x + dx / L * side, 0, z + dz / L * side), yaw)
-    place("EndChute", (18, 0, 43), 180, anchor="In", anchor_to=(18, 3.2, 44.5))
+        place(name, (x, 0, z), yaw)
+    place("EndChute", (18, 0, 43), 0, anchor="In", anchor_to=(18, 3.0, 45))
+    if "EndChute" in MAN and "SellBin" in MAN:
+        out = anchor_world("EndChute", (18, 0, 45 - MAN["EndChute"]["anchors"]["In"][2]), 0, "Out")
+        place("SellBin", (out[0], 0, out[2]), 0, anchor="In", anchor_to=(out[0], MAN["SellBin"]["anchors"]["In"][1], out[2]))
     place("Workbench", (-36, 0, 66), 180)
     place("ToyShelves", (-20, 0, 73), 180)
     place("ToyShelves", (20, 0, 73), 180)
@@ -146,16 +179,16 @@ def build_plot():
     toys = ["ToyTrain", "TeddyBear", "RockingHorse", "ToyRobot", "ToyPlane", "JackInTheBox"]
     for i, t in enumerate((0.05, 0.12, 0.22, 0.30, 0.42, 0.5, 0.62, 0.7, 0.82, 0.92)):
         x, z, yaw = arc_point(t)
-        place(toys[i % len(toys)], (x, 3.0, z), yaw + (90 if t <= 0.12 else 0))
+        place(toys[i % len(toys)], (x, 3.0, z), yaw + (90 if t <= 0.12 else 0), tints=GIFT_TINTS[i % 4])
 
     # --- Dept 2: wrapping
     place("Belt2Straight", (0, 0, 20))
-    place("WrapTable", (0, 0, 15.5))
+    place("WrapTable", (0, 0, 16), 0, anchor="Gift", anchor_to=(0, 3, 20))
     place("PaperRack", (-36, 0, 32), 180)
     place("RibbonWall", (36, 0, 34), 180)
     for i, x in enumerate((18, 12, 6, -6, -12, -18)):
         place(["ToyRobot", "ToyTrain", "TeddyBear"][i % 3] if x > 0 else ["GiftBox", "GiftBoxTall", "GiftBoxWide"][i % 3],
-              (x, 3.0, 20), 90)
+              (x, 3.0, 20), 90, tints=GIFT_TINTS[i % 4])
 
     # --- Dept 3: sorting
     place("Sorter", (0, 0, -10))
@@ -163,23 +196,31 @@ def build_plot():
 
     # --- Dept 4: loading
     for i, x in enumerate((-33, -11, 11, 33)):
-        place("LoadingBay", (x, 0, -30))
+        place("LoadingBay", (x, 0, -30), 0, tints={"Bay": BAY[i]})
         place("Sleigh", (x, 0, -40))
-        place("Sack%d" % (5 - i), (x, 0, -40), 0, anchor=None)
-        place("SleighShaft", (x, 0, -52))
-        for z in (-50, -58):
-            for dx in (-1.7, 1.7):
-                place("Reindeer", (x + dx, 0, z))
+        sp = anchor_world("Sleigh", (x, 0, -40), 0, "Sack")
+        place("Sack%d" % (5 - i), (sp[0], sp[1], sp[2]))
+        hitch = anchor_world("Sleigh", (x, 0, -40), 0, "Hitch")
+        back = MAN["SleighShaft"]["anchors"]["Back"]
+        shaft_pos = (hitch[0] - back[0], hitch[1] - back[1], hitch[2] - back[2])
+        place("SleighShaft", shaft_pos)
+        off = MAN["SleighShaft"]["extra"].get("PairOffsetX", 1.7)
+        for pr in ("Pair1", "Pair2"):
+            pc = anchor_world("SleighShaft", shaft_pos, 0, pr)
+            for dx in (-off, off):
+                place("Reindeer", (pc[0] + dx, 0, pc[2]), 0, tints={"Nose": (200, 30, 40)} if (i == 0 and pr == "Pair1") else None)
+        pile = anchor_world("LoadingBay", (x, 0, -30), 0, "Pile")
         for j in range(3):
-            place(["GiftBox", "GiftBoxWide", "GiftBoxTall"][j], (x - 2 + j * 2, 1.5, -30))
+            place(["GiftBox", "GiftBoxWide", "GiftBoxTall"][j], (pile[0] - 2.2 + j * 2.2, pile[1], pile[2]), 15 * j,
+                  tints={"Paper": BAY[i], "Ribbon": (250, 240, 220), "Tag": BAY[i]})
     place("HayBale", (-46, 0, -45), 90)
     place("HarnessRack", (46, 0, -45), -90)
     place("ChristmasTree", (-38, 0, -12))
 
     # elves at work
-    place("Elf", (-12.5, 0, 50), -120)
-    place("Elf", (0, 0, 12.5), 0)
-    place("Elf", (0, 0, -3), 180)
+    place("Elf", (-12.5, 0, 50), -120, tints={"Tunic": (38, 140, 72)})
+    place("Elf", (0, 0, 12.6), 180, tints={"Tunic": (52, 110, 200)})
+    place("Elf", (0, 0, -3), 180, tints={"Tunic": (240, 130, 40)})
 
     # --- outdoor
     for (x, z) in ((-62, -60), (-66, -20), (-60, 30), (-64, 70), (62, -55), (66, -10), (60, 40), (64, 74)):

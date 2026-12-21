@@ -12,13 +12,15 @@ local M: { [string]: any } = {
 			{ name = "BigDoorLeaf__Leaf", part = "Leaf", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.WoodPlanks, transparency = 0, collide = true, center = Vector3.new(0, 10, 0), size = Vector3.new(39.92, 19.8971, 0.9), hint = "box" },
 			{ name = "BigDoorLeaf__Frame", part = "Frame", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 10, -0.2261), size = Vector3.new(40, 20, 2.1522), hint = "box" },
 			{ name = "BigDoorLeaf__Iron", part = "Iron", seg = nil, tint = nil, color = Color3.fromRGB(60, 62, 74), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 9.9, -1.0268), size = Vector3.new(40.1, 14.9, 0.3936), hint = "box" },
-			{ name = "BigDoorLeaf__Wreath", part = "Wreath", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.0056, 14.5943, -1.3271), size = Vector3.new(7.4555, 7.2797, 1.1282), hint = "box" },
-			{ name = "BigDoorLeaf__Bow", part = "Bow", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(-0.0818, 11.3255, -1.9937), size = Vector3.new(4.1986, 3.0434, 0.9415), hint = "ball" },
-			{ name = "BigDoorLeaf__Berries", part = "Berries", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.1627, 14.4873, -1.95), size = Vector3.new(5.757, 5.8565, 0.4083), hint = "ball" },
+			{ name = "BigDoorLeaf__Wreath", part = "Wreath", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(-0.0056, 14.5943, -1.3271), size = Vector3.new(7.4555, 7.2797, 1.1282), hint = "box" },
+			{ name = "BigDoorLeaf__Bow", part = "Bow", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.Fabric, transparency = 0, collide = false, center = Vector3.new(-0.0818, 11.3255, -1.9937), size = Vector3.new(4.1986, 3.0434, 0.9415), hint = "ball" },
+			{ name = "BigDoorLeaf__Berries", part = "Berries", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(0.1627, 14.4873, -1.95), size = Vector3.new(5.757, 5.8565, 0.4083), hint = "ball" },
 			{ name = "BigDoorLeaf__Sign", part = "Sign", seg = nil, tint = nil, color = Color3.fromRGB(206, 160, 112), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 5.05, -1), size = Vector3.new(4.2, 4.2, 0.3), hint = "cyl:Z" },
 			{ name = "BigDoorLeaf__Snowflake", part = "Snowflake", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 5.05, -1.22), size = Vector3.new(2.8613, 3.2, 0.16), hint = "box" },
 		},
 		anchors = {
+			HingeL = Vector3.new(-20, 0, -0.75),
+			HingeR = Vector3.new(20, 0, -0.75),
 		},
 		extra = {
 
@@ -37,14 +39,14 @@ local M: { [string]: any } = {
 		tris = 5204,
 		objects = {
 			{ name = "DoorFrame__Frame", part = "Frame", seg = nil, tint = nil, color = Color3.fromRGB(110, 68, 40), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 12.55, 0), size = Vector3.new(89.0593, 19.7, 3), hint = "box" },
-			{ name = "DoorFrame__Stone", part = "Stone", seg = nil, tint = nil, color = Color3.fromRGB(150, 156, 168), material = Enum.Material.Slate, transparency = 0, collide = true, center = Vector3.new(0, 0.8, 0), size = Vector3.new(85, 1.6, 3.4), hint = "box" },
-			{ name = "DoorFrame__Stone2", part = "Stone2", seg = nil, tint = nil, color = Color3.fromRGB(200, 206, 214), material = Enum.Material.Slate, transparency = 0, collide = true, center = Vector3.new(0, 2.3, 0), size = Vector3.new(84.7, 1.4, 3.1), hint = "box" },
+			{ name = "DoorFrame__Stone", part = "Stone", seg = nil, tint = nil, color = Color3.fromRGB(150, 156, 168), material = Enum.Material.Slate, transparency = 0, collide = true, center = Vector3.new(0, 0.8, 0), size = Vector3.new(86, 1.6, 3.4), hint = "box" },
+			{ name = "DoorFrame__Stone2", part = "Stone2", seg = nil, tint = nil, color = Color3.fromRGB(200, 206, 214), material = Enum.Material.Slate, transparency = 0, collide = true, center = Vector3.new(0, 2.3, 0), size = Vector3.new(85.4, 1.4, 3.1), hint = "box" },
 			{ name = "DoorFrame__Snow", part = "Snow", seg = nil, tint = nil, color = Color3.fromRGB(236, 244, 255), material = Enum.Material.Snow, transparency = 0, collide = true, center = Vector3.new(0, 23.3603, -0.1592), size = Vector3.new(84.8532, 2.2807, 3.5683), hint = "ball" },
 			{ name = "DoorFrame__Sign", part = "Sign", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 22.3, -1.4), size = Vector3.new(34.9198, 3.4, 0.4), hint = "box" },
 			{ name = "DoorFrame__Trim", part = "Trim", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 22.3, -1.65), size = Vector3.new(35.26, 3.9, 0.32), hint = "box" },
-			{ name = "DoorFrame__Garland", part = "Garland", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.Grass, transparency = 0, collide = true, center = Vector3.new(0, 21.4126, -1.45), size = Vector3.new(82.3337, 4.0488, 0.72), hint = "box" },
-			{ name = "DoorFrame__Lights", part = "Lights", seg = nil, tint = nil, color = Color3.fromRGB(255, 214, 120), material = Enum.Material.Neon, transparency = 0, collide = false, center = Vector3.new(0, 19.8661, -1.85), size = Vector3.new(80.9436, 1.0894, 0.3743), hint = "ball" },
-			{ name = "DoorFrame__Bows", part = "Bows", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(0, 21.6825, -1.85), size = Vector3.new(83.5442, 2.005, 0.5444), hint = "ball" },
+			{ name = "DoorFrame__Garland", part = "Garland", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.Grass, transparency = 0, collide = false, center = Vector3.new(0, 22.0126, -1.45), size = Vector3.new(82.2552, 2.8488, 0.72), hint = "box" },
+			{ name = "DoorFrame__Lights", part = "Lights", seg = nil, tint = nil, color = Color3.fromRGB(255, 214, 120), material = Enum.Material.Neon, transparency = 0, collide = false, center = Vector3.new(0, 20.9447, -1.85), size = Vector3.new(80.9436, 0.9, 0.3743), hint = "ball" },
+			{ name = "DoorFrame__Bows", part = "Bows", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.Fabric, transparency = 0, collide = false, center = Vector3.new(0, 22.1075, -1.85), size = Vector3.new(83.5442, 1.155, 0.5444), hint = "ball" },
 		},
 		anchors = {
 			SignFace = Vector3.new(0, 22.3, -1.62),
@@ -59,14 +61,14 @@ local M: { [string]: any } = {
 	},
 	FloorPlanks = {
 		category = "building",
-		size = Vector3.new(10, 0.615, 10),
-		center = Vector3.new(0, -0.2925, 0),
+		size = Vector3.new(10, 0.625, 10),
+		center = Vector3.new(0, -0.2875, 0),
 		tris = 1872,
 		objects = {
 			{ name = "FloorPlanks__Base", part = "Base", seg = nil, tint = nil, color = Color3.fromRGB(110, 68, 40), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, -0.42, 0), size = Vector3.new(10, 0.36, 10), hint = "box" },
 			{ name = "FloorPlanks__Planks", part = "Planks", seg = nil, tint = nil, color = Color3.fromRGB(160, 104, 60), material = Enum.Material.WoodPlanks, transparency = 0, collide = true, center = Vector3.new(0, -0.1647, 0), size = Vector3.new(9.94, 0.3294, 10), hint = "box" },
 			{ name = "FloorPlanks__Planks2", part = "Planks2", seg = nil, tint = nil, color = Color3.fromRGB(176, 128, 84), material = Enum.Material.WoodPlanks, transparency = 0, collide = true, center = Vector3.new(-0.625, -0.1596, 0), size = Vector3.new(8.69, 0.3192, 10), hint = "box" },
-			{ name = "FloorPlanks__Nails", part = "Nails", seg = nil, tint = nil, color = Color3.fromRGB(60, 62, 74), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, -0.005, 0), size = Vector3.new(9.4712, 0.04, 9.54), hint = "cyl:Y" },
+			{ name = "FloorPlanks__Nails", part = "Nails", seg = nil, tint = nil, color = Color3.fromRGB(60, 62, 74), material = Enum.Material.Metal, transparency = 0, collide = false, center = Vector3.new(0, -0.01, 0), size = Vector3.new(9.4712, 0.07, 9.54), hint = "cyl:Y" },
 		},
 		anchors = {
 		},
@@ -104,8 +106,8 @@ local M: { [string]: any } = {
 		objects = {
 			{ name = "FloorStraw__Base", part = "Base", seg = nil, tint = nil, color = Color3.fromRGB(110, 68, 40), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, -0.42, 0), size = Vector3.new(10, 0.36, 10), hint = "box" },
 			{ name = "FloorStraw__Straw", part = "Straw", seg = nil, tint = nil, color = Color3.fromRGB(228, 196, 110), material = Enum.Material.Sand, transparency = 0, collide = true, center = Vector3.new(0, -0.08, 0), size = Vector3.new(10, 0.3739, 10), hint = "box" },
-			{ name = "FloorStraw__Stalks", part = "Stalks", seg = nil, tint = nil, color = Color3.fromRGB(228, 196, 110), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(-0.0765, 0.0518, 0.0197), size = Vector3.new(9.5447, 0.1994, 9.6611), hint = "box" },
-			{ name = "FloorStraw__Stalks2", part = "Stalks2", seg = nil, tint = nil, color = Color3.fromRGB(206, 160, 112), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(-0.0523, 0.0801, -0.0096), size = Vector3.new(9.307, 0.2187, 9.4113), hint = "box" },
+			{ name = "FloorStraw__Stalks", part = "Stalks", seg = nil, tint = nil, color = Color3.fromRGB(228, 196, 110), material = Enum.Material.Wood, transparency = 0, collide = false, center = Vector3.new(-0.0765, 0.0518, 0.0197), size = Vector3.new(9.5447, 0.1994, 9.6611), hint = "box" },
+			{ name = "FloorStraw__Stalks2", part = "Stalks2", seg = nil, tint = nil, color = Color3.fromRGB(206, 160, 112), material = Enum.Material.Wood, transparency = 0, collide = false, center = Vector3.new(-0.0523, 0.0801, -0.0096), size = Vector3.new(9.307, 0.2187, 9.4113), hint = "box" },
 		},
 		anchors = {
 		},
@@ -126,7 +128,7 @@ local M: { [string]: any } = {
 			{ name = "FloorTiles__TileRed", part = "TileRed", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.CeramicTiles, transparency = 0, collide = true, center = Vector3.new(0, -0.12, 0), size = Vector3.new(9.86, 0.24, 9.86), hint = "box" },
 			{ name = "FloorTiles__TileCream", part = "TileCream", seg = nil, tint = nil, color = Color3.fromRGB(250, 236, 210), material = Enum.Material.CeramicTiles, transparency = 0, collide = true, center = Vector3.new(0, -0.12, 0), size = Vector3.new(9.86, 0.24, 9.86), hint = "box" },
 			{ name = "FloorTiles__Grout", part = "Grout", seg = nil, tint = nil, color = Color3.fromRGB(214, 180, 140), material = Enum.Material.Concrete, transparency = 0, collide = true, center = Vector3.new(0, -0.2, 0), size = Vector3.new(10, 0.12, 10), hint = "box" },
-			{ name = "FloorTiles__Inlay", part = "Inlay", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, -0.02, 0), size = Vector3.new(5.44, 0.05, 5.44), hint = "cyl:Y" },
+			{ name = "FloorTiles__Inlay", part = "Inlay", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = false, center = Vector3.new(0, -0.02, 0), size = Vector3.new(5.44, 0.05, 5.44), hint = "cyl:Y" },
 		},
 		anchors = {
 		},
@@ -147,8 +149,8 @@ local M: { [string]: any } = {
 			{ name = "RoofGable__Timber", part = "Timber", seg = nil, tint = nil, color = Color3.fromRGB(110, 68, 40), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 11.05, -0.0217), size = Vector3.new(105.3448, 25.3, 2.2495), hint = "box" },
 			{ name = "RoofGable__Snow", part = "Snow", seg = nil, tint = nil, color = Color3.fromRGB(236, 244, 255), material = Enum.Material.Snow, transparency = 0, collide = true, center = Vector3.new(0, 13.3763, -0.375), size = Vector3.new(95.2866, 21.3347, 1.35), hint = "box" },
 			{ name = "RoofGable__Glow", part = "Glow", seg = nil, tint = nil, color = Color3.fromRGB(255, 214, 120), material = Enum.Material.Neon, transparency = 0, collide = true, center = Vector3.new(0, 13.6, 0), size = Vector3.new(6, 6, 1.42), hint = "cyl:Z" },
-			{ name = "RoofGable__Wreath", part = "Wreath", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.0522, 13.611, -1.2631), size = Vector3.new(10.1164, 10.1203, 0.9589), hint = "box" },
-			{ name = "RoofGable__Bow", part = "Bow", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.2491, 12.4491, -1.835), size = Vector3.new(8.52, 10.5945, 0.9718), hint = "ball" },
+			{ name = "RoofGable__Wreath", part = "Wreath", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(-0.0522, 13.611, -1.2631), size = Vector3.new(10.1164, 10.1203, 0.9589), hint = "box" },
+			{ name = "RoofGable__Bow", part = "Bow", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(0.2491, 12.4491, -1.835), size = Vector3.new(8.52, 10.5945, 0.9718), hint = "ball" },
 			{ name = "RoofGable__Star", part = "Star", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Foil, transparency = 0, collide = true, center = Vector3.new(0, 25.5002, -0.6), size = Vector3.new(4.2192, 4.0127, 0.9), hint = "box" },
 		},
 		anchors = {
@@ -171,7 +173,7 @@ local M: { [string]: any } = {
 			{ name = "RoofSection__Deck", part = "Deck", seg = nil, tint = nil, color = Color3.fromRGB(160, 104, 60), material = Enum.Material.WoodPlanks, transparency = 0, collide = true, center = Vector3.new(0, 10.643, 0), size = Vector3.new(103.757, 22.5641, 10), hint = "box" },
 			{ name = "RoofSection__Trim", part = "Trim", seg = nil, tint = nil, color = Color3.fromRGB(110, 68, 40), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 9.8267, 0), size = Vector3.new(104.3, 22.4466, 10), hint = "box" },
 			{ name = "RoofSection__Snow", part = "Snow", seg = nil, tint = nil, color = Color3.fromRGB(236, 244, 255), material = Enum.Material.Snow, transparency = 0, collide = true, center = Vector3.new(0, 12.8234, 0), size = Vector3.new(100.8543, 22.4404, 10), hint = "box" },
-			{ name = "RoofSection__Icicles", part = "Icicles", seg = nil, tint = nil, color = Color3.fromRGB(170, 220, 255), material = Enum.Material.Ice, transparency = 0, collide = true, center = Vector3.new(0, -2.54, 0.0082), size = Vector3.new(104.344, 2.4, 9.2191), hint = "cyl:Y" },
+			{ name = "RoofSection__Icicles", part = "Icicles", seg = nil, tint = nil, color = Color3.fromRGB(170, 220, 255), material = Enum.Material.Ice, transparency = 0, collide = false, center = Vector3.new(0, -2.54, 0.0082), size = Vector3.new(104.344, 2.4, 9.2191), hint = "cyl:Y" },
 		},
 		anchors = {
 		},
@@ -218,8 +220,8 @@ local M: { [string]: any } = {
 			{ name = "WallElfDoor__Timber", part = "Timber", seg = nil, tint = nil, color = Color3.fromRGB(110, 68, 40), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 11, 0.13), size = Vector3.new(10, 22, 2.5), hint = "box" },
 			{ name = "WallElfDoor__Planks", part = "Planks", seg = nil, tint = nil, color = Color3.fromRGB(160, 104, 60), material = Enum.Material.WoodPlanks, transparency = 0, collide = true, center = Vector3.new(0, 4.2801, 0.1), size = Vector3.new(10, 8.5601, 1.44), hint = "box" },
 			{ name = "WallElfDoor__Inner", part = "Inner", seg = nil, tint = nil, color = Color3.fromRGB(214, 180, 140), material = Enum.Material.Plaster, transparency = 0, collide = true, center = Vector3.new(0, 13, 0.63), size = Vector3.new(9.2, 15, 0.08), hint = "box" },
-			{ name = "WallElfDoor__Holly", part = "Holly", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 8.9753, -1.148), size = Vector3.new(1.554, 0.9095, 0.096), hint = "box" },
-			{ name = "WallElfDoor__Berries", part = "Berries", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 8.574, -1.244), size = Vector3.new(0.5439, 0.512, 0.2586), hint = "ball" },
+			{ name = "WallElfDoor__Holly", part = "Holly", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(0, 8.9753, -1.148), size = Vector3.new(1.554, 0.9095, 0.096), hint = "box" },
+			{ name = "WallElfDoor__Berries", part = "Berries", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(0, 8.574, -1.244), size = Vector3.new(0.5439, 0.512, 0.2586), hint = "ball" },
 		},
 		anchors = {
 			Door = Vector3.new(0, 0, 0),
@@ -271,8 +273,8 @@ local M: { [string]: any } = {
 			{ name = "WallWindow__Frame", part = "Frame", seg = nil, tint = nil, color = Color3.fromRGB(110, 68, 40), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 13.0966, -0.675), size = Vector3.new(8.7101, 11.0588, 1.85), hint = "box" },
 			{ name = "WallWindow__Glass", part = "Glass", seg = nil, tint = nil, color = Color3.fromRGB(255, 214, 120), material = Enum.Material.Glass, transparency = 0.55, collide = false, center = Vector3.new(0, 12.6, 0), size = Vector3.new(4.9, 7.7, 0.12), hint = "box" },
 			{ name = "WallWindow__Sill", part = "Sill", seg = nil, tint = nil, color = Color3.fromRGB(236, 244, 255), material = Enum.Material.Snow, transparency = 0, collide = true, center = Vector3.new(0, 13.8895, -1.0762), size = Vector3.new(7.1, 10.5302, 1.0525), hint = "box" },
-			{ name = "WallWindow__Wreath", part = "Wreath", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0016, 13.4303, -0.8794), size = Vector3.new(2.9548, 2.9536, 0.4738), hint = "box" },
-			{ name = "WallWindow__Bow", part = "Bow", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 13.0959, -1.1551), size = Vector3.new(8.532, 2.8973, 0.3139), hint = "box" },
+			{ name = "WallWindow__Wreath", part = "Wreath", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(0.0016, 13.4303, -0.8794), size = Vector3.new(2.9548, 2.9536, 0.4738), hint = "box" },
+			{ name = "WallWindow__Bow", part = "Bow", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(0, 13.0959, -1.1551), size = Vector3.new(8.532, 2.8973, 0.3139), hint = "box" },
 			{ name = "WallWindow__Shutters", part = "Shutters", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 12.6, -1.08), size = Vector3.new(8.71, 8.2, 0.24), hint = "box" },
 		},
 		anchors = {

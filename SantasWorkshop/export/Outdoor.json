@@ -1,0 +1,2032 @@
+{
+ "axes": "roblox=(bx,bz,-by); model front faces -Z (Blender +Y); origin = model pivot",
+ "fbx": "Outdoor.fbx",
+ "models": {
+  "CandyFence": {
+   "anchors": {
+    "Left": [
+     -5.0,
+     0.0,
+     -0.0
+    ],
+    "Right": [
+     5.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    1.4475,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.485,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Z",
+     "material": "SmoothPlastic",
+     "name": "CandyFence__Candy",
+     "part": "Candy",
+     "seg": null,
+     "size": [
+      10.34,
+      3.37,
+      0.357
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 398
+    },
+    {
+     "center": [
+      0.0,
+      1.4542,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "CandyFence__Stripes",
+     "part": "Stripes",
+     "seg": null,
+     "size": [
+      10.34,
+      3.3084,
+      0.36
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 370
+    },
+    {
+     "center": [
+      0.0,
+      1.4185,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "ball",
+     "material": "Snow",
+     "name": "CandyFence__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      9.4708,
+      3.387,
+      1.1
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 320
+    },
+    {
+     "center": [
+      0.0,
+      1.1215,
+      -0.05
+     ],
+     "collide": false,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "box",
+     "material": "Grass",
+     "name": "CandyFence__Garland",
+     "part": "Garland",
+     "seg": null,
+     "size": [
+      8.4071,
+      0.7201,
+      0.32
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 208
+    },
+    {
+     "center": [
+      0.0,
+      0.973,
+      -0.2
+     ],
+     "collide": false,
+     "color": [
+      140,
+      24,
+      32
+     ],
+     "hint": "ball",
+     "material": "Fabric",
+     "name": "CandyFence__Bows",
+     "part": "Bows",
+     "seg": null,
+     "size": [
+      4.9553,
+      0.326,
+      0.2382
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 120
+    }
+   ],
+   "size": [
+    10.34,
+    3.445,
+    1.1
+   ],
+   "tris": 1416
+  },
+  "ChristmasTree": {
+   "anchors": {
+    "Star": [
+     0.0,
+     17.3,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.1769,
+    9.2619,
+    0.0783
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.1,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "Wood",
+     "name": "ChristmasTree__Tub",
+     "part": "Tub",
+     "seg": null,
+     "size": [
+      4.6,
+      2.2,
+      4.6
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 116
+    },
+    {
+     "center": [
+      0.4021,
+      8.165,
+      -0.3799
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "Foil",
+     "name": "ChristmasTree__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      9.0568,
+      16.37,
+      8.3153
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 970
+    },
+    {
+     "center": [
+      0.1769,
+      9.275,
+      0.1045
+     ],
+     "collide": true,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "ChristmasTree__Needles",
+     "part": "Needles",
+     "seg": null,
+     "size": [
+      9.8744,
+      13.45,
+      9.1791
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 690
+    },
+    {
+     "center": [
+      0.0,
+      2.6,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "cyl:Y",
+     "material": "Wood",
+     "name": "ChristmasTree__Trunk",
+     "part": "Trunk",
+     "seg": null,
+     "size": [
+      0.9,
+      1.2,
+      0.9
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 28
+    },
+    {
+     "center": [
+      0.9085,
+      7.64,
+      -0.7606
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "ball",
+     "material": "Foil",
+     "name": "ChristmasTree__BaubleRed",
+     "part": "BaubleRed",
+     "seg": null,
+     "size": [
+      7.7009,
+      9.5933,
+      5.6861
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 320
+    },
+    {
+     "center": [
+      0.7825,
+      8.64,
+      0.864
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "ball",
+     "material": "Foil",
+     "name": "ChristmasTree__BaubleBlue",
+     "part": "BaubleBlue",
+     "seg": null,
+     "size": [
+      5.0795,
+      9.5667,
+      7.0896
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 320
+    },
+    {
+     "center": [
+      0.0774,
+      8.42,
+      -0.1616
+     ],
+     "collide": false,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "ChristmasTree__Lights",
+     "part": "Lights",
+     "seg": null,
+     "size": [
+      8.6074,
+      11.138,
+      8.7044
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 560
+    },
+    {
+     "center": [
+      0.0,
+      17.4125,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      250,
+      210,
+      60
+     ],
+     "hint": "box",
+     "material": "Neon",
+     "name": "ChristmasTree__Star",
+     "part": "Star",
+     "seg": null,
+     "size": [
+      2.3791,
+      2.2627,
+      0.44
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 116
+    },
+    {
+     "center": [
+      -0.1398,
+      0.7,
+      -0.4926
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ChristmasTree__Gifts",
+     "part": "Gifts",
+     "seg": null,
+     "size": [
+      8.2636,
+      1.4,
+      5.4793
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 88
+    },
+    {
+     "center": [
+      -0.8216,
+      0.95,
+      -2.9692
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ChristmasTree__Gifts2",
+     "part": "Gifts2",
+     "seg": null,
+     "size": [
+      5.7525,
+      1.9,
+      2.5342
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 88
+    },
+    {
+     "center": [
+      2.2551,
+      0.82,
+      -2.7202
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "Fabric",
+     "name": "ChristmasTree__Ribbons",
+     "part": "Ribbons",
+     "seg": null,
+     "size": [
+      3.0941,
+      1.68,
+      2.6568
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 128
+    }
+   ],
+   "size": [
+    9.8744,
+    18.5639,
+    9.2317
+   ],
+   "tris": 3424
+  },
+  "FairyLights": {
+   "anchors": {
+    "Left": [
+     -5.0,
+     0.0,
+     -0.0
+    ],
+    "Right": [
+     5.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    -0.7932,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      -0.6032,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "FairyLights__Wire",
+     "part": "Wire",
+     "seg": null,
+     "size": [
+      10.2147,
+      1.4465,
+      0.2042
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 446
+    },
+    {
+     "center": [
+      -0.5,
+      -1.0493,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "Neon",
+     "name": "FairyLights__BulbsRed",
+     "part": "BulbsRed",
+     "seg": null,
+     "size": [
+      8.34,
+      1.3144,
+      0.2944
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 138
+    },
+    {
+     "center": [
+      0.5,
+      -1.0493,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "cyl:Y",
+     "material": "Neon",
+     "name": "FairyLights__BulbsGold",
+     "part": "BulbsGold",
+     "seg": null,
+     "size": [
+      8.34,
+      1.3144,
+      0.2944
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 138
+    },
+    {
+     "center": [
+      -0.5,
+      -1.299,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "cyl:Y",
+     "material": "Neon",
+     "name": "FairyLights__BulbsGreen",
+     "part": "BulbsGreen",
+     "seg": null,
+     "size": [
+      4.34,
+      0.6023,
+      0.2944
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 92
+    },
+    {
+     "center": [
+      0.5,
+      -1.299,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "cyl:Y",
+     "material": "Neon",
+     "name": "FairyLights__BulbsBlue",
+     "part": "BulbsBlue",
+     "seg": null,
+     "size": [
+      4.34,
+      0.6023,
+      0.2944
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 92
+    }
+   ],
+   "size": [
+    10.2147,
+    1.8265,
+    0.2944
+   ],
+   "tris": 906
+  },
+  "HayBale": {
+   "anchors": {},
+   "category": "prop",
+   "center": [
+    -0.1011,
+    1.3693,
+    -0.0092
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      -0.2766,
+      1.3803,
+      -0.0839
+     ],
+     "collide": true,
+     "color": [
+      228,
+      196,
+      110
+     ],
+     "hint": "box",
+     "material": "Fabric",
+     "name": "HayBale__Hay",
+     "part": "Hay",
+     "seg": null,
+     "size": [
+      4.5531,
+      2.7605,
+      3.9314
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 216
+    },
+    {
+     "center": [
+      0.0,
+      1.2,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      122,
+      80,
+      52
+     ],
+     "hint": "box",
+     "material": "Fabric",
+     "name": "HayBale__Twine",
+     "part": "Twine",
+     "seg": null,
+     "size": [
+      2.16,
+      2.48,
+      2.98
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 88
+    },
+    {
+     "center": [
+      -0.0255,
+      1.4938,
+      -0.0092
+     ],
+     "collide": false,
+     "color": [
+      206,
+      160,
+      112
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "HayBale__Tufts",
+     "part": "Tufts",
+     "seg": null,
+     "size": [
+      4.7529,
+      2.5695,
+      4.2192
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 252
+    }
+   ],
+   "size": [
+    4.9041,
+    2.8185,
+    4.2192
+   ],
+   "tris": 556
+  },
+  "LampPost": {
+   "anchors": {
+    "Light": [
+     0.0,
+     8.4,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    5.095,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      5.095,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      60,
+      62,
+      74
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "LampPost__Iron",
+     "part": "Iron",
+     "seg": null,
+     "size": [
+      1.9,
+      10.19,
+      1.9
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 572
+    },
+    {
+     "center": [
+      0.0,
+      8.55,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      200,
+      235,
+      255
+     ],
+     "hint": "box",
+     "material": "Glass",
+     "name": "LampPost__Glass",
+     "part": "Glass",
+     "seg": null,
+     "size": [
+      0.66,
+      1.55,
+      0.66
+     ],
+     "tint": null,
+     "transparency": 0.55,
+     "tris": 12
+    },
+    {
+     "center": [
+      0.0,
+      8.4,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "cyl:Y",
+     "material": "Neon",
+     "name": "LampPost__Bulb",
+     "part": "Bulb",
+     "seg": null,
+     "size": [
+      0.52,
+      1.1,
+      0.52
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 48
+    },
+    {
+     "center": [
+      0.0,
+      4.34,
+      -0.066
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "LampPost__Ribbon",
+     "part": "Ribbon",
+     "seg": null,
+     "size": [
+      0.7088,
+      5.3599,
+      0.7521
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 490
+    },
+    {
+     "center": [
+      0.0,
+      9.82,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "ball",
+     "material": "Snow",
+     "name": "LampPost__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      1.2972,
+      0.5208,
+      1.364
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 80
+    },
+    {
+     "center": [
+      -0.0069,
+      6.95,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "LampPost__Holly",
+     "part": "Holly",
+     "seg": null,
+     "size": [
+      0.8783,
+      0.308,
+      0.8784
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 100
+    }
+   ],
+   "size": [
+    1.9,
+    10.19,
+    1.9
+   ],
+   "tris": 1302
+  },
+  "Lantern": {
+   "anchors": {
+    "Hook": [
+     0.0,
+     2.94,
+     -0.0
+    ],
+    "Light": [
+     0.0,
+     1.05,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    1.4931,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.4931,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      60,
+      62,
+      74
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "Lantern__Iron",
+     "part": "Iron",
+     "seg": null,
+     "size": [
+      1.32,
+      2.9863,
+      1.32
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 420
+    },
+    {
+     "center": [
+      0.0,
+      1.05,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "cyl:Y",
+     "material": "Neon",
+     "name": "Lantern__Glass",
+     "part": "Glass",
+     "seg": null,
+     "size": [
+      0.88,
+      1.35,
+      0.88
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 28
+    },
+    {
+     "center": [
+      0.0,
+      2.2083,
+      -0.3
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "ball",
+     "material": "Fabric",
+     "name": "Lantern__Bow",
+     "part": "Bow",
+     "seg": null,
+     "size": [
+      0.6423,
+      0.5514,
+      0.1701
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 84
+    }
+   ],
+   "size": [
+    1.32,
+    2.9863,
+    1.32
+   ],
+   "tris": 532
+  },
+  "PineTree": {
+   "anchors": {},
+   "category": "nature",
+   "center": [
+    0.1798,
+    6.935,
+    0.0013
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.4,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "cyl:Y",
+     "material": "Wood",
+     "name": "PineTree__Trunk",
+     "part": "Trunk",
+     "seg": null,
+     "size": [
+      1.76,
+      3.2,
+      1.76
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 60
+    },
+    {
+     "center": [
+      0.1798,
+      7.3725,
+      0.0013
+     ],
+     "collide": true,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "PineTree__Needles",
+     "part": "Needles",
+     "seg": null,
+     "size": [
+      8.0927,
+      12.455,
+      8.2302
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 414
+    },
+    {
+     "center": [
+      -0.1368,
+      6.96,
+      -0.0681
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "cyl:Y",
+     "material": "Snow",
+     "name": "PineTree__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      7.0773,
+      14.22,
+      6.9996
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 412
+    }
+   ],
+   "size": [
+    8.0927,
+    14.27,
+    8.2302
+   ],
+   "tris": 886
+  },
+  "PineTreeTall": {
+   "anchors": {},
+   "category": "nature",
+   "center": [
+    0.0457,
+    10.535,
+    0.1234
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.7,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "cyl:Y",
+     "material": "Wood",
+     "name": "PineTreeTall__Trunk",
+     "part": "Trunk",
+     "seg": null,
+     "size": [
+      2.08,
+      3.8,
+      2.08
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 60
+    },
+    {
+     "center": [
+      0.0457,
+      11.21,
+      0.1234
+     ],
+     "collide": true,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "PineTreeTall__Needles",
+     "part": "Needles",
+     "seg": null,
+     "size": [
+      9.0713,
+      19.18,
+      9.0156
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 414
+    },
+    {
+     "center": [
+      -0.1172,
+      10.56,
+      -0.0549
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "cyl:Y",
+     "material": "Snow",
+     "name": "PineTreeTall__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      7.694,
+      21.42,
+      8.149
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 412
+    }
+   ],
+   "size": [
+    9.0713,
+    21.47,
+    9.0156
+   ],
+   "tris": 886
+  },
+  "PlotSign": {
+   "anchors": {
+    "Face": [
+     0.0,
+     4.0,
+     -0.16
+    ],
+    "Stars": [
+     0.0,
+     5.72,
+     -0.3
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    3.7088,
+    -0.0712
+   ],
+   "extra": {
+    "FaceSize": [
+     6.4,
+     2.8
+    ]
+   },
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      3.1,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "cyl:Y",
+     "material": "Wood",
+     "name": "PlotSign__Posts",
+     "part": "Posts",
+     "seg": null,
+     "size": [
+      8.08,
+      6.8,
+      0.88
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 308
+    },
+    {
+     "center": [
+      0.0,
+      4.0,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "PlotSign__Board",
+     "part": "Board",
+     "seg": null,
+     "size": [
+      6.8,
+      3.2,
+      0.3
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    },
+    {
+     "center": [
+      0.0,
+      6.525,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "PlotSign__Roof",
+     "part": "Roof",
+     "seg": null,
+     "size": [
+      8.8211,
+      1.1244,
+      1.6
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 88
+    },
+    {
+     "center": [
+      0.0,
+      3.5438,
+      -0.0712
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "ball",
+     "material": "Snow",
+     "name": "PlotSign__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      8.8168,
+      7.7525,
+      1.8525
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 384
+    },
+    {
+     "center": [
+      -3.2829,
+      5.4868,
+      -0.25
+     ],
+     "collide": false,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "PlotSign__Holly",
+     "part": "Holly",
+     "seg": null,
+     "size": [
+      0.8645,
+      1.0833,
+      0.2042
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 60
+    },
+    {
+     "center": [
+      -2.825,
+      5.125,
+      -0.38
+     ],
+     "collide": false,
+     "color": [
+      140,
+      24,
+      32
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "PlotSign__Berries",
+     "part": "Berries",
+     "seg": null,
+     "size": [
+      0.4647,
+      0.49,
+      0.2042
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 60
+    },
+    {
+     "center": [
+      1.3311,
+      7.34,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "PlotSign__Robin",
+     "part": "Robin",
+     "seg": null,
+     "size": [
+      1.2562,
+      0.82,
+      0.576
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 172
+    },
+    {
+     "center": [
+      2.0,
+      7.53,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      240,
+      130,
+      40
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "PlotSign__Beak",
+     "part": "Beak",
+     "seg": null,
+     "size": [
+      0.18,
+      0.12,
+      0.12
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 6
+    }
+   ],
+   "size": [
+    8.8211,
+    8.0825,
+    1.8525
+   ],
+   "tris": 1122
+  },
+  "SnowDrift1": {
+   "anchors": {},
+   "category": "nature",
+   "center": [
+    0.0295,
+    0.4714,
+    -0.0285
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0295,
+      0.5418,
+      -0.0285
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "cyl:Y",
+     "material": "Snow",
+     "name": "SnowDrift1__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      6.3303,
+      1.4836,
+      4.1405
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 404
+    },
+    {
+     "center": [
+      -1.4036,
+      0.25,
+      -1.2443
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "ball",
+     "material": "Slate",
+     "name": "SnowDrift1__Rock",
+     "part": "Rock",
+     "seg": null,
+     "size": [
+      2.0337,
+      1.1818,
+      1.6259
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 40
+    }
+   ],
+   "size": [
+    6.3303,
+    1.6245,
+    4.1405
+   ],
+   "tris": 444
+  },
+  "SnowDrift2": {
+   "anchors": {},
+   "category": "nature",
+   "center": [
+    0.1203,
+    1.484,
+    -0.0211
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.1203,
+      1.465,
+      -0.0211
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "cyl:Y",
+     "material": "Snow",
+     "name": "SnowDrift2__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      10.6619,
+      3.33,
+      4.1599
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 546
+    },
+    {
+     "center": [
+      0.5567,
+      1.7285,
+      -0.25
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "SnowDrift2__Wood",
+     "part": "Wood",
+     "seg": null,
+     "size": [
+      4.4914,
+      2.8791,
+      2.0
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 92
+    }
+   ],
+   "size": [
+    10.6619,
+    3.3681,
+    4.1599
+   ],
+   "tris": 638
+  },
+  "SnowDrift3": {
+   "anchors": {},
+   "category": "nature",
+   "center": [
+    -0.1126,
+    1.275,
+    0.0729
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      -0.1126,
+      1.275,
+      0.0729
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "ball",
+     "material": "Snow",
+     "name": "SnowDrift3__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      8.2799,
+      2.95,
+      6.5977
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 538
+    },
+    {
+     "center": [
+      -1.0016,
+      1.7813,
+      -0.4078
+     ],
+     "collide": true,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "SnowDrift3__Shrub",
+     "part": "Shrub",
+     "seg": null,
+     "size": [
+      2.453,
+      1.8374,
+      2.1291
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 140
+    },
+    {
+     "center": [
+      -1.0176,
+      1.5998,
+      -0.3687
+     ],
+     "collide": false,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "SnowDrift3__Berries",
+     "part": "Berries",
+     "seg": null,
+     "size": [
+      2.3277,
+      0.905,
+      2.1041
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 140
+    }
+   ],
+   "size": [
+    8.2799,
+    2.95,
+    6.5977
+   ],
+   "tris": 818
+  },
+  "Snowman": {
+   "anchors": {},
+   "category": "prop",
+   "center": [
+    0.0,
+    3.6875,
+    0.0496
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      -0.004,
+      3.1875,
+      0.0496
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "ball",
+     "material": "Snow",
+     "name": "Snowman__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      5.06,
+      6.625,
+      4.9292
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 766
+    },
+    {
+     "center": [
+      0.0,
+      3.685,
+      -1.2628
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Snowman__Coal",
+     "part": "Coal",
+     "seg": null,
+     "size": [
+      0.9826,
+      4.49,
+      1.1067
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 240
+    },
+    {
+     "center": [
+      0.0,
+      5.6248,
+      -1.244
+     ],
+     "collide": true,
+     "color": [
+      240,
+      130,
+      40
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Snowman__Carrot",
+     "part": "Carrot",
+     "seg": null,
+     "size": [
+      0.2425,
+      0.2786,
+      0.9115
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 20
+    },
+    {
+     "center": [
+      0.0,
+      6.91,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "cyl:Y",
+     "material": "Fabric",
+     "name": "Snowman__Hat",
+     "part": "Hat",
+     "seg": null,
+     "size": [
+      2.0473,
+      1.18,
+      2.1
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 216
+    },
+    {
+     "center": [
+      0.0,
+      6.6115,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "cyl:Y",
+     "material": "Fabric",
+     "name": "Snowman__Band",
+     "part": "Band",
+     "seg": null,
+     "size": [
+      1.3454,
+      0.273,
+      1.38
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 72
+    },
+    {
+     "center": [
+      0.0759,
+      5.1791,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "Fabric",
+     "name": "Snowman__Scarf",
+     "part": "Scarf",
+     "seg": null,
+     "size": [
+      2.5718,
+      3.2417,
+      2.42
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 300
+    },
+    {
+     "center": [
+      0.0,
+      4.7341,
+      -0.1
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "Snowman__Sticks",
+     "part": "Sticks",
+     "seg": null,
+     "size": [
+      6.2075,
+      1.5881,
+      0.338
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 160
+    }
+   ],
+   "size": [
+    6.2075,
+    7.625,
+    4.9292
+   ],
+   "tris": 1774
+  },
+  "StarLamp": {
+   "anchors": {
+    "Light": [
+     0.0,
+     7.6,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    4.51,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      0.375,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "cyl:Y",
+     "material": "Wood",
+     "name": "StarLamp__Base",
+     "part": "Base",
+     "seg": null,
+     "size": [
+      2.3,
+      0.75,
+      2.3
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 116
+    },
+    {
+     "center": [
+      0.0,
+      4.735,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "StarLamp__Brass",
+     "part": "Brass",
+     "seg": null,
+     "size": [
+      2.84,
+      8.57,
+      2.0
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 504
+    },
+    {
+     "center": [
+      0.0,
+      7.6961,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      250,
+      210,
+      60
+     ],
+     "hint": "box",
+     "material": "Neon",
+     "name": "StarLamp__Star",
+     "part": "Star",
+     "seg": null,
+     "size": [
+      2.0794,
+      1.9777,
+      0.4
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 116
+    },
+    {
+     "center": [
+      0.0,
+      6.2284,
+      -0.12
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "ball",
+     "material": "Fabric",
+     "name": "StarLamp__Ribbon",
+     "part": "Ribbon",
+     "seg": null,
+     "size": [
+      0.7721,
+      0.6992,
+      0.2042
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 84
+    }
+   ],
+   "size": [
+    2.84,
+    9.02,
+    2.3
+   ],
+   "tris": 820
+  }
+ },
+ "set": "Outdoor",
+ "units": "studs",
+ "version": 1
+}

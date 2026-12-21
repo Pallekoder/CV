@@ -1,0 +1,1869 @@
+{
+ "axes": "roblox=(bx,bz,-by); model front faces -Z (Blender +Y); origin = model pivot",
+ "fbx": "Toys.fbx",
+ "models": {
+  "GiftBox": {
+   "anchors": {
+    "Lid": [
+     0.0,
+     1.44,
+     -0.0
+    ],
+    "Tag": [
+     0.55,
+     0.64,
+     -1.095
+    ],
+    "Top": [
+     0.0119,
+     2.0374,
+     -0.0163
+    ]
+   },
+   "category": "gift",
+   "center": [
+    0.0119,
+    1.0187,
+    -0.0163
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      0.72,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBox__Paper",
+     "part": "Paper",
+     "seg": null,
+     "size": [
+      2.2,
+      1.44,
+      2.2
+     ],
+     "tint": "Paper",
+     "transparency": 0,
+     "tris": 88
+    },
+    {
+     "center": [
+      0.0119,
+      0.7788,
+      -0.0163
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBox__Ribbon",
+     "part": "Ribbon",
+     "seg": null,
+     "size": [
+      2.3037,
+      1.4977,
+      2.3427
+     ],
+     "tint": "Ribbon",
+     "transparency": 0,
+     "tris": 176
+    },
+    {
+     "center": [
+      0.0028,
+      1.7462,
+      -0.0493
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBox__Bow",
+     "part": "Bow",
+     "seg": null,
+     "size": [
+      1.3794,
+      0.5824,
+      1.3547
+     ],
+     "tint": "Ribbon",
+     "transparency": 0,
+     "tris": 436
+    },
+    {
+     "center": [
+      0.5639,
+      0.6261,
+      -1.065
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBox__Tag",
+     "part": "Tag",
+     "seg": null,
+     "size": [
+      0.8601,
+      0.6979,
+      0.06
+     ],
+     "tint": "Tag",
+     "transparency": 0,
+     "tris": 68
+    }
+   ],
+   "size": [
+    2.3037,
+    2.0374,
+    2.3427
+   ],
+   "tris": 768
+  },
+  "GiftBoxTall": {
+   "anchors": {
+    "Lid": [
+     0.0,
+     2.1418,
+     -0.0
+    ],
+    "Tag": [
+     0.39,
+     1.3718,
+     -0.895
+    ],
+    "Top": [
+     0.0119,
+     2.6454,
+     -0.0163
+    ]
+   },
+   "category": "gift",
+   "center": [
+    0.0119,
+    1.3227,
+    -0.0163
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.0709,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBoxTall__Paper",
+     "part": "Paper",
+     "seg": null,
+     "size": [
+      1.8,
+      2.1418,
+      1.8
+     ],
+     "tint": "Paper",
+     "transparency": 0,
+     "tris": 88
+    },
+    {
+     "center": [
+      0.0119,
+      1.1295,
+      -0.0163
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBoxTall__Ribbon",
+     "part": "Ribbon",
+     "seg": null,
+     "size": [
+      1.9037,
+      2.1991,
+      1.9427
+     ],
+     "tint": "Ribbon",
+     "transparency": 0,
+     "tris": 176
+    },
+    {
+     "center": [
+      0.0004,
+      2.4029,
+      -0.0404
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBoxTall__Bow",
+     "part": "Bow",
+     "seg": null,
+     "size": [
+      1.1341,
+      0.4849,
+      1.1099
+     ],
+     "tint": "Ribbon",
+     "transparency": 0,
+     "tris": 436
+    },
+    {
+     "center": [
+      0.4039,
+      1.3579,
+      -0.865
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBoxTall__Tag",
+     "part": "Tag",
+     "seg": null,
+     "size": [
+      0.7709,
+      0.6249,
+      0.06
+     ],
+     "tint": "Tag",
+     "transparency": 0,
+     "tris": 68
+    }
+   ],
+   "size": [
+    1.9037,
+    2.6454,
+    1.9427
+   ],
+   "tris": 768
+  },
+  "GiftBoxWide": {
+   "anchors": {
+    "Lid": [
+     0.0,
+     1.0909,
+     -0.0
+    ],
+    "Tag": [
+     0.62,
+     0.3182,
+     -0.995
+    ],
+    "Top": [
+     0.0119,
+     1.6414,
+     -0.0163
+    ]
+   },
+   "category": "gift",
+   "center": [
+    0.0119,
+    0.815,
+    -0.0163
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      0.5455,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBoxWide__Paper",
+     "part": "Paper",
+     "seg": null,
+     "size": [
+      2.6,
+      1.0909,
+      2.0
+     ],
+     "tint": "Paper",
+     "transparency": 0,
+     "tris": 88
+    },
+    {
+     "center": [
+      0.0119,
+      0.6042,
+      -0.0163
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBoxWide__Ribbon",
+     "part": "Ribbon",
+     "seg": null,
+     "size": [
+      2.7037,
+      1.1484,
+      2.1427
+     ],
+     "tint": "Ribbon",
+     "transparency": 0,
+     "tris": 176
+    },
+    {
+     "center": [
+      0.0016,
+      1.3746,
+      -0.0448
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBoxWide__Bow",
+     "part": "Bow",
+     "seg": null,
+     "size": [
+      1.2568,
+      0.5337,
+      1.2323
+     ],
+     "tint": "Ribbon",
+     "transparency": 0,
+     "tris": 436
+    },
+    {
+     "center": [
+      0.6339,
+      0.3043,
+      -0.965
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "GiftBoxWide__Tag",
+     "part": "Tag",
+     "seg": null,
+     "size": [
+      0.779,
+      0.6315,
+      0.06
+     ],
+     "tint": "Tag",
+     "transparency": 0,
+     "tris": 68
+    }
+   ],
+   "size": [
+    2.7037,
+    1.6529,
+    2.1427
+   ],
+   "tris": 768
+  },
+  "JackInTheBox": {
+   "anchors": {
+    "Top": [
+     0.1423,
+     2.6736,
+     0.3108
+    ]
+   },
+   "category": "toy",
+   "center": [
+    0.1423,
+    1.3368,
+    0.3108
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.17,
+      1.2524,
+      0.3133
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "JackInTheBox__Box",
+     "part": "Box",
+     "seg": null,
+     "size": [
+      1.76,
+      2.5048,
+      2.0465
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 176
+    },
+    {
+     "center": [
+      0.0,
+      1.313,
+      0.2459
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "JackInTheBox__Panels",
+     "part": "Panels",
+     "seg": null,
+     "size": [
+      1.0,
+      2.1259,
+      1.8518
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 68
+    },
+    {
+     "center": [
+      0.0,
+      0.7,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "JackInTheBox__Sides",
+     "part": "Sides",
+     "seg": null,
+     "size": [
+      1.36,
+      0.9,
+      0.96
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 56
+    },
+    {
+     "center": [
+      0.0598,
+      1.3369,
+      0.3008
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "JackInTheBox__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      1.6504,
+      2.4538,
+      2.0315
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 440
+    },
+    {
+     "center": [
+      0.0,
+      1.53,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "JackInTheBox__Spring",
+     "part": "Spring",
+     "seg": null,
+     "size": [
+      0.42,
+      0.4993,
+      0.3637
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 148
+    },
+    {
+     "center": [
+      0.0,
+      1.8,
+      -0.02
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "JackInTheBox__Ruff",
+     "part": "Ruff",
+     "seg": null,
+     "size": [
+      1.0,
+      0.22,
+      0.9511
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 80
+    },
+    {
+     "center": [
+      0.0,
+      2.12,
+      -0.04
+     ],
+     "collide": true,
+     "color": [
+      246,
+      200,
+      170
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "JackInTheBox__Face",
+     "part": "Face",
+     "seg": null,
+     "size": [
+      0.66,
+      0.62,
+      0.62
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 168
+    },
+    {
+     "center": [
+      0.0,
+      1.765,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "JackInTheBox__Dark",
+     "part": "Dark",
+     "seg": null,
+     "size": [
+      1.14,
+      0.95,
+      1.14
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 136
+    },
+    {
+     "center": [
+      0.0,
+      2.07,
+      -0.2765
+     ],
+     "collide": true,
+     "color": [
+      240,
+      150,
+      150
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "JackInTheBox__Cheeks",
+     "part": "Cheeks",
+     "seg": null,
+     "size": [
+      0.5041,
+      0.1298,
+      0.0931
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 56
+    },
+    {
+     "center": [
+      0.0,
+      2.311,
+      -0.1649
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "JackInTheBox__HatRed",
+     "part": "HatRed",
+     "seg": null,
+     "size": [
+      1.4106,
+      0.582,
+      0.5889
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 136
+    },
+    {
+     "center": [
+      0.0,
+      2.4332,
+      0.056
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "JackInTheBox__HatGreen",
+     "part": "HatGreen",
+     "seg": null,
+     "size": [
+      0.6292,
+      0.4808,
+      0.8767
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 114
+    }
+   ],
+   "size": [
+    1.8154,
+    2.6736,
+    2.0515
+   ],
+   "tris": 1578
+  },
+  "RockingHorse": {
+   "anchors": {
+    "Top": [
+     0.0,
+     2.3929,
+     -0.1093
+    ]
+   },
+   "category": "toy",
+   "center": [
+    0.0,
+    1.2013,
+    -0.1093
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.4127,
+      -0.1732
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "RockingHorse__Horse",
+     "part": "Horse",
+     "seg": null,
+     "size": [
+      0.7767,
+      1.9604,
+      2.0957
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 452
+    },
+    {
+     "center": [
+      0.0,
+      1.4906,
+      -0.4491
+     ],
+     "collide": true,
+     "color": [
+      200,
+      206,
+      214
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "RockingHorse__Spots",
+     "part": "Spots",
+     "seg": null,
+     "size": [
+      0.7047,
+      0.8311,
+      1.7383
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 144
+    },
+    {
+     "center": [
+      0.0,
+      1.5664,
+      0.0579
+     ],
+     "collide": true,
+     "color": [
+      122,
+      80,
+      52
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "RockingHorse__Mane",
+     "part": "Mane",
+     "seg": null,
+     "size": [
+      0.2756,
+      1.4272,
+      1.9958
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 104
+    },
+    {
+     "center": [
+      0.0,
+      1.2464,
+      -0.2099
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "RockingHorse__Dark",
+     "part": "Dark",
+     "seg": null,
+     "size": [
+      0.7905,
+      1.7272,
+      2.2398
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 192
+    },
+    {
+     "center": [
+      0.0,
+      0.9648,
+      -0.0661
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "RockingHorse__Red",
+     "part": "Red",
+     "seg": null,
+     "size": [
+      1.4,
+      1.91,
+      2.3546
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 440
+    },
+    {
+     "center": [
+      0.0,
+      1.4125,
+      0.08
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "RockingHorse__Blanket",
+     "part": "Blanket",
+     "seg": null,
+     "size": [
+      0.7455,
+      0.3246,
+      0.56
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 80
+    },
+    {
+     "center": [
+      0.0,
+      1.505,
+      -0.3949
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "RockingHorse__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      0.79,
+      1.25,
+      1.5183
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 184
+    }
+   ],
+   "size": [
+    1.4,
+    2.3831,
+    2.441
+   ],
+   "tris": 1596
+  },
+  "TeddyBear": {
+   "anchors": {
+    "Top": [
+     0.0,
+     2.4955,
+     -0.0466
+    ]
+   },
+   "category": "toy",
+   "center": [
+    0.0,
+    1.2593,
+    -0.0466
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.2593,
+      -0.0216
+     ],
+     "collide": true,
+     "color": [
+      176,
+      128,
+      84
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "TeddyBear__Fur",
+     "part": "Fur",
+     "seg": null,
+     "size": [
+      1.5729,
+      2.4725,
+      1.7222
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 852
+    },
+    {
+     "center": [
+      0.0,
+      1.2505,
+      -0.4836
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "TeddyBear__Pads",
+     "part": "Pads",
+     "seg": null,
+     "size": [
+      1.5792,
+      2.329,
+      0.8981
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 450
+    },
+    {
+     "center": [
+      0.0,
+      1.9056,
+      -0.6115
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "TeddyBear__Face",
+     "part": "Face",
+     "seg": null,
+     "size": [
+      0.5141,
+      0.4669,
+      0.3252
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 180
+    },
+    {
+     "center": [
+      0.0,
+      2.0815,
+      -0.5439
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "TeddyBear__Shine",
+     "part": "Shine",
+     "seg": null,
+     "size": [
+      0.4067,
+      0.069,
+      0.0587
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 40
+    },
+    {
+     "center": [
+      0.0,
+      1.426,
+      -0.368
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "TeddyBear__BowTie",
+     "part": "BowTie",
+     "seg": null,
+     "size": [
+      0.69,
+      0.276,
+      0.161
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 64
+    }
+   ],
+   "size": [
+    1.5792,
+    2.4725,
+    1.7721
+   ],
+   "tris": 1586
+  },
+  "ToyPlane": {
+   "anchors": {
+    "Top": [
+     0.0,
+     1.535,
+     0.09
+    ]
+   },
+   "category": "toy",
+   "center": [
+    0.0,
+    0.7675,
+    0.09
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      0.875,
+      0.09
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "ToyPlane__Body",
+     "part": "Body",
+     "seg": null,
+     "size": [
+      0.74,
+      0.99,
+      2.3
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 178
+    },
+    {
+     "center": [
+      0.0,
+      0.8265,
+      0.1265
+     ],
+     "collide": true,
+     "color": [
+      250,
+      210,
+      60
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyPlane__Wings",
+     "part": "Wings",
+     "seg": null,
+     "size": [
+      2.0,
+      1.1771,
+      2.043
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 200
+    },
+    {
+     "center": [
+      0.0,
+      0.7075,
+      0.1775
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "ToyPlane__Dark",
+     "part": "Dark",
+     "seg": null,
+     "size": [
+      0.97,
+      1.415,
+      1.965
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 300
+    },
+    {
+     "center": [
+      0.0,
+      0.7349,
+      0.1099
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyPlane__Struts",
+     "part": "Struts",
+     "seg": null,
+     "size": [
+      1.5,
+      1.2356,
+      1.9898
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 224
+    },
+    {
+     "center": [
+      0.0,
+      0.785,
+      0.3373
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyPlane__White",
+     "part": "White",
+     "seg": null,
+     "size": [
+      1.6453,
+      1.33,
+      1.6946
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 228
+    },
+    {
+     "center": [
+      0.0,
+      1.4,
+      -0.32
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "ToyPlane__Blue",
+     "part": "Blue",
+     "seg": null,
+     "size": [
+      1.76,
+      0.06,
+      0.4
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 88
+    },
+    {
+     "center": [
+      0.0,
+      0.8924,
+      -0.279
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Z",
+     "material": "Metal",
+     "name": "ToyPlane__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      0.78,
+      1.0647,
+      0.9019
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 80
+    },
+    {
+     "center": [
+      0.0,
+      1.3175,
+      0.3
+     ],
+     "collide": true,
+     "color": [
+      176,
+      128,
+      84
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "ToyPlane__Pilot",
+     "part": "Pilot",
+     "seg": null,
+     "size": [
+      0.4342,
+      0.435,
+      0.39
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 160
+    },
+    {
+     "center": [
+      0.0,
+      1.25,
+      0.13
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "ToyPlane__Muzzle",
+     "part": "Muzzle",
+     "seg": null,
+     "size": [
+      0.1902,
+      0.15,
+      0.1331
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 64
+    },
+    {
+     "center": [
+      0.0,
+      1.2568,
+      0.0777
+     ],
+     "collide": false,
+     "color": [
+      200,
+      235,
+      255
+     ],
+     "hint": "box",
+     "material": "Glass",
+     "name": "ToyPlane__Screen",
+     "part": "Screen",
+     "seg": null,
+     "size": [
+      0.3,
+      0.3113,
+      0.1303
+     ],
+     "tint": null,
+     "transparency": 0.55,
+     "tris": 68
+    }
+   ],
+   "size": [
+    2.0,
+    1.535,
+    2.3
+   ],
+   "tris": 1590
+  },
+  "ToyRobot": {
+   "anchors": {
+    "Top": [
+     0.0,
+     2.56,
+     0.0936
+    ]
+   },
+   "category": "toy",
+   "center": [
+    0.0,
+    1.28,
+    0.0936
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      0.79,
+      -0.075
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyRobot__Body",
+     "part": "Body",
+     "seg": null,
+     "size": [
+      1.53,
+      1.58,
+      0.87
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 252
+    },
+    {
+     "center": [
+      0.0,
+      1.2625,
+      -0.0425
+     ],
+     "collide": true,
+     "color": [
+      200,
+      206,
+      214
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "ToyRobot__Tin",
+     "part": "Tin",
+     "seg": null,
+     "size": [
+      1.48,
+      1.935,
+      0.705
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 248
+    },
+    {
+     "center": [
+      0.0,
+      1.32,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      60,
+      62,
+      74
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "ToyRobot__Joints",
+     "part": "Joints",
+     "seg": null,
+     "size": [
+      1.48,
+      2.2,
+      0.5
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 308
+    },
+    {
+     "center": [
+      0.0,
+      1.4067,
+      0.1261
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Z",
+     "material": "SmoothPlastic",
+     "name": "ToyRobot__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      1.38,
+      1.7667,
+      1.1422
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 340
+    },
+    {
+     "center": [
+      0.0,
+      1.4725,
+      -0.1887
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "ToyRobot__Red",
+     "part": "Red",
+     "seg": null,
+     "size": [
+      0.98,
+      1.135,
+      0.5575
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 124
+    },
+    {
+     "center": [
+      0.0,
+      1.26,
+      -0.43
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "cyl:Z",
+     "material": "SmoothPlastic",
+     "name": "ToyRobot__Dial",
+     "part": "Dial",
+     "seg": null,
+     "size": [
+      0.34,
+      0.34,
+      0.06
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    },
+    {
+     "center": [
+      0.0,
+      1.4612,
+      -0.375
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyRobot__Dark",
+     "part": "Dark",
+     "seg": null,
+     "size": [
+      0.66,
+      0.7575,
+      0.17
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 120
+    },
+    {
+     "center": [
+      0.0,
+      2.0,
+      -0.335
+     ],
+     "collide": true,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "cyl:Z",
+     "material": "Neon",
+     "name": "ToyRobot__Eyes",
+     "part": "Eyes",
+     "seg": null,
+     "size": [
+      0.5407,
+      0.19,
+      0.04
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 72
+    },
+    {
+     "center": [
+      0.0,
+      2.47,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "ToyRobot__Bulb",
+     "part": "Bulb",
+     "seg": null,
+     "size": [
+      0.18,
+      0.18,
+      0.18
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 80
+    }
+   ],
+   "size": [
+    1.53,
+    2.56,
+    1.2072
+   ],
+   "tris": 1588
+  },
+  "ToyTrain": {
+   "anchors": {
+    "Top": [
+     0.0,
+     2.295,
+     -0.025
+    ]
+   },
+   "category": "toy",
+   "center": [
+    0.0,
+    1.1475,
+    -0.025
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      0.97,
+      0.025
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyTrain__Body",
+     "part": "Body",
+     "seg": null,
+     "size": [
+      1.38,
+      1.94,
+      2.13
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 400
+    },
+    {
+     "center": [
+      0.0,
+      1.32,
+      0.0275
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyTrain__Dark",
+     "part": "Dark",
+     "seg": null,
+     "size": [
+      1.46,
+      1.9,
+      2.215
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 332
+    },
+    {
+     "center": [
+      0.0,
+      1.2742,
+      0.05
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Z",
+     "material": "SmoothPlastic",
+     "name": "ToyTrain__Trim",
+     "part": "Trim",
+     "seg": null,
+     "size": [
+      1.45,
+      2.0416,
+      2.56
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 568
+    },
+    {
+     "center": [
+      0.0,
+      1.105,
+      -0.1025
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyTrain__Blue",
+     "part": "Blue",
+     "seg": null,
+     "size": [
+      1.52,
+      2.15,
+      2.665
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 192
+    },
+    {
+     "center": [
+      0.0,
+      0.824,
+      0.3325
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "ToyTrain__Rods",
+     "part": "Rods",
+     "seg": null,
+     "size": [
+      1.55,
+      1.208,
+      2.105
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 72
+    },
+    {
+     "center": [
+      0.0,
+      1.78,
+      -1.025
+     ],
+     "collide": true,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "cyl:Z",
+     "material": "Neon",
+     "name": "ToyTrain__Lamp",
+     "part": "Lamp",
+     "seg": null,
+     "size": [
+      0.1299,
+      0.15,
+      0.04
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 20
+    }
+   ],
+   "size": [
+    1.55,
+    2.295,
+    2.82
+   ],
+   "tris": 1584
+  },
+  "WrapSheet": {
+   "anchors": {},
+   "category": "fx",
+   "center": [
+    0.0,
+    0.0009,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      0.0009,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "WrapSheet__Paper",
+     "part": "Paper",
+     "seg": null,
+     "size": [
+      2.8028,
+      0.1175,
+      2.8035
+     ],
+     "tint": "Paper",
+     "transparency": 0,
+     "tris": 320
+    }
+   ],
+   "size": [
+    2.8028,
+    0.1175,
+    2.8035
+   ],
+   "tris": 320
+  }
+ },
+ "set": "Toys",
+ "units": "studs",
+ "version": 1
+}

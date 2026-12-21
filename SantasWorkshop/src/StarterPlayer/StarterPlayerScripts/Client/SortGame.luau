@@ -284,7 +284,8 @@ end
 
 local function onSortState(itemId: any, ok: any, color: any)
 	local c = current
-	if not c or c.id ~= itemId then
+	-- ids are compared as strings on both sides (the server sends tostring(item.id))
+	if not c or tostring(c.id) ~= tostring(itemId) then
 		return
 	end
 	if ok == false then

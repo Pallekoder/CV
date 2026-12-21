@@ -29,7 +29,7 @@ You are the LEAD of an AI game team building **Santa's Workshop Tycoon**. M1 (cl
 - **Importing meshes** replaces the placeholders with the real art. No code change is needed.
 
 ## M2 steps (on the PC)
-1. **Studio and MCP.** Open Studio and check the `Roblox_Studio` MCP with `list_roblox_studios`. Create a new place, "Santa's Workshop Tycoon". In Game Settings → Security, turn on Studio Access to API Services so DataStore can be tested.
+1. **Studio and MCP.** Open Studio and check the `Roblox_Studio` MCP with `list_roblox_studios`. Create the place from `SantasWorkshop.rbxlx`, or from an **empty** place (not the Baseplate template). Keep Workspace.StreamingEnabled **off**: the project file sets it, and the map is small. In Game Settings → Security, turn on Studio Access to API Services so DataStore can be tested.
 2. **Scripts.** Either open `SantasWorkshop.rbxlx` (run `tools/build.sh` first if it's missing) and save it as the place, or copy `tools/studio.py` from `CarTycoon/tools/`, set `PLACE`, and `push`. studio.py must map `.client.luau` → LocalScript; check this, since earlier projects only had `.server.luau`. Keep LF endings.
 3. **Playtest with placeholders first**, using `start_stop_play` and `screen_capture`. The goal is the whole loop working before any upload. Use the P0 checklist in TRACKER.md.
 4. **Import meshes**, one set at a time (Toys, Decor, Machines, Characters, Workshop, Outdoor). **Ask the owner before every upload.**

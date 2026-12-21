@@ -14,6 +14,10 @@
 -- segment has a Motor6D it is driven through Transform; otherwise (AssetLib welds
 -- non-rig parts to Root) the part's weld is disabled and the part anchored LOCALLY
 -- on this client only, then swung about the anchor relative to Root every frame.
+--
+-- Gates: the TurnGate `Arm` segment swings about its `Hinge` anchor (Z) the same way, but
+-- eases toward an angle instead of spinning: GateOpenDeg (artist meta, -88 = up) while the
+-- model attribute GateOpen is true, else 0 (down). StationService sets both attributes.
 
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -50,16 +54,19 @@ type Spinner = {
 	rel: { CFrame },
 	angle: number,
 	near: boolean,
+	gate: boolean,
 }
 
 local rigs: { [Model]: RigState } = {}
 local spinners: { [Model]: Spinner } = {}
 
 local RIG_KINDS = { Elf = true, Reindeer = true, Repairer = true }
-local SPIN: { [string]: { seg: string, anchor: string, axis: Vector3, speed: number } } = {
+local SPIN: { [string]: { seg: string, anchor: string, axis: Vector3, speed: number, gate: boolean? } } = {
 	ToyDropper = { seg = "Gear", anchor = "GearAxis", axis = Vector3.xAxis, speed = 1.6 },
 	MagicMaker = { seg = "Star", anchor = "StarCenter", axis = Vector3.yAxis, speed = 1.2 },
 	Sorter = { seg = "Spinner", anchor = "SpinAxis", axis = Vector3.yAxis, speed = 0.7 },
+	-- speed for a gate = easing rate (1/s) toward the target angle
+	TurnGate = { seg = "Arm", anchor = "Hinge", axis = Vector3.zAxis, speed = 9, gate = true },
 }
 
 local function assetName(m: Model): string
@@ -173,6 +180,7 @@ local function addSpinner(m: Model)
 		rel = rel,
 		angle = 0,
 		near = true,
+		gate = spec.gate == true,
 	}
 end
 
@@ -208,7 +216,8 @@ local function updateCulling()
 	end
 	local cp = cam.CFrame.Position
 	for m, s in rigs do
-		s.near = (m:GetPivot().Position - cp).Magnitude < CULL
+		-- hidden rigs (flown teams, EndingService sets Hidden) are not animated
+		s.near = m:GetAttribute("Hidden") ~= true and (m:GetPivot().Position - cp).Magnitude < CULL
 		if next(s.motors) == nil and s.retries < 10 then
 			s.retries += 1
 			s.motors = Rig.motors(m)
@@ -242,8 +251,24 @@ local function stepRig(s: RigState, now: number, serverNow: number)
 	Rig.apply(s.motors, pose)
 end
 
+local function gateTarget(m: Model): number
+	if m:GetAttribute("GateOpen") ~= true then
+		return 0
+	end
+	local deg = m:GetAttribute("GateOpenDeg")
+	return math.rad(if type(deg) == "number" then deg else -88)
+end
+
 local function stepSpinner(s: Spinner, dt: number)
-	s.angle = (s.angle + s.speed * dt) % (math.pi * 2)
+	if s.gate then
+		local target = gateTarget(s.model)
+		s.angle += (target - s.angle) * (1 - math.exp(-s.speed * dt))
+		if math.abs(target - s.angle) < 1e-3 then
+			s.angle = target
+		end
+	else
+		s.angle = (s.angle + s.speed * dt) % (math.pi * 2)
+	end
 	local motor = s.motor
 	if motor then
 		motor.Transform = CFrame.fromAxisAngle(s.axis, s.angle)

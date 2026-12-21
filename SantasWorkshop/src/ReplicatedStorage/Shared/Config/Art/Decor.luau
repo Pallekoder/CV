@@ -3,6 +3,61 @@
 -- Axes: Roblox model space, front = -Z, origin = model pivot. Units: studs.
 
 local M: { [string]: any } = {
+	CookieTable = {
+		category = "prop",
+		size = Vector3.new(4.96, 3.52, 2.96),
+		center = Vector3.new(0, 1.76, 0),
+		tris = 3158,
+		objects = {
+			{ name = "CookieTable__Cloth", part = "Cloth", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(0, 2.15, 0), size = Vector3.new(4.9, 0.5, 2.9), hint = "box" },
+			{ name = "CookieTable__White", part = "White", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 2.555, 0), size = Vector3.new(4.96, 1.63, 2.96), hint = "cyl:Y" },
+			{ name = "CookieTable__Legs", part = "Legs", seg = nil, tint = nil, color = Color3.fromRGB(110, 68, 40), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 1.15, 0), size = Vector3.new(4.44, 2.3, 2.44), hint = "box" },
+			{ name = "CookieTable__Gingerbread", part = "Gingerbread", seg = nil, tint = nil, color = Color3.fromRGB(176, 128, 84), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.25, 2.84, 0.12), size = Vector3.new(0.544, 0.85, 0.09), hint = "box" },
+			{ name = "CookieTable__Cookies", part = "Cookies", seg = nil, tint = nil, color = Color3.fromRGB(214, 180, 140), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-1.0861, 2.605, -0.375), size = Vector3.new(0.9478, 0.24, 0.85), hint = "cyl:Y" },
+			{ name = "CookieTable__Choc", part = "Choc", seg = nil, tint = nil, color = Color3.fromRGB(122, 80, 52), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.1649, 2.75, -0.3559), size = Vector3.new(3.1502, 0.15, 0.5683), hint = "cyl:Y" },
+			{ name = "CookieTable__Glass", part = "Glass", seg = nil, tint = nil, color = Color3.fromRGB(200, 235, 255), material = Enum.Material.Glass, transparency = 0.55, collide = false, center = Vector3.new(0.45, 2.72, -0.55), size = Vector3.new(0.42, 0.6, 0.42), hint = "cyl:Y" },
+			{ name = "CookieTable__Gold", part = "Gold", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(1.87, 2.47, 0.6), size = Vector3.new(0.74, 0.2078, 0.6), hint = "cyl:Y" },
+			{ name = "CookieTable__Blue", part = "Blue", seg = nil, tint = nil, color = Color3.fromRGB(52, 110, 200), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.85, 2.72, 0.55), size = Vector3.new(0.54, 0.22, 0.54), hint = "cyl:Y" },
+			{ name = "CookieTable__Jar", part = "Jar", seg = nil, tint = nil, color = Color3.fromRGB(250, 236, 210), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.25, 2.83, 0.65), size = Vector3.new(0.92, 0.82, 0.92), hint = "cyl:Y" },
+			{ name = "CookieTable__Red", part = "Red", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.03, 2.97, 0.17), size = Vector3.new(3.98, 1.1, 1.68), hint = "cyl:Y" },
+			{ name = "CookieTable__Flame", part = "Flame", seg = nil, tint = nil, color = Color3.fromRGB(255, 214, 120), material = Enum.Material.Neon, transparency = 0, collide = true, center = Vector3.new(1.8, 3.08, 0.6), size = Vector3.new(0.1331, 0.26, 0.1331), hint = "ball" },
+		},
+		anchors = {
+			Stand = Vector3.new(0, 0, -2.4),
+		},
+		extra = {
+
+		},
+		meta = {
+
+		},
+	},
+	HarnessRack = {
+		category = "prop",
+		size = Vector3.new(6.0038, 6.92, 1.9),
+		center = Vector3.new(0.0719, 3.46, 0),
+		tris = 2668,
+		objects = {
+			{ name = "HarnessRack__Frame", part = "Frame", seg = nil, tint = nil, color = Color3.fromRGB(110, 68, 40), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 3.25, 0), size = Vector3.new(5.86, 6.5, 1.9), hint = "box" },
+			{ name = "HarnessRack__Rails", part = "Rails", seg = nil, tint = nil, color = Color3.fromRGB(160, 104, 60), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 1.7416, 0), size = Vector3.new(5.3, 2.2831, 0.3), hint = "cyl:X" },
+			{ name = "HarnessRack__Leather", part = "Leather", seg = nil, tint = nil, color = Color3.fromRGB(122, 80, 52), material = Enum.Material.Leather, transparency = 0, collide = true, center = Vector3.new(1.4962, 4.4464, -0.5725), size = Vector3.new(3.1553, 3.0433, 0.105), hint = "box" },
+			{ name = "HarnessRack__Collar", part = "Collar", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(-1.6502, 5.0224, -0.42), size = Vector3.new(1.5559, 2.262, 0.4), hint = "box" },
+			{ name = "HarnessRack__Brass", part = "Brass", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 5.3, -0.3), size = Vector3.new(5.7945, 3.24, 1.12), hint = "ball" },
+			{ name = "HarnessRack__Dark", part = "Dark", seg = nil, tint = nil, color = Color3.fromRGB(28, 28, 34), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.115, 4.4641, -0.555), size = Vector3.new(3.37, 1.3281, 0.53), hint = "box" },
+			{ name = "HarnessRack__Blanket", part = "Blanket", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(0.6144, 1.725, -0.1451), size = Vector3.new(4.4289, 3.05, 1.2901), hint = "box" },
+			{ name = "HarnessRack__Trim", part = "Trim", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.7242, 2.22, -0.13), size = Vector3.new(4.6517, 4.06, 1.3), hint = "box" },
+			{ name = "HarnessRack__Padding", part = "Padding", seg = nil, tint = nil, color = Color3.fromRGB(250, 236, 210), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(-1.6501, 5.0211, -0.44), size = Vector3.new(1.1031, 1.648, 0.18), hint = "box" },
+		},
+		anchors = {
+			Front = Vector3.new(0, 3.5, -1),
+		},
+		extra = {
+
+		},
+		meta = {
+
+		},
+	},
 	PaperRack = {
 		category = "prop",
 		size = Vector3.new(6.2, 7.15, 2.6),
@@ -33,20 +88,20 @@ local M: { [string]: any } = {
 	},
 	RibbonWall = {
 		category = "prop",
-		size = Vector3.new(8.2, 8, 0.97),
-		center = Vector3.new(0, 4, 0.035),
-		tris = 3356,
+		size = Vector3.new(8.2, 8, 1.1447),
+		center = Vector3.new(0, 4, -0.0524),
+		tris = 3188,
 		objects = {
 			{ name = "RibbonWall__Board", part = "Board", seg = nil, tint = nil, color = Color3.fromRGB(250, 236, 210), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 4, 0.36), size = Vector3.new(7.6, 7.4, 0.2), hint = "box" },
 			{ name = "RibbonWall__Frame", part = "Frame", seg = nil, tint = nil, color = Color3.fromRGB(110, 68, 40), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 4, 0.035), size = Vector3.new(8.2, 8, 0.97), hint = "box" },
-			{ name = "RibbonWall__Spools", part = "Spools", seg = nil, tint = nil, color = Color3.fromRGB(206, 160, 112), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 4.05, -0.12), size = Vector3.new(6.44, 4.74, 0.62), hint = "cyl:Z" },
-			{ name = "RibbonWall__Steel", part = "Steel", seg = nil, tint = nil, color = Color3.fromRGB(150, 156, 168), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(1.6, 0.99, 0.1539), size = Vector3.new(0.4619, 0.03, 0.4459), hint = "box" },
-			{ name = "RibbonWall__RTred", part = "RTred", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 4.225, -0.1683), size = Vector3.new(7.2, 6.55, 0.5366), hint = "box" },
-			{ name = "RibbonWall__RTgreen", part = "RTgreen", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.22, 3.66, -0.0988), size = Vector3.new(5.8, 5.32, 0.6576), hint = "cyl:Z" },
-			{ name = "RibbonWall__RGold", part = "RGold", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 4.1036, -0.0973), size = Vector3.new(6.5212, 6.3727, 0.6546), hint = "cyl:Z" },
-			{ name = "RibbonWall__RTblue", part = "RTblue", seg = nil, tint = nil, color = Color3.fromRGB(52, 110, 200), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.9, 3.4576, -0.0983), size = Vector3.new(4.44, 5.7248, 0.6567), hint = "cyl:Z" },
-			{ name = "RibbonWall__RPurple", part = "RPurple", seg = nil, tint = nil, color = Color3.fromRGB(128, 80, 180), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.9, 2.41, -0.1737), size = Vector3.new(4.44, 4.1201, 0.5075), hint = "cyl:Z" },
-			{ name = "RibbonWall__RPink", part = "RPink", seg = nil, tint = nil, color = Color3.fromRGB(240, 120, 170), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.9, 2.6545, -0.0975), size = Vector3.new(4.28, 3.471, 0.655), hint = "cyl:Z" },
+			{ name = "RibbonWall__Spools", part = "Spools", seg = nil, tint = nil, color = Color3.fromRGB(206, 160, 112), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 4.15, -0.14), size = Vector3.new(6.71, 4.56, 0.86), hint = "cyl:X" },
+			{ name = "RibbonWall__Steel", part = "Steel", seg = nil, tint = nil, color = Color3.fromRGB(150, 156, 168), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(1.6, 0.99, 0.1539), size = Vector3.new(0.471, 0.06, 0.4501), hint = "box" },
+			{ name = "RibbonWall__RTred", part = "RTred", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 4.225, -0.2024), size = Vector3.new(7.2, 6.55, 0.8447), hint = "cyl:X" },
+			{ name = "RibbonWall__RTgreen", part = "RTgreen", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.2975, 3.65, -0.1275), size = Vector3.new(5.955, 5.3, 0.715), hint = "cyl:X" },
+			{ name = "RibbonWall__RGold", part = "RGold", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 4.145, -0.1822), size = Vector3.new(6.5212, 6.29, 0.8245), hint = "cyl:X" },
+			{ name = "RibbonWall__RTblue", part = "RTblue", seg = nil, tint = nil, color = Color3.fromRGB(52, 110, 200), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.9, 3.6246, -0.1575), size = Vector3.new(4.6, 5.4707, 0.775), hint = "cyl:X" },
+			{ name = "RibbonWall__RPurple", part = "RPurple", seg = nil, tint = nil, color = Color3.fromRGB(128, 80, 180), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.9, 2.5489, -0.2024), size = Vector3.new(4.75, 3.8022, 0.7248), hint = "cyl:X" },
+			{ name = "RibbonWall__RPink", part = "RPink", seg = nil, tint = nil, color = Color3.fromRGB(240, 120, 170), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.9, 2.74, -0.1425), size = Vector3.new(4.5, 3.48, 0.745), hint = "cyl:X" },
 		},
 		anchors = {
 			Front = Vector3.new(0, 4, -0.5),

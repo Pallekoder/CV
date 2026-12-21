@@ -12,8 +12,8 @@ local M: { [string]: any } = {
 			{ name = "CandyFence__Candy", part = "Candy", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.485, 0), size = Vector3.new(10.34, 3.37, 0.357), hint = "cyl:Z" },
 			{ name = "CandyFence__Stripes", part = "Stripes", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.4542, 0), size = Vector3.new(10.34, 3.3084, 0.36), hint = "box" },
 			{ name = "CandyFence__Snow", part = "Snow", seg = nil, tint = nil, color = Color3.fromRGB(236, 244, 255), material = Enum.Material.Snow, transparency = 0, collide = true, center = Vector3.new(0, 1.4185, 0), size = Vector3.new(9.4708, 3.387, 1.1), hint = "ball" },
-			{ name = "CandyFence__Garland", part = "Garland", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.Grass, transparency = 0, collide = true, center = Vector3.new(0, 1.1215, -0.05), size = Vector3.new(8.4071, 0.7201, 0.32), hint = "box" },
-			{ name = "CandyFence__Bows", part = "Bows", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(0, 0.973, -0.2), size = Vector3.new(4.9553, 0.326, 0.2382), hint = "ball" },
+			{ name = "CandyFence__Garland", part = "Garland", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.Grass, transparency = 0, collide = false, center = Vector3.new(0, 1.1215, -0.05), size = Vector3.new(8.4071, 0.7201, 0.32), hint = "box" },
+			{ name = "CandyFence__Bows", part = "Bows", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = false, center = Vector3.new(0, 0.973, -0.2), size = Vector3.new(4.9553, 0.326, 0.2382), hint = "ball" },
 		},
 		anchors = {
 			Left = Vector3.new(-5, 0, 0),
@@ -85,7 +85,7 @@ local M: { [string]: any } = {
 		objects = {
 			{ name = "HayBale__Hay", part = "Hay", seg = nil, tint = nil, color = Color3.fromRGB(228, 196, 110), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(-0.2766, 1.3803, -0.0839), size = Vector3.new(4.5531, 2.7605, 3.9314), hint = "box" },
 			{ name = "HayBale__Twine", part = "Twine", seg = nil, tint = nil, color = Color3.fromRGB(122, 80, 52), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(0, 1.2, 0), size = Vector3.new(2.16, 2.48, 2.98), hint = "box" },
-			{ name = "HayBale__Tufts", part = "Tufts", seg = nil, tint = nil, color = Color3.fromRGB(206, 160, 112), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.0255, 1.4938, -0.0092), size = Vector3.new(4.7529, 2.5695, 4.2192), hint = "box" },
+			{ name = "HayBale__Tufts", part = "Tufts", seg = nil, tint = nil, color = Color3.fromRGB(206, 160, 112), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(-0.0255, 1.4938, -0.0092), size = Vector3.new(4.7529, 2.5695, 4.2192), hint = "box" },
 		},
 		anchors = {
 		},
@@ -107,7 +107,7 @@ local M: { [string]: any } = {
 			{ name = "LampPost__Bulb", part = "Bulb", seg = nil, tint = nil, color = Color3.fromRGB(255, 214, 120), material = Enum.Material.Neon, transparency = 0, collide = false, center = Vector3.new(0, 8.4, 0), size = Vector3.new(0.52, 1.1, 0.52), hint = "cyl:Y" },
 			{ name = "LampPost__Ribbon", part = "Ribbon", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 4.34, -0.066), size = Vector3.new(0.7088, 5.3599, 0.7521), hint = "box" },
 			{ name = "LampPost__Snow", part = "Snow", seg = nil, tint = nil, color = Color3.fromRGB(236, 244, 255), material = Enum.Material.Snow, transparency = 0, collide = true, center = Vector3.new(0, 9.82, 0), size = Vector3.new(1.2972, 0.5208, 1.364), hint = "ball" },
-			{ name = "LampPost__Holly", part = "Holly", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.0069, 6.95, 0), size = Vector3.new(0.8783, 0.308, 0.8784), hint = "ball" },
+			{ name = "LampPost__Holly", part = "Holly", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(-0.0069, 6.95, 0), size = Vector3.new(0.8783, 0.308, 0.8784), hint = "ball" },
 		},
 		anchors = {
 			Light = Vector3.new(0, 8.4, 0),
@@ -188,8 +188,8 @@ local M: { [string]: any } = {
 			{ name = "PlotSign__Board", part = "Board", seg = nil, tint = nil, color = Color3.fromRGB(250, 236, 210), material = Enum.Material.Wood, transparency = 0, collide = true, center = Vector3.new(0, 4, 0), size = Vector3.new(6.8, 3.2, 0.3), hint = "box" },
 			{ name = "PlotSign__Roof", part = "Roof", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 6.525, 0), size = Vector3.new(8.8211, 1.1244, 1.6), hint = "box" },
 			{ name = "PlotSign__Snow", part = "Snow", seg = nil, tint = nil, color = Color3.fromRGB(236, 244, 255), material = Enum.Material.Snow, transparency = 0, collide = true, center = Vector3.new(0, 3.5438, -0.0712), size = Vector3.new(8.8168, 7.7525, 1.8525), hint = "ball" },
-			{ name = "PlotSign__Holly", part = "Holly", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-3.2829, 5.4868, -0.25), size = Vector3.new(0.8645, 1.0833, 0.2042), hint = "ball" },
-			{ name = "PlotSign__Berries", part = "Berries", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-2.825, 5.125, -0.38), size = Vector3.new(0.4647, 0.49, 0.2042), hint = "ball" },
+			{ name = "PlotSign__Holly", part = "Holly", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(-3.2829, 5.4868, -0.25), size = Vector3.new(0.8645, 1.0833, 0.2042), hint = "ball" },
+			{ name = "PlotSign__Berries", part = "Berries", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(-2.825, 5.125, -0.38), size = Vector3.new(0.4647, 0.49, 0.2042), hint = "ball" },
 			{ name = "PlotSign__Robin", part = "Robin", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(1.3311, 7.34, 0), size = Vector3.new(1.2562, 0.82, 0.576), hint = "ball" },
 			{ name = "PlotSign__Beak", part = "Beak", seg = nil, tint = nil, color = Color3.fromRGB(240, 130, 40), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(2, 7.53, 0), size = Vector3.new(0.18, 0.12, 0.12), hint = "box" },
 		},
@@ -248,7 +248,7 @@ local M: { [string]: any } = {
 		objects = {
 			{ name = "SnowDrift3__Snow", part = "Snow", seg = nil, tint = nil, color = Color3.fromRGB(236, 244, 255), material = Enum.Material.Snow, transparency = 0, collide = true, center = Vector3.new(-0.1126, 1.275, 0.0729), size = Vector3.new(8.2799, 2.95, 6.5977), hint = "ball" },
 			{ name = "SnowDrift3__Shrub", part = "Shrub", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-1.0016, 1.7813, -0.4078), size = Vector3.new(2.453, 1.8374, 2.1291), hint = "ball" },
-			{ name = "SnowDrift3__Berries", part = "Berries", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-1.0176, 1.5998, -0.3687), size = Vector3.new(2.3277, 0.905, 2.1041), hint = "ball" },
+			{ name = "SnowDrift3__Berries", part = "Berries", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = false, center = Vector3.new(-1.0176, 1.5998, -0.3687), size = Vector3.new(2.3277, 0.905, 2.1041), hint = "ball" },
 		},
 		anchors = {
 		},

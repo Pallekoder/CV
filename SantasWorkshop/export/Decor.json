@@ -1,0 +1,2082 @@
+{
+ "axes": "roblox=(bx,bz,-by); model front faces -Z (Blender +Y); origin = model pivot",
+ "fbx": "Decor.fbx",
+ "models": {
+  "CookieTable": {
+   "anchors": {
+    "Stand": [
+     0.0,
+     0.0,
+     -2.4
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    1.76,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      2.15,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "Fabric",
+     "name": "CookieTable__Cloth",
+     "part": "Cloth",
+     "seg": null,
+     "size": [
+      4.9,
+      0.5,
+      2.9
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    },
+    {
+     "center": [
+      0.0,
+      2.555,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "CookieTable__White",
+     "part": "White",
+     "seg": null,
+     "size": [
+      4.96,
+      1.63,
+      2.96
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1446
+    },
+    {
+     "center": [
+      0.0,
+      1.15,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "CookieTable__Legs",
+     "part": "Legs",
+     "seg": null,
+     "size": [
+      4.44,
+      2.3,
+      2.44
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 476
+    },
+    {
+     "center": [
+      -0.25,
+      2.84,
+      0.12
+     ],
+     "collide": true,
+     "color": [
+      176,
+      128,
+      84
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "CookieTable__Gingerbread",
+     "part": "Gingerbread",
+     "seg": null,
+     "size": [
+      0.544,
+      0.85,
+      0.09
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 76
+    },
+    {
+     "center": [
+      -1.0861,
+      2.605,
+      -0.375
+     ],
+     "collide": true,
+     "color": [
+      214,
+      180,
+      140
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "CookieTable__Cookies",
+     "part": "Cookies",
+     "seg": null,
+     "size": [
+      0.9478,
+      0.24,
+      0.85
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 312
+    },
+    {
+     "center": [
+      0.1649,
+      2.75,
+      -0.3559
+     ],
+     "collide": true,
+     "color": [
+      122,
+      80,
+      52
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "CookieTable__Choc",
+     "part": "Choc",
+     "seg": null,
+     "size": [
+      3.1502,
+      0.15,
+      0.5683
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 124
+    },
+    {
+     "center": [
+      0.45,
+      2.72,
+      -0.55
+     ],
+     "collide": false,
+     "color": [
+      200,
+      235,
+      255
+     ],
+     "hint": "cyl:Y",
+     "material": "Glass",
+     "name": "CookieTable__Glass",
+     "part": "Glass",
+     "seg": null,
+     "size": [
+      0.42,
+      0.6,
+      0.42
+     ],
+     "tint": null,
+     "transparency": 0.55,
+     "tris": 44
+    },
+    {
+     "center": [
+      1.87,
+      2.47,
+      0.6
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "CookieTable__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      0.74,
+      0.2078,
+      0.6
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 80
+    },
+    {
+     "center": [
+      0.85,
+      2.72,
+      0.55
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "CookieTable__Blue",
+     "part": "Blue",
+     "seg": null,
+     "size": [
+      0.54,
+      0.22,
+      0.54
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 24
+    },
+    {
+     "center": [
+      -0.25,
+      2.83,
+      0.65
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "CookieTable__Jar",
+     "part": "Jar",
+     "seg": null,
+     "size": [
+      0.92,
+      0.82,
+      0.92
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 118
+    },
+    {
+     "center": [
+      -0.03,
+      2.97,
+      0.17
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "CookieTable__Red",
+     "part": "Red",
+     "seg": null,
+     "size": [
+      3.98,
+      1.1,
+      1.68
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 350
+    },
+    {
+     "center": [
+      1.8,
+      3.08,
+      0.6
+     ],
+     "collide": true,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "CookieTable__Flame",
+     "part": "Flame",
+     "seg": null,
+     "size": [
+      0.1331,
+      0.26,
+      0.1331
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 64
+    }
+   ],
+   "size": [
+    4.96,
+    3.52,
+    2.96
+   ],
+   "tris": 3158
+  },
+  "HarnessRack": {
+   "anchors": {
+    "Front": [
+     0.0,
+     3.5,
+     -1.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0719,
+    3.46,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      3.25,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "HarnessRack__Frame",
+     "part": "Frame",
+     "seg": null,
+     "size": [
+      5.86,
+      6.5,
+      1.9
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 472
+    },
+    {
+     "center": [
+      0.0,
+      1.7416,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      160,
+      104,
+      60
+     ],
+     "hint": "cyl:X",
+     "material": "Wood",
+     "name": "HarnessRack__Rails",
+     "part": "Rails",
+     "seg": null,
+     "size": [
+      5.3,
+      2.2831,
+      0.3
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 64
+    },
+    {
+     "center": [
+      1.4962,
+      4.4464,
+      -0.5725
+     ],
+     "collide": true,
+     "color": [
+      122,
+      80,
+      52
+     ],
+     "hint": "box",
+     "material": "Leather",
+     "name": "HarnessRack__Leather",
+     "part": "Leather",
+     "seg": null,
+     "size": [
+      3.1553,
+      3.0433,
+      0.105
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 172
+    },
+    {
+     "center": [
+      -1.6502,
+      5.0224,
+      -0.42
+     ],
+     "collide": true,
+     "color": [
+      140,
+      24,
+      32
+     ],
+     "hint": "box",
+     "material": "Fabric",
+     "name": "HarnessRack__Collar",
+     "part": "Collar",
+     "seg": null,
+     "size": [
+      1.5559,
+      2.262,
+      0.4
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 224
+    },
+    {
+     "center": [
+      0.0,
+      5.3,
+      -0.3
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "ball",
+     "material": "Metal",
+     "name": "HarnessRack__Brass",
+     "part": "Brass",
+     "seg": null,
+     "size": [
+      5.7945,
+      3.24,
+      1.12
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1168
+    },
+    {
+     "center": [
+      -0.115,
+      4.4641,
+      -0.555
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "HarnessRack__Dark",
+     "part": "Dark",
+     "seg": null,
+     "size": [
+      3.37,
+      1.3281,
+      0.53
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 96
+    },
+    {
+     "center": [
+      0.6144,
+      1.725,
+      -0.1451
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "Fabric",
+     "name": "HarnessRack__Blanket",
+     "part": "Blanket",
+     "seg": null,
+     "size": [
+      4.4289,
+      3.05,
+      1.2901
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 220
+    },
+    {
+     "center": [
+      0.7242,
+      2.22,
+      -0.13
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "HarnessRack__Trim",
+     "part": "Trim",
+     "seg": null,
+     "size": [
+      4.6517,
+      4.06,
+      1.3
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 84
+    },
+    {
+     "center": [
+      -1.6501,
+      5.0211,
+      -0.44
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "box",
+     "material": "Fabric",
+     "name": "HarnessRack__Padding",
+     "part": "Padding",
+     "seg": null,
+     "size": [
+      1.1031,
+      1.648,
+      0.18
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 168
+    }
+   ],
+   "size": [
+    6.0038,
+    6.92,
+    1.9
+   ],
+   "tris": 2668
+  },
+  "PaperRack": {
+   "anchors": {
+    "Front": [
+     0.0,
+     3.5,
+     -1.25
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    3.575,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      3.2,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      160,
+      104,
+      60
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "PaperRack__Frame",
+     "part": "Frame",
+     "seg": null,
+     "size": [
+      6.0,
+      6.4,
+      2.3
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 140
+    },
+    {
+     "center": [
+      0.0,
+      3.575,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "PaperRack__Trim",
+     "part": "Trim",
+     "seg": null,
+     "size": [
+      6.2,
+      7.15,
+      2.6
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 284
+    },
+    {
+     "center": [
+      0.0,
+      4.3573,
+      -0.0727
+     ],
+     "collide": true,
+     "color": [
+      214,
+      180,
+      140
+     ],
+     "hint": "cyl:X",
+     "material": "Cardboard",
+     "name": "PaperRack__Cores",
+     "part": "Cores",
+     "seg": null,
+     "size": [
+      5.3,
+      3.1454,
+      1.2542
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 336
+    },
+    {
+     "center": [
+      0.0,
+      4.03,
+      -0.62
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "cyl:X",
+     "material": "Metal",
+     "name": "PaperRack__Cutter",
+     "part": "Cutter",
+     "seg": null,
+     "size": [
+      5.5,
+      2.7693,
+      0.08
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 60
+    },
+    {
+     "center": [
+      -0.11,
+      3.6879,
+      -0.0621
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "PaperRack__Tred",
+     "part": "Tred",
+     "seg": null,
+     "size": [
+      5.02,
+      6.7042,
+      1.0456
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 232
+    },
+    {
+     "center": [
+      -0.0001,
+      3.2452,
+      0.1522
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "PaperRack__Tgreen",
+     "part": "Tgreen",
+     "seg": null,
+     "size": [
+      5.2402,
+      5.8295,
+      1.1245
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 80
+    },
+    {
+     "center": [
+      -1.0767,
+      2.5796,
+      -0.276
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "PaperRack__Tblue",
+     "part": "Tblue",
+     "seg": null,
+     "size": [
+      3.0867,
+      4.4607,
+      1.172
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 108
+    },
+    {
+     "center": [
+      0.12,
+      3.6657,
+      0.0516
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "PaperRack__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      5.0,
+      6.6286,
+      0.9472
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 348
+    },
+    {
+     "center": [
+      -0.3028,
+      1.9002,
+      -0.2076
+     ],
+     "collide": true,
+     "color": [
+      128,
+      80,
+      180
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "PaperRack__Purple",
+     "part": "Purple",
+     "seg": null,
+     "size": [
+      4.6343,
+      3.1196,
+      1.0352
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 108
+    },
+    {
+     "center": [
+      0.5281,
+      1.9024,
+      -0.1858
+     ],
+     "collide": true,
+     "color": [
+      240,
+      120,
+      170
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "PaperRack__Pink",
+     "part": "Pink",
+     "seg": null,
+     "size": [
+      4.1838,
+      3.1151,
+      0.9916
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 80
+    },
+    {
+     "center": [
+      0.0,
+      4.45,
+      -0.05
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "PaperRack__White",
+     "part": "White",
+     "seg": null,
+     "size": [
+      4.76,
+      3.444,
+      0.744
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 288
+    }
+   ],
+   "size": [
+    6.2,
+    7.15,
+    2.6
+   ],
+   "tris": 2064
+  },
+  "RibbonWall": {
+   "anchors": {
+    "Front": [
+     0.0,
+     4.0,
+     -0.5
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    4.0,
+    -0.0524
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      4.0,
+      0.36
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "RibbonWall__Board",
+     "part": "Board",
+     "seg": null,
+     "size": [
+      7.6,
+      7.4,
+      0.2
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 12
+    },
+    {
+     "center": [
+      0.0,
+      4.0,
+      0.035
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "RibbonWall__Frame",
+     "part": "Frame",
+     "seg": null,
+     "size": [
+      8.2,
+      8.0,
+      0.97
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 476
+    },
+    {
+     "center": [
+      0.0,
+      4.15,
+      -0.14
+     ],
+     "collide": true,
+     "color": [
+      206,
+      160,
+      112
+     ],
+     "hint": "cyl:X",
+     "material": "Wood",
+     "name": "RibbonWall__Spools",
+     "part": "Spools",
+     "seg": null,
+     "size": [
+      6.71,
+      4.56,
+      0.86
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1056
+    },
+    {
+     "center": [
+      1.6,
+      0.99,
+      0.1539
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "RibbonWall__Steel",
+     "part": "Steel",
+     "seg": null,
+     "size": [
+      0.471,
+      0.06,
+      0.4501
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 24
+    },
+    {
+     "center": [
+      0.0,
+      4.225,
+      -0.2024
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "RibbonWall__RTred",
+     "part": "RTred",
+     "seg": null,
+     "size": [
+      7.2,
+      6.55,
+      0.8447
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 384
+    },
+    {
+     "center": [
+      0.2975,
+      3.65,
+      -0.1275
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "RibbonWall__RTgreen",
+     "part": "RTgreen",
+     "seg": null,
+     "size": [
+      5.955,
+      5.3,
+      0.715
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 220
+    },
+    {
+     "center": [
+      0.0,
+      4.145,
+      -0.1822
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "RibbonWall__RGold",
+     "part": "RGold",
+     "seg": null,
+     "size": [
+      6.5212,
+      6.29,
+      0.8245
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 400
+    },
+    {
+     "center": [
+      0.9,
+      3.6246,
+      -0.1575
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "RibbonWall__RTblue",
+     "part": "RTblue",
+     "seg": null,
+     "size": [
+      4.6,
+      5.4707,
+      0.775
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 220
+    },
+    {
+     "center": [
+      -0.9,
+      2.5489,
+      -0.2024
+     ],
+     "collide": true,
+     "color": [
+      128,
+      80,
+      180
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "RibbonWall__RPurple",
+     "part": "RPurple",
+     "seg": null,
+     "size": [
+      4.75,
+      3.8022,
+      0.7248
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 176
+    },
+    {
+     "center": [
+      0.9,
+      2.74,
+      -0.1425
+     ],
+     "collide": true,
+     "color": [
+      240,
+      120,
+      170
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "RibbonWall__RPink",
+     "part": "RPink",
+     "seg": null,
+     "size": [
+      4.5,
+      3.48,
+      0.745
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 220
+    }
+   ],
+   "size": [
+    8.2,
+    8.0,
+    1.1447
+   ],
+   "tris": 3188
+  },
+  "TagBoard": {
+   "anchors": {
+    "Front": [
+     0.0,
+     3.0,
+     -0.5
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    3.045,
+    0.05
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      3.1,
+      0.32
+     ],
+     "collide": true,
+     "color": [
+      214,
+      180,
+      140
+     ],
+     "hint": "box",
+     "material": "Sand",
+     "name": "TagBoard__Cork",
+     "part": "Cork",
+     "seg": null,
+     "size": [
+      7.5,
+      5.3,
+      0.2
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 12
+    },
+    {
+     "center": [
+      0.0,
+      3.0,
+      0.05
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "TagBoard__Frame",
+     "part": "Frame",
+     "seg": null,
+     "size": [
+      8.0,
+      6.0,
+      0.9
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 176
+    },
+    {
+     "center": [
+      0.0,
+      3.24,
+      0.145
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "cyl:Z",
+     "material": "Metal",
+     "name": "TagBoard__Hooks",
+     "part": "Hooks",
+     "seg": null,
+     "size": [
+      6.6439,
+      1.48,
+      0.31
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 896
+    },
+    {
+     "center": [
+      -0.0181,
+      2.3898,
+      -0.05
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "TagBoard__String",
+     "part": "String",
+     "seg": null,
+     "size": [
+      6.9186,
+      3.0397,
+      0.52
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 260
+    },
+    {
+     "center": [
+      -0.0194,
+      3.46,
+      -0.05
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "TagBoard__Plaque",
+     "part": "Plaque",
+     "seg": null,
+     "size": [
+      6.9532,
+      5.26,
+      0.6346
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 684
+    },
+    {
+     "center": [
+      -0.4297,
+      3.3925,
+      -0.04
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "TagBoard__TagRed",
+     "part": "TagRed",
+     "seg": null,
+     "size": [
+      6.5158,
+      5.175,
+      0.5
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 240
+    },
+    {
+     "center": [
+      0.4214,
+      3.565,
+      0.06
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "TagBoard__TagGreen",
+     "part": "TagGreen",
+     "seg": null,
+     "size": [
+      4.4179,
+      4.83,
+      0.3
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 224
+    },
+    {
+     "center": [
+      1.4246,
+      3.5646,
+      0.0138
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "TagBoard__TagBlue",
+     "part": "TagBlue",
+     "seg": null,
+     "size": [
+      2.6244,
+      4.8309,
+      0.3923
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 224
+    },
+    {
+     "center": [
+      2.3346,
+      3.5658,
+      0.06
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "TagBoard__TagGold",
+     "part": "TagGold",
+     "seg": null,
+     "size": [
+      2.6495,
+      4.8285,
+      0.3
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 224
+    }
+   ],
+   "size": [
+    8.0,
+    6.09,
+    0.9
+   ],
+   "tris": 2940
+  },
+  "ToyShelves": {
+   "anchors": {
+    "Front": [
+     0.0,
+     4.5,
+     -1.25
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    4.86,
+    -0.1
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      4.3,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      160,
+      104,
+      60
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "ToyShelves__Wood",
+     "part": "Wood",
+     "seg": null,
+     "size": [
+      8.0,
+      8.6,
+      2.4
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 140
+    },
+    {
+     "center": [
+      0.0,
+      4.45,
+      -0.1
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "ToyShelves__Trim",
+     "part": "Trim",
+     "seg": null,
+     "size": [
+      8.3,
+      8.9,
+      2.75
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 292
+    },
+    {
+     "center": [
+      0.0,
+      4.5,
+      1.15
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyShelves__Back",
+     "part": "Back",
+     "seg": null,
+     "size": [
+      7.5,
+      8.4,
+      0.12
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 12
+    },
+    {
+     "center": [
+      0.0,
+      4.515,
+      -0.2149
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "ToyShelves__Red",
+     "part": "Red",
+     "seg": null,
+     "size": [
+      7.28,
+      7.83,
+      2.2701
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 648
+    },
+    {
+     "center": [
+      0.2445,
+      4.1,
+      -0.1687
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "ToyShelves__Blue",
+     "part": "Blue",
+     "seg": null,
+     "size": [
+      6.1891,
+      7.1,
+      1.0375
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 364
+    },
+    {
+     "center": [
+      1.343,
+      4.31,
+      -0.1024
+     ],
+     "collide": true,
+     "color": [
+      250,
+      210,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "ToyShelves__Yellow",
+     "part": "Yellow",
+     "seg": null,
+     "size": [
+      3.833,
+      7.52,
+      0.994
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 248
+    },
+    {
+     "center": [
+      0.015,
+      4.3556,
+      -0.0772
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "ToyShelves__White",
+     "part": "White",
+     "seg": null,
+     "size": [
+      6.43,
+      7.6287,
+      1.2543
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 460
+    },
+    {
+     "center": [
+      -0.7226,
+      5.45,
+      -0.1163
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyShelves__Black",
+     "part": "Black",
+     "seg": null,
+     "size": [
+      4.5947,
+      5.8,
+      1.0125
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 460
+    },
+    {
+     "center": [
+      -0.175,
+      5.145,
+      -0.41
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyShelves__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      6.17,
+      9.15,
+      1.94
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 432
+    },
+    {
+     "center": [
+      1.4,
+      3.315,
+      -0.315
+     ],
+     "collide": true,
+     "color": [
+      176,
+      128,
+      84
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "ToyShelves__Fur",
+     "part": "Fur",
+     "seg": null,
+     "size": [
+      0.96,
+      1.63,
+      1.07
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 304
+    },
+    {
+     "center": [
+      -2.0,
+      3.85,
+      -0.2
+     ],
+     "collide": true,
+     "color": [
+      246,
+      200,
+      170
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "ToyShelves__Skin",
+     "part": "Skin",
+     "seg": null,
+     "size": [
+      1.9804,
+      0.34,
+      0.4
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 108
+    }
+   ],
+   "size": [
+    8.3,
+    9.72,
+    2.75
+   ],
+   "tris": 3468
+  },
+  "Workbench": {
+   "anchors": {
+    "Stand": [
+     0.0,
+     0.0,
+     -2.9
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    1.86,
+    -0.24
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      3.03,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      206,
+      160,
+      112
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "Workbench__Top",
+     "part": "Top",
+     "seg": null,
+     "size": [
+      7.36,
+      1.38,
+      3.64
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 148
+    },
+    {
+     "center": [
+      0.0,
+      1.7317,
+      0.005
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "Workbench__Frame",
+     "part": "Frame",
+     "seg": null,
+     "size": [
+      8.0,
+      3.4635,
+      3.85
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 516
+    },
+    {
+     "center": [
+      0.0,
+      1.775,
+      -0.03
+     ],
+     "collide": true,
+     "color": [
+      160,
+      104,
+      60
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "Workbench__Shelf",
+     "part": "Shelf",
+     "seg": null,
+     "size": [
+      6.6,
+      2.31,
+      2.64
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 324
+    },
+    {
+     "center": [
+      0.065,
+      2.9222,
+      -0.265
+     ],
+     "collide": true,
+     "color": [
+      60,
+      62,
+      74
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Workbench__Iron",
+     "part": "Iron",
+     "seg": null,
+     "size": [
+      6.23,
+      1.3245,
+      3.99
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 152
+    },
+    {
+     "center": [
+      -0.2753,
+      2.16,
+      -0.3125
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "Workbench__Steel",
+     "part": "Steel",
+     "seg": null,
+     "size": [
+      5.8106,
+      1.84,
+      4.195
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 392
+    },
+    {
+     "center": [
+      0.2041,
+      2.12,
+      0.085
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Workbench__Red",
+     "part": "Red",
+     "seg": null,
+     "size": [
+      4.9483,
+      2.76,
+      3.49
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 600
+    },
+    {
+     "center": [
+      -0.255,
+      2.19,
+      0.465
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Workbench__Blue",
+     "part": "Blue",
+     "seg": null,
+     "size": [
+      3.43,
+      2.88,
+      2.73
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 188
+    },
+    {
+     "center": [
+      1.4552,
+      2.2333,
+      0.1169
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Workbench__Green",
+     "part": "Green",
+     "seg": null,
+     "size": [
+      2.2305,
+      2.9666,
+      1.3539
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 126
+    },
+    {
+     "center": [
+      1.5892,
+      3.095,
+      -0.4807
+     ],
+     "collide": true,
+     "color": [
+      176,
+      128,
+      84
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Workbench__Teddy",
+     "part": "Teddy",
+     "seg": null,
+     "size": [
+      1.6427,
+      0.99,
+      1.5214
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 360
+    },
+    {
+     "center": [
+      0.5588,
+      2.357,
+      -0.8408
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Workbench__Black",
+     "part": "Black",
+     "seg": null,
+     "size": [
+      4.5389,
+      2.486,
+      1.2585
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 244
+    },
+    {
+     "center": [
+      2.24,
+      3.38,
+      0.51
+     ],
+     "collide": true,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "Workbench__Bulb",
+     "part": "Bulb",
+     "seg": null,
+     "size": [
+      0.28,
+      0.28,
+      0.28
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 80
+    }
+   ],
+   "size": [
+    8.0,
+    3.72,
+    4.34
+   ],
+   "tris": 3130
+  }
+ },
+ "set": "Decor",
+ "units": "studs",
+ "version": 1
+}

@@ -185,7 +185,7 @@ end
 
 local function onWrapState(itemId: any, step: any, ok: any, reason: any)
 	local s = session
-	if not s or s.id ~= itemId then
+	if not s or tostring(s.id) ~= tostring(itemId) then
 		return
 	end
 	if ok == false then

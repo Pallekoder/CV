@@ -86,6 +86,10 @@ local StationService = {}
 StationService.SleighFull = Signal.new()
 
 local MAX_DIST = 24
+-- Turn reach (critic P2-8): the stand sits 22.8 studs from the spawn, so Turn accepts 30 studs
+-- from the stand, or MAX_DIST from the held toy itself.
+local TURN_REACH = 30
+local GATE_HOLD = 0.8 -- seconds the TurnGate arm stays up after a toy is released
 local TURN_DEG_PER_S = 720 -- visual turn speed
 local HIT_DELAY = 0.3 -- repairer: strike start -> hammer lands (Rig strike timing)
 local LOAD_ARC_TIME = 0.5
@@ -383,9 +387,60 @@ local function placeWithYaw(player: Player, item: Item, yawDeg: number)
 end
 
 ---------------------------------------------------------------- 1. Turn
+-- TurnGate arm (critic P2-2): the server only sets attributes on the TurnGate model;
+-- Client/Animate swings the `Arm` segment about the `Hinge` anchor toward GateOpenDeg
+-- (artist meta.arm.openDeg, -88 = up) while GateOpen is true. Lamp: red while a toy waits.
+local gateTokens: { [Player]: number } = {}
+
+local function gateModel(player: Player): Model?
+	return BuildService.getModel(player, "TurnGate")
+end
+
+local function setupGate(player: Player)
+	local g = gateModel(player)
+	if not g then
+		return
+	end
+	local info = AssetLib.info("Machines", "TurnGate")
+	local arm = info and info.meta and info.meta.arm
+	local deg = if arm and type(arm.openDeg) == "number" then arm.openDeg else -88
+	g:SetAttribute("GateOpenDeg", deg)
+	g:SetAttribute("GateOpen", false)
+	AssetLib.tint(g, "Lamp", pal("TGREEN"))
+end
+
+-- A toy is waiting at the gate: arm down, lamp red.
+local function gateHold(player: Player)
+	local g = gateModel(player)
+	if not g then
+		return
+	end
+	gateTokens[player] = (gateTokens[player] or 0) + 1
+	g:SetAttribute("GateOpen", false)
+	AssetLib.tint(g, "Lamp", pal("TRED"))
+end
+
+-- A toy rolls on: arm lifts, lamp green, arm drops again after GATE_HOLD.
+local function gateRelease(player: Player)
+	local g = gateModel(player)
+	if not g then
+		return
+	end
+	local token = (gateTokens[player] or 0) + 1
+	gateTokens[player] = token
+	g:SetAttribute("GateOpen", true)
+	AssetLib.tint(g, "Lamp", pal("TGREEN"))
+	task.delay(GATE_HOLD, function()
+		if gateTokens[player] == token and g.Parent then
+			g:SetAttribute("GateOpen", false)
+		end
+	end)
+end
+
 local function turnDone(player: Player, item: Item, byHand: boolean)
 	setAttr(item, "Stop", nil)
 	LineService.release(item)
+	gateRelease(player)
 	if byHand then
 		bumpCounters(player, { toysTurned = 1 })
 	end
@@ -442,10 +497,20 @@ end
 local function onTurnArrive(player: Player, item: Item)
 	if item.facing % 360 == 0 and not spins[item.id] then
 		LineService.release(item)
+		gateRelease(player)
 		return
 	end
 	setAttr(item, "Stop", "Turn")
-	local _ = player
+	gateHold(player)
+end
+
+-- Turn reach: within TURN_REACH of the stand, or MAX_DIST of the waiting toy.
+local function nearTurn(player: Player, item: Item): boolean
+	local stand = spotPos(player, "Turn")
+	if stand and Util.withinDistance(player, stand, TURN_REACH) then
+		return true
+	end
+	return Util.withinDistance(player, itemPos(item), MAX_DIST)
 end
 
 local function actTurn(player: Player, ps: PState, idArg: any)
@@ -457,7 +522,7 @@ local function actTurn(player: Player, ps: PState, idArg: any)
 	if not item then
 		return
 	end
-	if not nearPos(player, spotPos(player, "Turn")) then
+	if not nearTurn(player, item) then
 		Net.toast(player, "Walk closer to the Turn Gate!", "warn")
 		return
 	end
@@ -728,7 +793,7 @@ local function doSort(player: Player, item: Item, byHand: boolean)
 	fxAll("Sorted", itemPos(item), color)
 	sound("Clunk", rootOf(item))
 	if byHand then
-		fxTo(player, "SortState", item.id, true, color)
+		fxTo(player, "SortState", tostring(item.id), true, color)
 		bumpCounters(player, { sortsByHand = 1 })
 	end
 end
@@ -767,7 +832,7 @@ local function actSort(player: Player, ps: PState, idArg: any, colorArg: any)
 	if colorArg ~= item.tag then
 		fxAll("Bonk", itemPos(item))
 		sound("Bonk", rootOf(item))
-		fxTo(player, "SortState", item.id, false, colorArg)
+		fxTo(player, "SortState", tostring(item.id), false, colorArg)
 		return
 	end
 	doSort(player, item, true)
@@ -1288,6 +1353,7 @@ end
 local function onBuilt(player: Player, padId: string, _instances: { Instance })
 	stateOf(player)
 	if padId == "Belt1" then
+		setupGate(player)
 		local st = Layout.Stops.Turn
 		LineService.addStop(player, st.track, "Turn", st.s, function(item)
 			onTurnArrive(player, item)
@@ -1325,7 +1391,14 @@ local function onBuilt(player: Player, padId: string, _instances: { Instance })
 		end)
 	elseif padId == "SortRoom" then
 		local st = Layout.Stops.Sort
-		LineService.addStop(player, st.track, "Sort", st.s, function(item)
+		-- the gift waits at the END of Tube2, wherever systems puts the sorter hold (critic P1-2):
+		-- use the live track length, not a constant
+		local sortS = st.s
+		local path = LineService.getPath(player, st.track)
+		if path then
+			sortS = path:length()
+		end
+		LineService.addStop(player, st.track, "Sort", sortS, function(item)
 			onSortArrive(player, item)
 		end)
 		for _, color in Logic.Colors do
@@ -1380,6 +1453,7 @@ function StationService.resetPlayer(player: Player)
 		end
 	end
 	states[player] = nil
+	gateTokens[player] = nil
 	for id, sp in spins do
 		if sp.player == player then
 			spins[id] = nil
@@ -1441,6 +1515,11 @@ function StationService.Start()
 		end
 	end)
 	PlotService.Released:Connect(function(player: Player)
+		StationService.resetPlayer(player)
+	end)
+	-- critic P2-4: reset() alone (no Released) destroys Built/Items; drop workers, piles,
+	-- sacks and bay records with it. The next Built (buildAll) sets everything up again.
+	PlotService.Cleared:Connect(function(player: Player)
 		StationService.resetPlayer(player)
 	end)
 	Players.PlayerRemoving:Connect(function(player: Player)

@@ -1,0 +1,3742 @@
+{
+ "axes": "roblox=(bx,bz,-by); model front faces -Z (Blender +Y); origin = model pivot",
+ "fbx": "Machines.fbx",
+ "models": {
+  "Belt1Arc": {
+   "anchors": {
+    "End": [
+     18.0,
+     3.0,
+     -0.0
+    ],
+    "Start": [
+     -18.0,
+     3.0,
+     -0.0
+    ]
+   },
+   "category": "machine",
+   "center": [
+    0.0,
+    1.8239,
+    9.7878
+   ],
+   "extra": {
+    "Radius": 18.0
+   },
+   "meta": {
+    "path": "arc centre (0,0,3) Roblox model space; Start (-18,3,0) -> back (0,3,18) -> End (18,3,0)"
+   },
+   "objects": [
+    {
+     "center": [
+      0.0,
+      2.72,
+      9.86
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "box",
+     "material": "Rubber",
+     "name": "Belt1Arc__Belt",
+     "part": "Belt",
+     "seg": null,
+     "size": [
+      40.0,
+      0.56,
+      20.28
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 476
+    },
+    {
+     "center": [
+      0.0,
+      1.75,
+      10.04
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Belt1Arc__Frame",
+     "part": "Frame",
+     "seg": null,
+     "size": [
+      41.4,
+      3.14,
+      21.12
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 3288
+    },
+    {
+     "center": [
+      0.0,
+      3.068,
+      9.7263
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Belt1Arc__Trim",
+     "part": "Trim",
+     "seg": null,
+     "size": [
+      40.96,
+      1.1386,
+      21.5014
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1164
+    },
+    {
+     "center": [
+      0.0,
+      3.0732,
+      9.7278
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Belt1Arc__Rail",
+     "part": "Rail",
+     "seg": null,
+     "size": [
+      40.96,
+      1.1493,
+      21.4983
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1144
+    },
+    {
+     "center": [
+      0.0,
+      1.3298,
+      10.0448
+     ],
+     "collide": true,
+     "color": [
+      60,
+      62,
+      74
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Belt1Arc__Dark",
+     "part": "Dark",
+     "seg": null,
+     "size": [
+      41.4,
+      2.6597,
+      20.8695
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1488
+    },
+    {
+     "center": [
+      0.0,
+      1.5446,
+      9.927
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Belt1Arc__Brass",
+     "part": "Brass",
+     "seg": null,
+     "size": [
+      41.54,
+      2.7692,
+      20.498
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1616
+    }
+   ],
+   "size": [
+    41.54,
+    3.6479,
+    21.6244
+   ],
+   "tris": 9176
+  },
+  "Belt2Straight": {
+   "anchors": {
+    "End": [
+     -22.0,
+     3.0,
+     -0.0
+    ],
+    "Start": [
+     22.0,
+     3.0,
+     -0.0
+    ]
+   },
+   "category": "machine",
+   "center": [
+    -0.0004,
+    1.8239,
+    -0.0
+   ],
+   "extra": {
+    "Length": 44.0
+   },
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      2.72,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "box",
+     "material": "Rubber",
+     "name": "Belt2Straight__Belt",
+     "part": "Belt",
+     "seg": null,
+     "size": [
+      44.56,
+      0.56,
+      4.0
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 124
+    },
+    {
+     "center": [
+      0.0,
+      1.75,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Belt2Straight__Frame",
+     "part": "Frame",
+     "seg": null,
+     "size": [
+      45.04,
+      3.14,
+      5.4
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1396
+    },
+    {
+     "center": [
+      -0.0004,
+      3.0714,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Belt2Straight__Trim",
+     "part": "Trim",
+     "seg": null,
+     "size": [
+      46.0481,
+      1.1316,
+      4.96
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 968
+    },
+    {
+     "center": [
+      0.0328,
+      3.0745,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Belt2Straight__Rail",
+     "part": "Rail",
+     "seg": null,
+     "size": [
+      45.8781,
+      1.1467,
+      4.96
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 944
+    },
+    {
+     "center": [
+      0.0,
+      1.33,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      60,
+      62,
+      74
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Belt2Straight__Dark",
+     "part": "Dark",
+     "seg": null,
+     "size": [
+      44.78,
+      2.66,
+      5.4
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1232
+    },
+    {
+     "center": [
+      0.0,
+      1.55,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Belt2Straight__Brass",
+     "part": "Brass",
+     "seg": null,
+     "size": [
+      44.63,
+      2.78,
+      5.54
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1432
+    }
+   ],
+   "size": [
+    46.0481,
+    3.6479,
+    5.54
+   ],
+   "tris": 6096
+  },
+  "DamageChecker": {
+   "anchors": {
+    "Light": [
+     1.35,
+     6.78,
+     -0.0
+    ],
+    "Scan": [
+     0.0,
+     3.0,
+     -0.0
+    ]
+   },
+   "category": "machine",
+   "center": [
+    -0.1472,
+    4.1739,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {
+    "placement": "origin = belt centreline at ground level; +Y Blender (LookVector) = travel; belt top Z=3 (Roblox Y=3); side machinery on +X (outside of Belt1Arc)"
+   },
+   "objects": [
+    {
+     "center": [
+      -0.205,
+      3.39,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "DamageChecker__Arch",
+     "part": "Arch",
+     "seg": null,
+     "size": [
+      7.51,
+      6.18,
+      2.76
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 448
+    },
+    {
+     "center": [
+      -0.115,
+      4.3239,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "DamageChecker__Trim",
+     "part": "Trim",
+     "seg": null,
+     "size": [
+      7.57,
+      8.0479,
+      2.58
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1392
+    },
+    {
+     "center": [
+      0.0,
+      2.875,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      60,
+      62,
+      74
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "DamageChecker__Dark",
+     "part": "Dark",
+     "seg": null,
+     "size": [
+      7.54,
+      5.75,
+      2.9
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 132
+    },
+    {
+     "center": [
+      0.0,
+      4.27,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      120,
+      210,
+      170
+     ],
+     "hint": "box",
+     "material": "Neon",
+     "name": "DamageChecker__Beam",
+     "part": "Beam",
+     "seg": null,
+     "size": [
+      3.9,
+      2.46,
+      0.1
+     ],
+     "tint": "Beam",
+     "transparency": 0.45,
+     "tris": 12
+    },
+    {
+     "center": [
+      2.4023,
+      5.3532,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "DamageChecker__Lamp",
+     "part": "Lamp",
+     "seg": null,
+     "size": [
+      2.6753,
+      3.5435,
+      0.6
+     ],
+     "tint": "Lamp",
+     "transparency": 0,
+     "tris": 112
+    },
+    {
+     "center": [
+      -0.155,
+      3.915,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "DamageChecker__Screen",
+     "part": "Screen",
+     "seg": null,
+     "size": [
+      7.71,
+      1.47,
+      1.62
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 104
+    },
+    {
+     "center": [
+      -0.75,
+      7.43,
+      -0.2
+     ],
+     "collide": false,
+     "color": [
+      170,
+      220,
+      255
+     ],
+     "hint": "cyl:Y",
+     "material": "Glass",
+     "name": "DamageChecker__Lens",
+     "part": "Lens",
+     "seg": null,
+     "size": [
+      1.5485,
+      1.5078,
+      0.8427
+     ],
+     "tint": null,
+     "transparency": 0.55,
+     "tris": 84
+    },
+    {
+     "center": [
+      0.0,
+      6.05,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "cyl:Z",
+     "material": "SmoothPlastic",
+     "name": "DamageChecker__Plaque",
+     "part": "Plaque",
+     "seg": null,
+     "size": [
+      0.9257,
+      0.94,
+      2.64
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 136
+    },
+    {
+     "center": [
+      0.5604,
+      6.9176,
+      0.4374
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "DamageChecker__Handle",
+     "part": "Handle",
+     "seg": null,
+     "size": [
+      1.2935,
+      0.725,
+      0.8142
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 92
+    },
+    {
+     "center": [
+      -0.2389,
+      6.2102,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "box",
+     "material": "Snow",
+     "name": "DamageChecker__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      5.4078,
+      0.9796,
+      2.48
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 136
+    },
+    {
+     "center": [
+      -0.188,
+      4.9061,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "DamageChecker__Bulbs",
+     "part": "Bulbs",
+     "seg": null,
+     "size": [
+      7.753,
+      3.5734,
+      1.96
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 684
+    }
+   ],
+   "size": [
+    7.8345,
+    8.3479,
+    2.9
+   ],
+   "tris": 3332
+  },
+  "ElfDoor": {
+   "anchors": {
+    "Hinge": [
+     -2.06,
+     0.0,
+     -0.02
+    ],
+    "Out": [
+     0.0,
+     0.0,
+     -1.8
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    4.1125,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {
+    "door": {
+     "axis": "Y",
+     "note": "rotate Door parts about Roblox Y at Hinge; +100 opens into the front",
+     "openDeg": 100
+    }
+   },
+   "objects": [
+    {
+     "center": [
+      0.0,
+      4.1125,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "ElfDoor__Frame",
+     "part": "Frame",
+     "seg": null,
+     "size": [
+      5.0,
+      8.225,
+      1.75
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 312
+    },
+    {
+     "center": [
+      0.0,
+      3.835,
+      0.14
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ElfDoor__Door",
+     "part": "Door",
+     "seg": "Door",
+     "size": [
+      4.12,
+      7.43,
+      0.32
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 64
+    },
+    {
+     "center": [
+      0.0,
+      3.8084,
+      -0.03
+     ],
+     "collide": true,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ElfDoor__DoorLines",
+     "part": "DoorLines",
+     "seg": "Door",
+     "size": [
+      2.57,
+      7.2167,
+      0.06
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 48
+    },
+    {
+     "center": [
+      -0.1804,
+      3.805,
+      -0.1161
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "ElfDoor__DoorTrim",
+     "part": "DoorTrim",
+     "seg": "Door",
+     "size": [
+      3.8792,
+      5.71,
+      0.4322
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 572
+    },
+    {
+     "center": [
+      0.0,
+      6.05,
+      0.06
+     ],
+     "collide": true,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "cyl:Z",
+     "material": "Neon",
+     "name": "ElfDoor__DoorGlow",
+     "part": "DoorGlow",
+     "seg": "Door",
+     "size": [
+      0.92,
+      0.92,
+      0.08
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 60
+    },
+    {
+     "center": [
+      0.0,
+      4.35,
+      -0.22
+     ],
+     "collide": true,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ElfDoor__Wreath",
+     "part": "Wreath",
+     "seg": "Door",
+     "size": [
+      1.56,
+      1.5209,
+      0.3464
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 168
+    },
+    {
+     "center": [
+      -0.0101,
+      4.321,
+      -0.42
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "ElfDoor__Berries",
+     "part": "Berries",
+     "seg": "Door",
+     "size": [
+      1.3225,
+      1.3553,
+      0.22
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 360
+    },
+    {
+     "center": [
+      0.0,
+      0.3,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ElfDoor__Stone",
+     "part": "Stone",
+     "seg": null,
+     "size": [
+      5.3,
+      0.6,
+      1.8
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 132
+    },
+    {
+     "center": [
+      0.0,
+      7.0952,
+      -0.6
+     ],
+     "collide": false,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "ElfDoor__Bulbs",
+     "part": "Bulbs",
+     "seg": null,
+     "size": [
+      5.3075,
+      2.2537,
+      0.24
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 252
+    }
+   ],
+   "size": [
+    5.3075,
+    8.225,
+    1.8
+   ],
+   "tris": 1968
+  },
+  "EndChute": {
+   "anchors": {
+    "In": [
+     0.0,
+     3.0,
+     2.2
+    ],
+    "Out": [
+     0.0,
+     2.62,
+     -1.95
+    ]
+   },
+   "category": "machine",
+   "center": [
+    -0.21,
+    2.13,
+    -0.1059
+   ],
+   "extra": {},
+   "meta": {
+    "placement": "put In on the belt End, front (+Y Blender) along travel; SellBin origin = this origin + sellBinOffset (Roblox model space)",
+    "sellBinOffset": [
+     0,
+     0,
+     -3.6
+    ]
+   },
+   "objects": [
+    {
+     "center": [
+      0.0,
+      2.035,
+      -0.075
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "EndChute__Chute",
+     "part": "Chute",
+     "seg": null,
+     "size": [
+      3.76,
+      3.67,
+      3.75
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 548
+    },
+    {
+     "center": [
+      -0.1248,
+      2.5047,
+      -0.1059
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:X",
+     "material": "Metal",
+     "name": "EndChute__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      4.0088,
+      3.3306,
+      3.8481
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 680
+    },
+    {
+     "center": [
+      -0.28,
+      1.85,
+      -0.05
+     ],
+     "collide": true,
+     "color": [
+      60,
+      62,
+      74
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "EndChute__Dark",
+     "part": "Dark",
+     "seg": null,
+     "size": [
+      4.04,
+      3.7,
+      3.2467
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 344
+    },
+    {
+     "center": [
+      0.0,
+      1.9908,
+      -0.05
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "EndChute__Stripes",
+     "part": "Stripes",
+     "seg": null,
+     "size": [
+      3.7376,
+      3.5815,
+      2.9197
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 636
+    },
+    {
+     "center": [
+      -0.1674,
+      3.55,
+      -0.075
+     ],
+     "collide": false,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "box",
+     "material": "Neon",
+     "name": "EndChute__Glow",
+     "part": "Glow",
+     "seg": null,
+     "size": [
+      4.0253,
+      1.42,
+      3.345
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 672
+    }
+   ],
+   "size": [
+    4.18,
+    4.26,
+    3.8481
+   ],
+   "tris": 2880
+  },
+  "LoadingBay": {
+   "anchors": {
+    "Drop": [
+     0.0,
+     4.0,
+     1.6
+    ],
+    "Pile": [
+     0.0,
+     1.1,
+     0.3
+    ],
+    "Sign": [
+     3.8,
+     2.5,
+     -2.94
+    ],
+    "Stand": [
+     0.0,
+     0.0,
+     -4.3
+    ]
+   },
+   "category": "machine",
+   "center": [
+    0.5,
+    1.955,
+    0.0452
+   ],
+   "extra": {},
+   "meta": {
+    "placement": "front (+Y Blender, LookVector) faces the sleigh; tube arrives from the back"
+   },
+   "objects": [
+    {
+     "center": [
+      0.0,
+      0.78,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      160,
+      104,
+      60
+     ],
+     "hint": "box",
+     "material": "WoodPlanks",
+     "name": "LoadingBay__Planks",
+     "part": "Planks",
+     "seg": null,
+     "size": [
+      8.0,
+      0.26,
+      5.92
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 264
+    },
+    {
+     "center": [
+      0.525,
+      1.9,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "LoadingBay__Wood",
+     "part": "Wood",
+     "seg": null,
+     "size": [
+      8.95,
+      3.9,
+      6.0
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 636
+    },
+    {
+     "center": [
+      0.275,
+      2.12,
+      -0.0399
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "LoadingBay__Accent",
+     "part": "Accent",
+     "seg": null,
+     "size": [
+      8.55,
+      3.6,
+      6.0602
+     ],
+     "tint": "Bay",
+     "transparency": 0,
+     "tris": 436
+    },
+    {
+     "center": [
+      0.0,
+      1.02,
+      0.3
+     ],
+     "collide": true,
+     "color": [
+      228,
+      196,
+      110
+     ],
+     "hint": "cyl:Y",
+     "material": "Fabric",
+     "name": "LoadingBay__Straw",
+     "part": "Straw",
+     "seg": null,
+     "size": [
+      5.1343,
+      0.42,
+      5.7207
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 698
+    },
+    {
+     "center": [
+      3.8,
+      2.5,
+      -2.9
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "LoadingBay__Sign",
+     "part": "Sign",
+     "seg": null,
+     "size": [
+      2.15,
+      1.25,
+      0.06
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    },
+    {
+     "center": [
+      0.2159,
+      2.415,
+      -0.1683
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "ball",
+     "material": "Metal",
+     "name": "LoadingBay__Brass",
+     "part": "Brass",
+     "seg": null,
+     "size": [
+      7.3068,
+      3.09,
+      5.4233
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 468
+    }
+   ],
+   "size": [
+    9.0,
+    4.01,
+    6.2303
+   ],
+   "tris": 2546
+  },
+  "MagicMaker": {
+   "anchors": {
+    "Burst": [
+     0.0,
+     3.0,
+     -0.0
+    ],
+    "StarCenter": [
+     0.0,
+     7.7,
+     -0.0
+    ]
+   },
+   "category": "machine",
+   "center": [
+    0.0,
+    4.34,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {
+    "placement": "origin = belt centreline at ground level; +Y Blender (LookVector) = travel; belt top Z=3 (Roblox Y=3); side machinery on +X (outside of Belt1Arc)",
+    "star": {
+     "axis": "Y",
+     "note": "spins about Roblox Y at StarCenter",
+     "part": "Star"
+    }
+   },
+   "objects": [
+    {
+     "center": [
+      0.0,
+      3.9854,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      128,
+      80,
+      180
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "MagicMaker__Arch",
+     "part": "Arch",
+     "seg": null,
+     "size": [
+      7.02,
+      5.0348,
+      0.72
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 284
+    },
+    {
+     "center": [
+      0.0,
+      3.7046,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "MagicMaker__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      7.86,
+      6.8492,
+      2.4386
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1630
+    },
+    {
+     "center": [
+      0.0,
+      0.775,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      34,
+      48,
+      96
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "MagicMaker__Base",
+     "part": "Base",
+     "seg": null,
+     "size": [
+      8.2,
+      1.55,
+      2.9
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 476
+    },
+    {
+     "center": [
+      0.0,
+      7.7936,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      250,
+      210,
+      60
+     ],
+     "hint": "box",
+     "material": "Neon",
+     "name": "MagicMaker__Star",
+     "part": "Star",
+     "seg": "Star",
+     "size": [
+      1.8641,
+      1.7728,
+      0.86
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 40
+    },
+    {
+     "center": [
+      0.055,
+      5.18,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      240,
+      120,
+      170
+     ],
+     "hint": "box",
+     "material": "Neon",
+     "name": "MagicMaker__Sparkles",
+     "part": "Sparkles",
+     "seg": null,
+     "size": [
+      7.99,
+      4.44,
+      0.2
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 104
+    },
+    {
+     "center": [
+      0.0,
+      2.2981,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      120,
+      210,
+      170
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "MagicMaker__Swirl",
+     "part": "Swirl",
+     "seg": null,
+     "size": [
+      8.3327,
+      1.1354,
+      0.16
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 616
+    }
+   ],
+   "size": [
+    8.3327,
+    8.68,
+    2.9
+   ],
+   "tris": 3150
+  },
+  "Pad": {
+   "anchors": {
+    "Label": [
+     0.0,
+     0.5,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    0.262,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      0.2,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      26,
+      90,
+      52
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Pad__Base",
+     "part": "Base",
+     "seg": null,
+     "size": [
+      6.0,
+      0.4,
+      6.0
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 318
+    },
+    {
+     "center": [
+      0.0,
+      0.42,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      40,
+      200,
+      90
+     ],
+     "hint": "box",
+     "material": "Neon",
+     "name": "Pad__Ring",
+     "part": "Ring",
+     "seg": null,
+     "size": [
+      5.34,
+      0.2078,
+      5.34
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 384
+    },
+    {
+     "center": [
+      0.0,
+      0.45,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      40,
+      200,
+      90
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Pad__Top",
+     "part": "Top",
+     "seg": null,
+     "size": [
+      4.64,
+      0.1,
+      4.64
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 124
+    },
+    {
+     "center": [
+      -0.0,
+      0.32,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "Pad__Studs",
+     "part": "Studs",
+     "seg": null,
+     "size": [
+      5.4691,
+      0.1564,
+      5.4691
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 480
+    }
+   ],
+   "size": [
+    6.0,
+    0.5239,
+    6.0
+   ],
+   "tris": 1306
+  },
+  "Repairer": {
+   "anchors": {
+    "Elbow": [
+     2.05,
+     8.05,
+     -0.0
+    ],
+    "Shoulder": [
+     5.2,
+     6.4,
+     -0.0
+    ],
+    "Strike": [
+     0.0,
+     3.0,
+     -0.0
+    ]
+   },
+   "category": "machine",
+   "center": [
+    3.2525,
+    4.235,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {
+    "anim": {
+     "axis": "Z",
+     "note": "rotate joints about Roblox Z (belt travel axis); strikeDeg lowers the hammer face straight down by `drop` studs",
+     "strikeDeg": {
+      "Elbow": -3.25,
+      "Shoulder": 9.5,
+      "drop": 0.75
+     }
+    },
+    "placement": "origin = belt centreline at ground level; +Y Blender (LookVector) = travel; belt top Z=3 (Roblox Y=3); side machinery on +X (outside of Belt1Arc)",
+    "rig": {
+     "joints": [
+      {
+       "at": "Shoulder",
+       "name": "Shoulder",
+       "part0": "Base",
+       "part1": "Arm1"
+      },
+      {
+       "at": "Elbow",
+       "name": "Elbow",
+       "part0": "Arm1",
+       "part1": "Arm2"
+      }
+     ],
+     "root": "Base"
+    }
+   },
+   "objects": [
+    {
+     "center": [
+      5.15,
+      3.31,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Repairer__Base",
+     "part": "Base",
+     "seg": "Base",
+     "size": [
+      3.5,
+      5.98,
+      3.4
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 418
+    },
+    {
+     "center": [
+      5.2239,
+      3.565,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Repairer__BaseTrim",
+     "part": "BaseTrim",
+     "seg": "Base",
+     "size": [
+      3.8079,
+      6.39,
+      3.6102
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 2630
+    },
+    {
+     "center": [
+      5.2,
+      1.525,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      60,
+      62,
+      74
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Repairer__BaseDark",
+     "part": "BaseDark",
+     "seg": "Base",
+     "size": [
+      3.9,
+      3.05,
+      3.9
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 384
+    },
+    {
+     "center": [
+      5.1025,
+      3.0632,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Repairer__BaseRed",
+     "part": "BaseRed",
+     "seg": "Base",
+     "size": [
+      3.655,
+      2.1735,
+      3.46
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 192
+    },
+    {
+     "center": [
+      5.086,
+      3.879,
+      0.2391
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "ball",
+     "material": "Snow",
+     "name": "Repairer__Snow",
+     "part": "Snow",
+     "seg": "Base",
+     "size": [
+      2.4916,
+      0.854,
+      2.5773
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 160
+    },
+    {
+     "center": [
+      3.6542,
+      7.195,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Repairer__Arm1",
+     "part": "Arm1",
+     "seg": "Arm1",
+     "size": [
+      4.0274,
+      2.55,
+      0.86
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 356
+    },
+    {
+     "center": [
+      1.0505,
+      7.76,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "cyl:Z",
+     "material": "Metal",
+     "name": "Repairer__Arm2",
+     "part": "Arm2",
+     "seg": "Arm2",
+     "size": [
+      2.701,
+      1.3,
+      0.96
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 324
+    },
+    {
+     "center": [
+      0.0,
+      6.595,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Repairer__Hammer",
+     "part": "Hammer",
+     "seg": "Arm2",
+     "size": [
+      1.24,
+      1.17,
+      1.24
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 184
+    },
+    {
+     "center": [
+      1.3575,
+      4.5391,
+      0.0925
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Repairer__HammerBand",
+     "part": "HammerBand",
+     "seg": "Arm2",
+     "size": [
+      4.005,
+      5.0217,
+      1.475
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 172
+    }
+   ],
+   "size": [
+    7.795,
+    8.47,
+    3.9
+   ],
+   "tris": 4820
+  },
+  "SellBin": {
+   "anchors": {
+    "In": [
+     0.0,
+     2.5,
+     -0.0
+    ]
+   },
+   "category": "machine",
+   "center": [
+    0.3546,
+    2.0,
+    -0.0621
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.1,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      160,
+      104,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "WoodPlanks",
+     "name": "SellBin__Tub",
+     "part": "Tub",
+     "seg": null,
+     "size": [
+      4.9,
+      2.04,
+      4.9
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 158
+    },
+    {
+     "center": [
+      0.3596,
+      2.005,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "SellBin__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      5.6793,
+      3.99,
+      4.96
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1462
+    },
+    {
+     "center": [
+      0.0,
+      2.16,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "Neon",
+     "name": "SellBin__Rim",
+     "part": "Rim",
+     "seg": null,
+     "size": [
+      4.98,
+      0.2252,
+      4.98
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 288
+    },
+    {
+     "center": [
+      -0.0,
+      1.5248,
+      -2.42
+     ],
+     "collide": true,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "SellBin__Holly",
+     "part": "Holly",
+     "seg": null,
+     "size": [
+      1.1044,
+      0.4989,
+      0.1368
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 108
+    },
+    {
+     "center": [
+      0.6408,
+      1.8635,
+      -0.0621
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "SellBin__Red",
+     "part": "Red",
+     "seg": null,
+     "size": [
+      1.7295,
+      1.927,
+      5.1558
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 264
+    },
+    {
+     "center": [
+      1.1706,
+      1.9566,
+      2.0286
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "SellBin__White",
+     "part": "White",
+     "seg": null,
+     "size": [
+      0.6412,
+      1.6763,
+      0.9224
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 128
+    },
+    {
+     "center": [
+      0.0,
+      1.55,
+      0.095
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "cyl:Y",
+     "material": "Wood",
+     "name": "SellBin__Post",
+     "part": "Post",
+     "seg": null,
+     "size": [
+      4.16,
+      3.1,
+      4.35
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 138
+    },
+    {
+     "center": [
+      0.0,
+      3.3201,
+      2.15
+     ],
+     "collide": false,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "box",
+     "material": "Neon",
+     "name": "SellBin__Glow",
+     "part": "Glow",
+     "seg": null,
+     "size": [
+      0.7989,
+      0.7598,
+      0.4
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 80
+    }
+   ],
+   "size": [
+    5.6893,
+    4.0,
+    5.1558
+   ],
+   "tris": 2626
+  },
+  "Sorter": {
+   "anchors": {
+    "Hold": [
+     0.0,
+     3.95,
+     -0.0
+    ],
+    "In": [
+     0.0,
+     9.0,
+     -0.0
+    ],
+    "OutBlue": [
+     2.1215,
+     2.6,
+     -5.5268
+    ],
+    "OutGold": [
+     4.9649,
+     2.6,
+     -3.2243
+    ],
+    "OutGreen": [
+     -2.1215,
+     2.6,
+     -5.5268
+    ],
+    "OutRed": [
+     -4.9649,
+     2.6,
+     -3.2243
+    ],
+    "SpinAxis": [
+     0.0,
+     3.95,
+     -0.0
+    ]
+   },
+   "category": "machine",
+   "center": [
+    0.0,
+    4.7113,
+    -1.44
+   ],
+   "extra": {},
+   "meta": {
+    "chutes": {
+     "note": "Out* = collar mouth centres (tube radius 1.4); outDir = collar axis in Roblox model space, aimed at bays x=-33,-11,11,33",
+     "order": [
+      "Red",
+      "Green",
+      "Blue",
+      "Gold"
+     ],
+     "outDir": {
+      "Blue": [
+       0.3584,
+       0,
+       -0.9336
+      ],
+      "Gold": [
+       0.8387,
+       0,
+       -0.5446
+      ],
+      "Green": [
+       -0.3584,
+       0,
+       -0.9336
+      ],
+      "Red": [
+       -0.8387,
+       0,
+       -0.5446
+      ]
+     }
+    }
+   },
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.8,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Sorter__Body",
+     "part": "Body",
+     "seg": null,
+     "size": [
+      6.2,
+      3.6,
+      6.2
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 510
+    },
+    {
+     "center": [
+      0.0,
+      4.74,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "Sorter__Trim",
+     "part": "Trim",
+     "seg": null,
+     "size": [
+      6.42,
+      8.7799,
+      6.42
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1632
+    },
+    {
+     "center": [
+      0.0,
+      3.9028,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Sorter__Spinner",
+     "part": "Spinner",
+     "seg": "Spinner",
+     "size": [
+      5.1,
+      0.6256,
+      5.1
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 498
+    },
+    {
+     "center": [
+      0.0,
+      4.035,
+      -0.0468
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sorter__SpinnerRed",
+     "part": "SpinnerRed",
+     "seg": "Spinner",
+     "size": [
+      4.76,
+      0.19,
+      4.8536
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 204
+    },
+    {
+     "center": [
+      0.0,
+      5.5026,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Sorter__Red",
+     "part": "Red",
+     "seg": null,
+     "size": [
+      6.2,
+      7.0347,
+      6.2
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 588
+    },
+    {
+     "center": [
+      0.0041,
+      5.245,
+      0.0248
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Z",
+     "material": "SmoothPlastic",
+     "name": "Sorter__White",
+     "part": "White",
+     "seg": null,
+     "size": [
+      6.1836,
+      7.41,
+      6.1356
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 516
+    },
+    {
+     "center": [
+      0.0,
+      9.22,
+      -0.0
+     ],
+     "collide": false,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "Sorter__Bulbs",
+     "part": "Bulbs",
+     "seg": null,
+     "size": [
+      6.2264,
+      0.405,
+      6.42
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 504
+    },
+    {
+     "center": [
+      -0.1503,
+      9.12,
+      -0.0235
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "box",
+     "material": "Snow",
+     "name": "Sorter__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      6.1191,
+      0.3234,
+      6.3695
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 258
+    },
+    {
+     "center": [
+      -3.4962,
+      2.7361,
+      -2.3388
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Sorter__ChuteRed",
+     "part": "ChuteRed",
+     "seg": null,
+     "size": [
+      4.6562,
+      3.5078,
+      4.4409
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 560
+    },
+    {
+     "center": [
+      -4.6966,
+      4.4,
+      -3.05
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "Sorter__ButtonRed",
+     "part": "ButtonRed",
+     "seg": null,
+     "size": [
+      1.04,
+      0.572,
+      1.04
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 120
+    },
+    {
+     "center": [
+      -1.5927,
+      2.7394,
+      -3.8587
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Sorter__ChuteGreen",
+     "part": "ChuteGreen",
+     "seg": null,
+     "size": [
+      4.0373,
+      3.5011,
+      4.4624
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 560
+    },
+    {
+     "center": [
+      -2.0069,
+      4.4,
+      -5.2281
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "Sorter__ButtonGreen",
+     "part": "ButtonGreen",
+     "seg": null,
+     "size": [
+      1.04,
+      0.572,
+      1.04
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 120
+    },
+    {
+     "center": [
+      1.5927,
+      2.7394,
+      -3.8587
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Sorter__ChuteBlue",
+     "part": "ChuteBlue",
+     "seg": null,
+     "size": [
+      4.0373,
+      3.5011,
+      4.4624
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 560
+    },
+    {
+     "center": [
+      2.0069,
+      4.4,
+      -5.2281
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "Sorter__ButtonBlue",
+     "part": "ButtonBlue",
+     "seg": null,
+     "size": [
+      1.04,
+      0.572,
+      1.04
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 120
+    },
+    {
+     "center": [
+      3.4962,
+      2.7361,
+      -2.3388
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Sorter__ChuteGold",
+     "part": "ChuteGold",
+     "seg": null,
+     "size": [
+      4.6562,
+      3.5078,
+      4.4409
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 560
+    },
+    {
+     "center": [
+      4.6966,
+      4.4,
+      -3.05
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "Sorter__ButtonGold",
+     "part": "ButtonGold",
+     "seg": null,
+     "size": [
+      1.04,
+      0.572,
+      1.04
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 120
+    }
+   ],
+   "size": [
+    11.6486,
+    9.4225,
+    9.2999
+   ],
+   "tris": 7430
+  },
+  "ToyDropper": {
+   "anchors": {
+    "GearAxis": [
+     3.72,
+     7.15,
+     -0.0
+    ],
+    "Spout": [
+     0.0,
+     3.2,
+     -0.0
+    ],
+    "UpgradeSign": [
+     0.0,
+     7.18,
+     -3.51
+    ]
+   },
+   "category": "machine",
+   "center": [
+    0.01,
+    6.1973,
+    -0.1502
+   ],
+   "extra": {},
+   "meta": {
+    "gear": {
+     "axis": "X",
+     "part": "Gear"
+    },
+    "placement": "origin = Belt1Arc Start on the ground; belt runs out of the back (-Y)"
+   },
+   "objects": [
+    {
+     "center": [
+      -0.02,
+      5.4344,
+      -0.27
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "ToyDropper__Shell",
+     "part": "Shell",
+     "seg": null,
+     "size": [
+      7.52,
+      10.0687,
+      7.24
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1356
+    },
+    {
+     "center": [
+      0.0,
+      5.355,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "ToyDropper__Stripes",
+     "part": "Stripes",
+     "seg": null,
+     "size": [
+      7.48,
+      9.91,
+      6.68
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 640
+    },
+    {
+     "center": [
+      3.72,
+      7.15,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "ToyDropper__Gear",
+     "part": "Gear",
+     "seg": "Gear",
+     "size": [
+      0.405,
+      3.8943,
+      3.8961
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 760
+    },
+    {
+     "center": [
+      0.0,
+      9.04,
+      -2.62
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "ToyDropper__Lamp",
+     "part": "Lamp",
+     "seg": null,
+     "size": [
+      0.6087,
+      0.64,
+      0.64
+     ],
+     "tint": "Lamp",
+     "transparency": 0,
+     "tris": 100
+    },
+    {
+     "center": [
+      0.1487,
+      6.86,
+      -0.2228
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "ToyDropper__Brass",
+     "part": "Brass",
+     "seg": null,
+     "size": [
+      7.7825,
+      10.9,
+      7.1657
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 2230
+    },
+    {
+     "center": [
+      0.0,
+      4.1275,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      60,
+      62,
+      74
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "ToyDropper__Dark",
+     "part": "Dark",
+     "seg": null,
+     "size": [
+      8.04,
+      8.255,
+      7.1793
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 488
+    },
+    {
+     "center": [
+      0.0,
+      7.18,
+      -3.46
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "ToyDropper__Sign",
+     "part": "Sign",
+     "seg": null,
+     "size": [
+      3.05,
+      1.85,
+      0.08
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    },
+    {
+     "center": [
+      -0.0,
+      10.2,
+      0.0
+     ],
+     "collide": true,
+     "color": [
+      200,
+      235,
+      255
+     ],
+     "hint": "ball",
+     "material": "Glass",
+     "name": "ToyDropper__Globe",
+     "part": "Globe",
+     "seg": null,
+     "size": [
+      3.96,
+      3.32,
+      3.96
+     ],
+     "tint": null,
+     "transparency": 0.55,
+     "tris": 440
+    },
+    {
+     "center": [
+      -0.5614,
+      10.4505,
+      0.9364
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "ball",
+     "material": "Snow",
+     "name": "ToyDropper__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      4.9278,
+      3.8882,
+      4.2126
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 326
+    },
+    {
+     "center": [
+      0.0,
+      8.5348,
+      -0.3329
+     ],
+     "collide": false,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "ToyDropper__Bulbs",
+     "part": "Bulbs",
+     "seg": null,
+     "size": [
+      5.4733,
+      0.6683,
+      6.4458
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 612
+    },
+    {
+     "center": [
+      -1.646,
+      7.04,
+      -1.1435
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "ToyDropper__BitsBlue",
+     "part": "BitsBlue",
+     "seg": null,
+     "size": [
+      4.148,
+      7.88,
+      4.8529
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 272
+    },
+    {
+     "center": [
+      -0.9948,
+      7.195,
+      -1.3689
+     ],
+     "collide": true,
+     "color": [
+      250,
+      210,
+      60
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "ToyDropper__BitsYellow",
+     "part": "BitsYellow",
+     "seg": null,
+     "size": [
+      4.6504,
+      7.39,
+      4.4021
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 272
+    },
+    {
+     "center": [
+      -1.2396,
+      6.975,
+      -1.4335
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "ToyDropper__BitsGreen",
+     "part": "BitsGreen",
+     "seg": null,
+     "size": [
+      4.9607,
+      6.95,
+      4.2729
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 208
+    }
+   ],
+   "size": [
+    8.06,
+    12.3946,
+    7.4797
+   ],
+   "tris": 7748
+  },
+  "TubeFunnel": {
+   "anchors": {
+    "Mouth": [
+     0.0,
+     0.0,
+     -3.0
+    ],
+    "Neck": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    0.0,
+    -1.482
+   ],
+   "extra": {},
+   "meta": {
+    "axis": "origin = neck (tube joint); the mouth faces the model front (LookVector); the glass tube continues out of the back"
+   },
+   "objects": [
+    {
+     "center": [
+      0.0,
+      -0.0,
+      -1.45
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "TubeFunnel__Horn",
+     "part": "Horn",
+     "seg": null,
+     "size": [
+      3.96,
+      3.96,
+      2.9
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 624
+    },
+    {
+     "center": [
+      0.0,
+      -0.0,
+      -1.74
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "TubeFunnel__Lining",
+     "part": "Lining",
+     "seg": null,
+     "size": [
+      3.68,
+      3.68,
+      2.24
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 480
+    },
+    {
+     "center": [
+      0.0,
+      0.0,
+      -1.557
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "TubeFunnel__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      4.12,
+      4.12,
+      2.8139
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 688
+    }
+   ],
+   "size": [
+    4.12,
+    4.12,
+    2.9639
+   ],
+   "tris": 1792
+  },
+  "TubeRing": {
+   "anchors": {},
+   "category": "prop",
+   "center": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "extra": {},
+   "meta": {
+    "axis": "Z (Roblox): the tube runs along the ring's LookVector; origin = ring centre"
+   },
+   "objects": [
+    {
+     "center": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "TubeRing__Ring",
+     "part": "Ring",
+     "seg": null,
+     "size": [
+      3.24,
+      3.24,
+      0.8
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 480
+    },
+    {
+     "center": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "TubeRing__Bolts",
+     "part": "Bolts",
+     "seg": null,
+     "size": [
+      3.24,
+      3.24,
+      0.2
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 160
+    }
+   ],
+   "size": [
+    3.24,
+    3.24,
+    0.8
+   ],
+   "tris": 640
+  },
+  "TurnGate": {
+   "anchors": {
+    "Hinge": [
+     3.3,
+     4.05,
+     -1.45
+    ],
+    "Toy": [
+     0.0,
+     3.0,
+     -0.0
+    ]
+   },
+   "category": "machine",
+   "center": [
+    1.2294,
+    2.6958,
+    -1.45
+   ],
+   "extra": {},
+   "meta": {
+    "arm": {
+     "axis": "Z",
+     "note": "Arm hinges about Roblox Z at Hinge; CFrame.Angles(0,0,rad(-88)) swings it up",
+     "openDeg": -88
+    },
+    "placement": "origin = belt centreline at ground level; +Y Blender (LookVector) = travel; belt top Z=3 (Roblox Y=3); side machinery on +X (outside of Belt1Arc)"
+   },
+   "objects": [
+    {
+     "center": [
+      3.3,
+      2.435,
+      -1.45
+     ],
+     "collide": true,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "TurnGate__Post",
+     "part": "Post",
+     "seg": null,
+     "size": [
+      0.92,
+      4.43,
+      0.92
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 410
+    },
+    {
+     "center": [
+      3.3,
+      2.77,
+      -1.45
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "cyl:Z",
+     "material": "Metal",
+     "name": "TurnGate__Trim",
+     "part": "Trim",
+     "seg": null,
+     "size": [
+      0.8404,
+      5.2,
+      0.8566
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 492
+    },
+    {
+     "center": [
+      3.3,
+      0.11,
+      -1.45
+     ],
+     "collide": true,
+     "color": [
+      60,
+      62,
+      74
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "TurnGate__Base",
+     "part": "Base",
+     "seg": null,
+     "size": [
+      1.44,
+      0.22,
+      1.44
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 124
+    },
+    {
+     "center": [
+      1.2197,
+      4.05,
+      -1.45
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "TurnGate__Arm",
+     "part": "Arm",
+     "seg": "Arm",
+     "size": [
+      6.0636,
+      1.04,
+      0.34
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 292
+    },
+    {
+     "center": [
+      1.253,
+      4.05,
+      -1.45
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Z",
+     "material": "SmoothPlastic",
+     "name": "TurnGate__ArmWhite",
+     "part": "ArmWhite",
+     "seg": "Arm",
+     "size": [
+      6.036,
+      0.9159,
+      0.24
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 540
+    },
+    {
+     "center": [
+      3.3,
+      4.86,
+      -1.45
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "ball",
+     "material": "Neon",
+     "name": "TurnGate__Lamp",
+     "part": "Lamp",
+     "seg": null,
+     "size": [
+      0.5706,
+      0.66,
+      0.6
+     ],
+     "tint": "Lamp",
+     "transparency": 0,
+     "tris": 100
+    },
+    {
+     "center": [
+      3.3,
+      5.27,
+      -1.45
+     ],
+     "collide": true,
+     "color": [
+      236,
+      244,
+      255
+     ],
+     "hint": "ball",
+     "material": "Snow",
+     "name": "TurnGate__Snow",
+     "part": "Snow",
+     "seg": null,
+     "size": [
+      0.6657,
+      0.2432,
+      0.7
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 80
+    }
+   ],
+   "size": [
+    6.0831,
+    5.3916,
+    1.44
+   ],
+   "tris": 2038
+  },
+  "WrapTable": {
+   "anchors": {
+    "Gift": [
+     0.0,
+     3.0,
+     4.0
+    ],
+    "Stand": [
+     0.0,
+     0.0,
+     -3.2
+    ]
+   },
+   "category": "machine",
+   "center": [
+    0.0,
+    2.25,
+    -0.4036
+   ],
+   "extra": {},
+   "meta": {
+    "placement": "origin = table centre on the floor, 4 studs in front of the Belt2 centreline; Gift = belt top at the wrap stop"
+   },
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.955,
+      -0.4
+     ],
+     "collide": true,
+     "color": [
+      206,
+      160,
+      112
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "WrapTable__Top",
+     "part": "Top",
+     "seg": null,
+     "size": [
+      8.0,
+      2.81,
+      3.4
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 416
+    },
+    {
+     "center": [
+      0.0,
+      2.1189,
+      -0.4
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "cyl:Y",
+     "material": "Wood",
+     "name": "WrapTable__Wood",
+     "part": "Wood",
+     "seg": null,
+     "size": [
+      7.78,
+      4.2378,
+      3.3136
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1122
+    },
+    {
+     "center": [
+      0.0,
+      3.1,
+      -0.4036
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "WrapTable__Red",
+     "part": "Red",
+     "seg": null,
+     "size": [
+      7.16,
+      2.04,
+      3.5728
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 712
+    },
+    {
+     "center": [
+      0.07,
+      3.29,
+      -0.69
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "WrapTable__Green",
+     "part": "Green",
+     "seg": null,
+     "size": [
+      7.08,
+      2.42,
+      3.0
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 112
+    },
+    {
+     "center": [
+      0.0,
+      3.33,
+      -0.41
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:X",
+     "material": "SmoothPlastic",
+     "name": "WrapTable__White",
+     "part": "White",
+     "seg": null,
+     "size": [
+      7.204,
+      1.61,
+      3.55
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 392
+    },
+    {
+     "center": [
+      -0.9518,
+      3.35,
+      -0.0882
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "cyl:X",
+     "material": "Metal",
+     "name": "WrapTable__Brass",
+     "part": "Brass",
+     "seg": null,
+     "size": [
+      5.6436,
+      0.8,
+      2.1236
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 204
+    },
+    {
+     "center": [
+      -1.17,
+      3.05,
+      -0.3074
+     ],
+     "collide": true,
+     "color": [
+      150,
+      156,
+      168
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "WrapTable__Steel",
+     "part": "Steel",
+     "seg": null,
+     "size": [
+      4.56,
+      0.28,
+      3.1348
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 72
+    },
+    {
+     "center": [
+      -0.195,
+      3.45,
+      -0.385
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "WrapTable__Gold",
+     "part": "Gold",
+     "seg": null,
+     "size": [
+      6.41,
+      1.1,
+      2.39
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 144
+    },
+    {
+     "center": [
+      0.055,
+      3.575,
+      -0.8747
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "WrapTable__Blue",
+     "part": "Blue",
+     "seg": null,
+     "size": [
+      6.51,
+      1.35,
+      1.7695
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 100
+    }
+   ],
+   "size": [
+    8.0,
+    4.5,
+    3.5728
+   ],
+   "tris": 3274
+  }
+ },
+ "set": "Machines",
+ "units": "studs",
+ "version": 1
+}

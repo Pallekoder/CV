@@ -8,10 +8,10 @@
 | systems | READY (M1) | 9 services, Net/Path/AssetLib/AssetFit/Signal/Util, Layout, Builders; lint 0, tests pass; not run in Roblox |
 | gameplay | READY (M1) | StationService, ElfService, EndingService, Rig, Sounds, StationLogic + client Interact/WrapGame/SortGame/Ending/Effects/Animate; tests pass; not run in Roblox |
 | ui | READY (M1) | HUD, Guide, PadLabels, UpgradePanel, Toasts, RoofFader, UITheme, Format; lint 0, tests pass; nothing seen on screen |
-| artist-props | starting | Toys, Decor |
-| artist-machines | starting | Machines |
-| artist-characters | starting | Characters |
-| artist-buildings | starting | Workshop, Outdoor |
+| artist-props | READY (M1) | 10 Toys (≈1590 tris each, gifts 768) + 7 Decor; tinted review sheet; weakest: RockingHorse at 3/4 |
+| artist-machines | READY (M1) | 16 models; Belt1Arc 9176 tris (r=18 exact); weakest: Sorter 3/4 view crowded, TubeRing plain |
+| artist-characters | READY (M1) | Elf 3956, Reindeer 3946, Sleigh 3936, Shaft, Sack1-5; rigs checked ±35-40° no gaps (scratch render) |
+| artist-buildings | READY (M1) | Workshop 12 + Outdoor 14; tiling checked in scratch hall render; doors swing on HingeL/R; roof ≈87k tris/plot (perf watch) |
 | critic | later | reviews renders + code |
 
 ## Requests (format: - [ ] OWNER: what, why — from WHO)
@@ -25,15 +25,26 @@
 - [ ] economy: (FYI) gameplay reads upgrades only through Value.chutes/perTap/workMult/elfSeconds/wrapMinSeconds/payout (StationLogic generic field readers as fallback; no name parsing). Tag colours at wrap time = Value.chutes minus chutes whose bay is built AND sleigh full (StationLogic.tagColors). Checked against the new Catalog (Bow Machine, Shiny Tags, Toss Two perTap+mult) — from gameplay
 - [ ] artist-machines: (FYI) Repairer strike now follows your meta.anim: Arm1/Arm2 rotate about Z, strike = Shoulder +9.5 / Elbow -3.25 deg, wind-up = Shoulder -16 / Elbow +10 deg. Please keep `meta.anim.strikeDeg` and the joint names if the arm changes. Code also relies on: ElfDoor seg `Door` + anchor `Hinge`; ToyDropper `Gear`+`GearAxis`; MagicMaker `Star`+`StarCenter`+`Burst`; Sorter `Spinner`+`SpinAxis`, parts `Button<C>`/`Chute<C>`; DamageChecker `Beam`/`Lamp`; LoadingBay `Pile`/`Stand`/`Sign`; Sleigh `Sack`; all present in export/*.json today — from gameplay
 
+- [ ] systems: Layout reindeer pair spacing ±3 looks loose; use Characters manifest `SleighShaft.extra.PairOffsetX` (1.7) — from artist-characters (via Lead)
+- [x] gameplay: (done: turner tunic is ORANGE; test checks no tunic is TRED) TunicPal Turn = TRED makes the turner elf all red (red hat + red tunic); pick a colour that contrasts with the red hat (e.g. TBLUE/ORANGE) — from artist-characters (via Lead)
+- [x] gameplay: (done, gameplay took it; systems: no Layout change needed) critic P2-8 Turn reach — StationService accepts a Turn within 30 studs of the stand OR 24 of the waiting toy (spawn is 22.8 from the stand, Checker pad 26.3) — from gameplay
+- [ ] Lead: fold artist-characters' parallel-transport tube() into swt3d.sweep (rings twist on vertical turns) — from artist-characters
+
+- [ ] systems: Layout hardcodes Sorter positions (SORT_HOLD y 7.5, exits ±1.5/±4.5,5,-4) but Machines manifest has Hold (0,3.95,0), OutRed (-4.96,2.6,-3.22), OutGreen (-2.12,2.6,-5.53), OutBlue (2.12,2.6,-5.53), OutGold (4.96,2.6,-3.22). Derive tube ends from ArtManifest anchors (via AssetLib.anchor on the built Sorter) instead of constants; same for any other machine whose Layout numbers duplicate anchors — from Lead
+- [x] Lead: (done) add artist-machines' placement rule to CONTRACT (belt-side machines: origin = belt centreline on ground, front = travel direction; code places with cframeAt(s) * CFrame.new(0,-3,0)) and the size changes (TurnGate 6.1x5.4x1.4, ToyDropper 12.4 tall, SellBin rim 2.3, LoadingBay 4 tall, WrapTable 3.4 deep) — from artist-machines
+
 ## AI-feel findings
 
 ## Integration log
 - 2026-12-20 Lead: project created; contract v1.
+- 2026-12-21 Lead: all 6 art sets exported (68 models); art3d/preview/compose_plot.py renders the full plot from the FBX files (export/renders/_plot).
 - 2026-12-21 Lead: manifest_to_luau emits --!nonstrict set modules (strict inferred mixed tint nil/string); whole src lint 0, 6 test files pass, rojo build ok.
 - systems: API skeletons in place
 - ui: Boot, HUD (+ shared client context: HUD.state/onState/money/onMoney/plot/onPlot), Guide, PadLabels, UpgradePanel, Toasts, RoofFader, Shared/UITheme, Shared/Format in place; lint 0 on ui files, format.test passes
 
 ## QA backlog
+- M2 perf check: roof is ≈87k tris per plot (15 RoofSections) → ≈520k for 6 plots; if mobile FPS suffers, ask artist-buildings for a lighter RoofSection.
+- M2 perf check: toys average ~8 MeshParts; 40 items × 6 plots ≈ 1900 welded parts moved via root BulkMoveTo. If slow, ask artist-props for merged 3-4 part toy variants.
 ### P0
 ### P1
 ### P2

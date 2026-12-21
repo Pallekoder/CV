@@ -32,7 +32,9 @@
       }
     },
     "Workspace": {
-      "$properties": {}
+      "$properties": {
+        "StreamingEnabled": false
+      }
     }
   }
 }

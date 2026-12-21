@@ -1,57 +1,51 @@
-# gameplay report (M1)
+# gameplay report (M1 + critic fix round)
 ## Status
-Everything in my brief is implemented. `tools/lint.sh` reports 0 errors in my files (the whole-src run now fails only in the newly generated Config/Art/Characters.luau and Machines.luau, which are not mine), and `tools/test.sh` passes every test, mine and the others'. Nothing has run inside Roblox yet, because M1 has no Studio. I did not commit anything.
+Every M1 gameplay item and every critic item addressed to gameplay is done. `tools/lint.sh` reports 0 errors across all of src, and `tools/test.sh` passes all 6 test files. Nothing has run in Roblox yet, and I did not commit anything.
 ## Files (gameplay-owned)
-- Server: StationService, ElfService, EndingService
-- Shared: Rig (pure poses plus Motor6D helpers), Sounds (all ids are ""; includes ui's UIClick/Toast/Objective), and **StationLogic, which is new**: pure station rules for turning, wrap validation and looks, chutes, tag colours, work factors, sack stages, pile slots, rate buckets and takeoff timing
-- Client: Interact, WrapGame, SortGame, Ending, Effects, Animate. Client modules read State only through `HUD.onState`.
-- Tests: qa/tests/stationlogic.test.luau, qa/tests/rig.test.luau
-## What works (by design, untested in Roblox)
-- **Turn.** The toy is held at the Turn stop. Each tap turns it 90 degrees: the logical facing changes at once and the visible yaw catches up at 720 deg/s. A tap that comes too early is queued (one at most). Checker flags damaged toys and shows a red flag. Repairer's sensor fires 0.3 s early so the hammer lands on the toy, then clears the damaged look with `setDamagedLook(false)`. Magic adds an aura.
-- **Wrap.** The client sends WrapStart, then WrapStep 1..3 (Fold, Tape, Ribbon). The server enforces step order and the 12 s timeout, and finishes no sooner than `Value.wrapMinSeconds`. The toy is then replaced by a GiftBox in the chosen paper, ribbon and tag colours.
-- **Tag colour (Lead rule).** Tags come from `Value.chutes` minus any chute whose bay is built and whose sleigh is full (`StationLogic.tagColors`). If every chute is excluded, all chutes are allowed.
-- **Sort.** The gift is held at the end of Tube2. SortGame shows a tag card and a button per chute. A wrong chute plays a bonk. A right chute sends the gift down the `Sort<C>` tube.
-- **Bays.** A gift goes on the pile if its bay is built, the pile is below pileMax and the sleigh isn't full; otherwise it sells at the sort bin. Each Load tap moves `Value.perTap` gifts in an arc into the sack. The sack has 5 stages and a FillSign shows the percent. A full sleigh glows and rings its bells.
-- **Elves.** A hired elf comes out of the ElfDoor (which swings on its Hinge anchor), walks the ElfPath to its WorkSpot, and works at `Value.elfSeconds`. Elves never count toward the by-hand counters.
-- **Ending.** The doors slide open. Teams leave Red first, 3 s apart: they trot the runway, then climb with sparkle trails. The owner's camera follows, then the title card shows time, gifts made and stars. "Start a New Christmas" clears the save (stars and totals kept), adds a star, then calls PlotService.restart and teleportHome. Gold stars hang over the plot sign via the `Stars` plot attribute.
-- **Upgrade reading.** Upgrades are read only through Value helpers (chutes, perTap, workMult, elfSeconds, wrapMinSeconds, payout). If Value is missing, StationLogic reads the same fields directly; it never parses upgrade names, so economy's switch to Bow Machine / Shiny Tags is safe.
-## FACT (checked by running something)
-- Lint: 0 errors in all gameplay files. The whole-src run was also 0 before Config/Art/{Characters,Machines}.luau appeared; those two now have 33 type errors (artist-owned). All 6 test files PASS.
-- stationlogic tests cover:
-  - turning to 0 from 90, 180 and 270
-  - wrap order, timeout and minimum time
-  - 400 random wrap looks: paper is never the tag colour and the ribbon is never the paper colour
-  - chutes from `chute` or `unlock` fields; names are not parsed
-  - tagColors excludes a built bay whose sleigh is full, keeps unbuilt bays, and falls back to all chutes
-  - work fields multiply (0.85 × 0.7 = 0.595)
-  - perTap, sack stages, pile slots (unique and on the platform), rate buckets
-  - flight path is monotonic with no jump in speed
-- rig tests check that every pose is finite, the walk and trot gaits are correct, and the Repairer strike reaches the artist's angles (Shoulder +9.5°, Elbow -3.25° about Z).
-- Every part and anchor name my code uses exists in today's export/*.json manifests (checked with a script).
+- Server: StationService, ElfService, EndingService. Client: Interact, WrapGame, SortGame, Ending, Effects, Animate. Client modules read State only through `HUD.onState`.
+- Shared: Rig (pure poses plus Motor6D helpers), Sounds (every id ""), and **StationLogic (new)**: pure rules for turning, wrapping, chutes, tagColors, work factors, sacks, pile slots, rate buckets and takeoff timing. Tests: qa/tests/stationlogic.test.luau, qa/tests/rig.test.luau.
+## Fix round (qa/reviews/code-integration.md)
+- **P2-1 wrong-chute feedback:** the server now sends SortState ids as `tostring(item.id)`. SortGame and WrapGame compare with `tostring` on both sides.
+- **P2-2 TurnGate arm:**
+  - StationService sets the gate's `GateOpenDeg` (from the artist's `meta.arm.openDeg`, -88) and its `GateOpen` attribute: false while a toy waits (lamp red), true on release (lamp green), back to false 0.8 s later.
+  - Animate eases the `Arm` segment about the `Hinge` anchor (Z axis) toward that angle.
+- **P2-4:** StationService and ElfService now also reset on `PlotService.Cleared`.
+- **P2-6:** elf name tags now use the Elf manifest's `Above` anchor.
+- **P2-7 completed rejoin:** after Ready, EndingService restores the end state:
+  - sleighs, shafts and reindeer are hidden (attribute `Hidden`; Animate skips them) and their lights, emitters and billboards are off
+  - the big doors are swung open instantly
+  - the line keeps running and gifts sell at the bay bins
+- **Big doors (artist-buildings):** each BigDoorLeaf now swings 90 degrees outward about its outer hinge (`HingeL`/`HingeR`, whichever is farther from the plot centre line). The swing direction is picked so the leaf ends on the -Z (takeoff field) side. Old art without hinge anchors falls back to sliding. The doors open over 3 s in the ending and instantly on a completed rejoin.
+- **P2-8 Turn reach:** I took this in StationService and claimed it in TRACKER, so systems doesn't also change Layout. A Turn is accepted within 30 studs of the stand, or within 24 of the waiting toy.
+- **Tunic:** the turner elf is now ORANGE. A test checks that no tunic is TRED (the hat and shoes are red).
+- **P1-2 sorter hold:** the Sort stop is registered at the live Tube2 length (`LineService.getPath(...):length()`), so moving the hold to the manifest anchors needs no gameplay change. No gameplay code uses the old SORT_HOLD constant.
+## Earlier M1 work (unchanged)
+- **Turn, Checker, Repairer and Magic stations.**
+  - Repairer fires 0.3 s early, and its strike uses the artist's Z-axis angles (Shoulder +9.5°, Elbow -3.25°).
+- **Wrap.** Three steps; the server checks step order and the minimum time (`Value.wrapMinSeconds`).
+- **Tag colours.** Drawn from `Value.chutes` minus any chute whose bay is built and whose sleigh is full.
+- **Sort and bays.** Gifts are sorted, piled and loaded. Each tap loads perTap gifts into sacks with 5 fill stages; a full sleigh glows.
+- **Elves.** Hired elves come out through the ElfDoor and walk to their spot. Elves never count toward the by-hand counters.
+- **Ending.** The ending sequence plays and the title card shows. New Christmas uses PlotService.restart, and gold stars hang over the plot sign through the `Stars` attribute.
+## FACT
+- Lint: 0 errors across all of src. Tests: 6/6 PASS. stationlogic and rig tests now also cover tagColors, generic upgrade reading, Repairer strike angles and tunic contrast.
+- The part and anchor names used are present in export/*.json: TurnGate `Arm`/`Hinge`/`meta.arm`, BigDoorLeaf `HingeL`/`HingeR`, Elf `Above`, and the rest listed in TRACKER.
 ## CALC
-- Wrap minimum is 1.2 s by default. With Bow Machine and Bigger Paper Rolls it is 1.2 × 0.85 × 0.7 = 0.71 s. The client spaces steps 0.42 s apart (1.26 s for three), so the server's deferred finish only matters for scripted clients.
-- Repairer sensor sits 10 studs/s × 0.3 s = 3 studs before the Strike anchor, and the slam lands 0.31–0.34 s after the strike starts.
-- Pile is 12 gifts in 13 slots per bay. Up to 48 pile gifts are clones, not line items, so they don't count toward LineService's MaxItems of 40.
-## OPINION
-- Wrapping in three taps feels right for "quick, not a minigame". Sorting with buttons plus tapping the chute parts should work on touch.
-- Without sounds the game will feel flat. Sounds is the first thing to fill in M2.
-## NOT done / NOT tested
-- Nothing has run in Roblox. Untested:
-  - Motor6D axis conventions for Elf and Reindeer (assumed: +X rotation swings a hanging limb toward -Z)
-  - ElfDoor swing direction
-  - camera cinematic framing and FOV
-  - BillboardGui sizes
-  - the ★ glyph in FredokaOne
-  - Touch input
-- All sound ids are "", so the game is silent.
-- No load or perf test of Effects/Animate. Culling is at 180 studs.
-- When an ElfDoor is bought live, the door waits 0.7 s for BuildService's rise before it swings. This is a guess at the rise length.
+- **Turn reach.** Spawn to stand is 22.8 studs. From the Checker pad (8, 32) to the stand is 26.3 studs, which is now inside the 30-stud reach. Spawn to the toy is 27.4 studs.
+- **Doors.** Each 40-stud leaf at 90° sticks out 40 studs toward -Z at x = ±40, so the 80-stud opening and the takeoff paths stay clear.
+## NOT tested (needs Studio)
+- Rotation directions:
+  - Elf and Reindeer limb axes
+  - the ElfDoor swing direction
+  - the TurnGate arm (the client anchors it locally and moves it relative to Root)
+  - which way the doors swing in the real meshes
+- Camera framing (with the critic's P1-1 DoorFrame placeholder issue still open on the systems side), touch input, BillboardGui sizes, and the ★ glyph.
+- Every sound id is "", and Effects/Animate have had no performance test.
+- The ElfDoor waits 0.7 s for the build rise before swinging; that number is a guess.
 ## Requests (TRACKER)
-- systems (FYI): plot attribute `Stars` and the StarsGui billboard. Systems may fold this into the sign text instead.
-- economy (FYI): which Value helpers gameplay reads, and the tag-colour rule.
-- artist-machines (FYI): keep Repairer's meta.anim and joint names, plus the part and anchor names listed in TRACKER.
+- FYI to systems (`Stars` attribute and billboard), economy (which Value helpers are read, and the tag rule), and artist-machines (keep Repairer `meta.anim`, TurnGate `meta.arm` and the part/anchor names).
 ## Contract points I think are wrong
-1. "distance ≤24 from Layout.WorkSpots[job]" does not work for Load, because there are 4 bays. I validate against `Layout.Bays[color].stand`. The contract should say this.
-2. `detach` items still count toward LineService MaxItems (40), and four full piles hold 48 gifts. Piles need to be clones (that's what I do), or the contract should say detached items are exempt.
-3. `playTime` is only brought up to date by `DataService.save`, so the ending has to call save (which yields) to get an accurate time. A live `DataService.playTime(player)` getter would be cleaner.
-4. The New Christmas star on the plot sign has no owner in the contract. I took it, as a billboard over WorldService's sign. The contract should name one owner.
+1. The rule "≤24 studs from WorkSpots[job]" does not fit Load, which has 4 bays. I check against `Layout.Bays[c].stand`. Turn also needs a wider reach (see P2-8 above).
+2. Detached items still count toward MaxItems (40), while four full piles hold 48 gifts. I clone pile gifts instead; the contract should say so.
+3. playTime is only updated by `DataService.save`, so the ending has to call save (which yields). A live `DataService.playTime` getter would be cleaner.
+4. Nobody owns the plot-sign star. I took it; the contract should name an owner.

@@ -137,6 +137,17 @@ The belt top surface is **Y = 3.0** everywhere. The rubber belt is 4.0 wide and 
 - `LoadingBay` (8×1.5×6): a pile platform at a chute end with low rails and a little sign. Anchors `Drop` (where the chute drops gifts), `Pile` (pile origin), `Sign` (SurfaceGui for the fill %) and `Stand`.
 - `ElfDoor` (category `prop`, 5×8×1.5): a round-topped little green door with a frame, for the wall. `Door` (seg="Door", hinge anchor `Hinge`). Anchor `Out` is just outside the door, on the front side.
 
+**Machines as built (v1 export, overrides the targets above):**
+- **Belt-side machines** (TurnGate, DamageChecker, Repairer, MagicMaker): origin = belt centreline on the ground, front = travel direction. Code places them with `path:cframeAt(s) * CFrame.new(0, -3, 0)`; the player (arc centre) is on the model's left (-X).
+- **Sizes:**
+  - TurnGate is 6.1×5.4×1.4.
+  - ToyDropper is 12.4 tall (toys spawn under its body).
+  - SellBin's rim is at 2.3.
+  - LoadingBay is 4 tall (fill sign).
+  - WrapTable is 3.4 deep.
+- **Repairer rig:** root seg is `Base`; strike angles are in `meta.anim`.
+- **Code reads anchors from the manifest**, never duplicated constants.
+
 ### Set `Characters` (artist-characters), category `character`
 Segmented rigs: each segment's objects carry `seg=`, and joints are anchors. Set `m.meta["rig"] = {"root": <seg>, "joints": [{"name": J, "part0": parentSeg, "part1": childSeg, "at": anchorName}, ...]}`. Code animates by rotating joints (Motor6D) about their anchor, so model every limb in its rest pose, hanging straight.
 - `Elf` (about 2.6 W × 4.4 H). Segments `Torso` (root), `Head` (with pointy ears and a floppy hat with a bobble), `ArmL`, `ArmR`, `LegL`, `LegR` (curly-toed shoes). Joints `Neck`, `ShoulderL`, `ShoulderR`, `HipL`, `HipR`. Anchors `HandL` and `HandR`. The `Tunic` part is tint="Tunic" (WHITE base), so elves differ by colour. Add a belt, collar and buttons. The face has eyes, rosy cheeks and a smile.

@@ -53,8 +53,9 @@ StationLogic.Papers = { "TRED", "TGREEN", "TBLUE", "GOLD", "PURPLE", "PINK", "SI
 StationLogic.Ribbons = { "GOLD", "WHITE", "TRED", "SILVER", "TGREEN", "YELLOW" }
 StationLogic.GiftModels = { "GiftBox", "GiftBoxTall", "GiftBoxWide" }
 
--- Elf tunic colour per job (palette names).
-StationLogic.TunicPal = { Turn = "TRED", Wrap = "TGREEN", Sort = "TBLUE", Load = "PURPLE" } :: { [Job]: string }
+-- Elf tunic colour per job (palette names). The Elf art has a red (TRED) hat and shoes, so no
+-- tunic is TRED: the turner wears ORANGE (artist-characters request).
+StationLogic.TunicPal = { Turn = "ORANGE", Wrap = "TGREEN", Sort = "TBLUE", Load = "PURPLE" } :: { [Job]: string }
 
 ---------------------------------------------------------------- turning
 -- Toys face 0 (correct), 90, 180 or 270 degrees. One tap turns 90 degrees

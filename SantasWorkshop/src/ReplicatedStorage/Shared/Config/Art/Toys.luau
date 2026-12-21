@@ -9,12 +9,13 @@ local M: { [string]: any } = {
 		center = Vector3.new(0.0119, 1.0187, -0.0163),
 		tris = 768,
 		objects = {
-			{ name = "GiftBox__Paper", part = "Paper", seg = nil, tint = "Paper", color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 0.72, 0), size = Vector3.new(2.2, 1.44, 2.2), hint = "box" },
-			{ name = "GiftBox__Ribbon", part = "Ribbon", seg = nil, tint = "Ribbon", color = Color3.fromRGB(240, 186, 60), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0119, 0.7788, -0.0163), size = Vector3.new(2.3037, 1.4977, 2.3427), hint = "box" },
-			{ name = "GiftBox__Bow", part = "Bow", seg = nil, tint = "Ribbon", color = Color3.fromRGB(240, 186, 60), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0028, 1.7462, -0.0493), size = Vector3.new(1.3794, 0.5824, 1.3547), hint = "box" },
-			{ name = "GiftBox__Tag", part = "Tag", seg = nil, tint = "Tag", color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.5639, 0.6261, -1.065), size = Vector3.new(0.8601, 0.6979, 0.06), hint = "box" },
+			{ name = "GiftBox__Paper", part = "Paper", seg = nil, tint = "Paper", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 0.72, 0), size = Vector3.new(2.2, 1.44, 2.2), hint = "box" },
+			{ name = "GiftBox__Ribbon", part = "Ribbon", seg = nil, tint = "Ribbon", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0119, 0.7788, -0.0163), size = Vector3.new(2.3037, 1.4977, 2.3427), hint = "box" },
+			{ name = "GiftBox__Bow", part = "Bow", seg = nil, tint = "Ribbon", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0028, 1.7462, -0.0493), size = Vector3.new(1.3794, 0.5824, 1.3547), hint = "box" },
+			{ name = "GiftBox__Tag", part = "Tag", seg = nil, tint = "Tag", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.5639, 0.6261, -1.065), size = Vector3.new(0.8601, 0.6979, 0.06), hint = "box" },
 		},
 		anchors = {
+			Lid = Vector3.new(0, 1.44, 0),
 			Tag = Vector3.new(0.55, 0.64, -1.095),
 			Top = Vector3.new(0.0119, 2.0374, -0.0163),
 		},
@@ -31,12 +32,13 @@ local M: { [string]: any } = {
 		center = Vector3.new(0.0119, 1.3227, -0.0163),
 		tris = 768,
 		objects = {
-			{ name = "GiftBoxTall__Paper", part = "Paper", seg = nil, tint = "Paper", color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.0709, 0), size = Vector3.new(1.8, 2.1418, 1.8), hint = "box" },
-			{ name = "GiftBoxTall__Ribbon", part = "Ribbon", seg = nil, tint = "Ribbon", color = Color3.fromRGB(240, 186, 60), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0119, 1.1295, -0.0163), size = Vector3.new(1.9037, 2.1991, 1.9427), hint = "box" },
-			{ name = "GiftBoxTall__Bow", part = "Bow", seg = nil, tint = "Ribbon", color = Color3.fromRGB(240, 186, 60), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0004, 2.4029, -0.0404), size = Vector3.new(1.1341, 0.4849, 1.1099), hint = "box" },
-			{ name = "GiftBoxTall__Tag", part = "Tag", seg = nil, tint = "Tag", color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.4039, 1.3579, -0.865), size = Vector3.new(0.7709, 0.6249, 0.06), hint = "box" },
+			{ name = "GiftBoxTall__Paper", part = "Paper", seg = nil, tint = "Paper", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.0709, 0), size = Vector3.new(1.8, 2.1418, 1.8), hint = "box" },
+			{ name = "GiftBoxTall__Ribbon", part = "Ribbon", seg = nil, tint = "Ribbon", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0119, 1.1295, -0.0163), size = Vector3.new(1.9037, 2.1991, 1.9427), hint = "box" },
+			{ name = "GiftBoxTall__Bow", part = "Bow", seg = nil, tint = "Ribbon", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0004, 2.4029, -0.0404), size = Vector3.new(1.1341, 0.4849, 1.1099), hint = "box" },
+			{ name = "GiftBoxTall__Tag", part = "Tag", seg = nil, tint = "Tag", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.4039, 1.3579, -0.865), size = Vector3.new(0.7709, 0.6249, 0.06), hint = "box" },
 		},
 		anchors = {
+			Lid = Vector3.new(0, 2.1418, 0),
 			Tag = Vector3.new(0.39, 1.3718, -0.895),
 			Top = Vector3.new(0.0119, 2.6454, -0.0163),
 		},
@@ -53,12 +55,13 @@ local M: { [string]: any } = {
 		center = Vector3.new(0.0119, 0.815, -0.0163),
 		tris = 768,
 		objects = {
-			{ name = "GiftBoxWide__Paper", part = "Paper", seg = nil, tint = "Paper", color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 0.5455, 0), size = Vector3.new(2.6, 1.0909, 2), hint = "box" },
-			{ name = "GiftBoxWide__Ribbon", part = "Ribbon", seg = nil, tint = "Ribbon", color = Color3.fromRGB(240, 186, 60), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0119, 0.6042, -0.0163), size = Vector3.new(2.7037, 1.1484, 2.1427), hint = "box" },
-			{ name = "GiftBoxWide__Bow", part = "Bow", seg = nil, tint = "Ribbon", color = Color3.fromRGB(240, 186, 60), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0016, 1.3746, -0.0448), size = Vector3.new(1.2568, 0.5337, 1.2323), hint = "box" },
-			{ name = "GiftBoxWide__Tag", part = "Tag", seg = nil, tint = "Tag", color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.6339, 0.3043, -0.965), size = Vector3.new(0.779, 0.6315, 0.06), hint = "box" },
+			{ name = "GiftBoxWide__Paper", part = "Paper", seg = nil, tint = "Paper", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 0.5455, 0), size = Vector3.new(2.6, 1.0909, 2), hint = "box" },
+			{ name = "GiftBoxWide__Ribbon", part = "Ribbon", seg = nil, tint = "Ribbon", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0119, 0.6042, -0.0163), size = Vector3.new(2.7037, 1.1484, 2.1427), hint = "box" },
+			{ name = "GiftBoxWide__Bow", part = "Bow", seg = nil, tint = "Ribbon", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.0016, 1.3746, -0.0448), size = Vector3.new(1.2568, 0.5337, 1.2323), hint = "box" },
+			{ name = "GiftBoxWide__Tag", part = "Tag", seg = nil, tint = "Tag", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.6339, 0.3043, -0.965), size = Vector3.new(0.779, 0.6315, 0.06), hint = "box" },
 		},
 		anchors = {
+			Lid = Vector3.new(0, 1.0909, 0),
 			Tag = Vector3.new(0.62, 0.3182, -0.995),
 			Top = Vector3.new(0.0119, 1.6414, -0.0163),
 		},
@@ -99,20 +102,20 @@ local M: { [string]: any } = {
 	},
 	RockingHorse = {
 		category = "toy",
-		size = Vector3.new(1.4, 2.2918, 2.3352),
-		center = Vector3.new(0, 1.1556, -0.0564),
-		tris = 1556,
+		size = Vector3.new(1.4, 2.3831, 2.441),
+		center = Vector3.new(0, 1.2013, -0.1093),
+		tris = 1596,
 		objects = {
-			{ name = "RockingHorse__Horse", part = "Horse", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.367, -0.1073), size = Vector3.new(0.7767, 1.8691, 1.964), hint = "ball" },
-			{ name = "RockingHorse__Spots", part = "Spots", seg = nil, tint = nil, color = Color3.fromRGB(200, 206, 214), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.5167, -0.3938), size = Vector3.new(0.7047, 0.8834, 1.6276), hint = "ball" },
-			{ name = "RockingHorse__Mane", part = "Mane", seg = nil, tint = nil, color = Color3.fromRGB(122, 80, 52), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.5514, 0.0679), size = Vector3.new(0.2756, 1.3972, 1.9758), hint = "box" },
-			{ name = "RockingHorse__Dark", part = "Dark", seg = nil, tint = nil, color = Color3.fromRGB(28, 28, 34), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.2364, -0.157), size = Vector3.new(0.7905, 1.7072, 2.134), hint = "cyl:Y" },
-			{ name = "RockingHorse__Red", part = "Red", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 0.984, -0.0248), size = Vector3.new(1.4, 1.9485, 2.272), hint = "box" },
+			{ name = "RockingHorse__Horse", part = "Horse", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.4127, -0.1732), size = Vector3.new(0.7767, 1.9604, 2.0957), hint = "ball" },
+			{ name = "RockingHorse__Spots", part = "Spots", seg = nil, tint = nil, color = Color3.fromRGB(200, 206, 214), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.4906, -0.4491), size = Vector3.new(0.7047, 0.8311, 1.7383), hint = "ball" },
+			{ name = "RockingHorse__Mane", part = "Mane", seg = nil, tint = nil, color = Color3.fromRGB(122, 80, 52), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.5664, 0.0579), size = Vector3.new(0.2756, 1.4272, 1.9958), hint = "box" },
+			{ name = "RockingHorse__Dark", part = "Dark", seg = nil, tint = nil, color = Color3.fromRGB(28, 28, 34), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.2464, -0.2099), size = Vector3.new(0.7905, 1.7272, 2.2398), hint = "cyl:Y" },
+			{ name = "RockingHorse__Red", part = "Red", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 0.9648, -0.0661), size = Vector3.new(1.4, 1.91, 2.3546), hint = "box" },
 			{ name = "RockingHorse__Blanket", part = "Blanket", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.4125, 0.08), size = Vector3.new(0.7455, 0.3246, 0.56), hint = "box" },
-			{ name = "RockingHorse__Gold", part = "Gold", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.505, -0.3449), size = Vector3.new(0.79, 1.25, 1.4183), hint = "cyl:X" },
+			{ name = "RockingHorse__Gold", part = "Gold", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.505, -0.3949), size = Vector3.new(0.79, 1.25, 1.5183), hint = "cyl:X" },
 		},
 		anchors = {
-			Top = Vector3.new(0, 2.3015, -0.0564),
+			Top = Vector3.new(0, 2.3929, -0.1093),
 		},
 		extra = {
 
@@ -123,18 +126,18 @@ local M: { [string]: any } = {
 	},
 	TeddyBear = {
 		category = "toy",
-		size = Vector3.new(1.5792, 2.461, 1.6578),
-		center = Vector3.new(0, 1.265, 0.0106),
+		size = Vector3.new(1.5792, 2.4725, 1.7721),
+		center = Vector3.new(0, 1.2593, -0.0466),
 		tris = 1586,
 		objects = {
-			{ name = "TeddyBear__Fur", part = "Fur", seg = nil, tint = nil, color = Color3.fromRGB(176, 128, 84), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.265, 0.0356), size = Vector3.new(1.5729, 2.461, 1.6078), hint = "ball" },
-			{ name = "TeddyBear__Pads", part = "Pads", seg = nil, tint = nil, color = Color3.fromRGB(250, 236, 210), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.2562, -0.4264), size = Vector3.new(1.5792, 2.3175, 0.7838), hint = "cyl:Y" },
+			{ name = "TeddyBear__Fur", part = "Fur", seg = nil, tint = nil, color = Color3.fromRGB(176, 128, 84), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.2593, -0.0216), size = Vector3.new(1.5729, 2.4725, 1.7222), hint = "ball" },
+			{ name = "TeddyBear__Pads", part = "Pads", seg = nil, tint = nil, color = Color3.fromRGB(250, 236, 210), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.2505, -0.4836), size = Vector3.new(1.5792, 2.329, 0.8981), hint = "cyl:Y" },
 			{ name = "TeddyBear__Face", part = "Face", seg = nil, tint = nil, color = Color3.fromRGB(28, 28, 34), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.9056, -0.6115), size = Vector3.new(0.5141, 0.4669, 0.3252), hint = "ball" },
-			{ name = "TeddyBear__Shine", part = "Shine", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 2.0815, -0.5439), size = Vector3.new(0.3903, 0.0506, 0.043), hint = "ball" },
+			{ name = "TeddyBear__Shine", part = "Shine", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 2.0815, -0.5439), size = Vector3.new(0.4067, 0.069, 0.0587), hint = "ball" },
 			{ name = "TeddyBear__BowTie", part = "BowTie", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 1.426, -0.368), size = Vector3.new(0.69, 0.276, 0.161), hint = "box" },
 		},
 		anchors = {
-			Top = Vector3.new(0, 2.4955, 0.0106),
+			Top = Vector3.new(0, 2.4955, -0.0466),
 		},
 		extra = {
 
@@ -225,7 +228,7 @@ local M: { [string]: any } = {
 		center = Vector3.new(0, 0.0009, 0),
 		tris = 320,
 		objects = {
-			{ name = "WrapSheet__Paper", part = "Paper", seg = nil, tint = "Paper", color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 0.0009, 0), size = Vector3.new(2.8028, 0.1175, 2.8035), hint = "box" },
+			{ name = "WrapSheet__Paper", part = "Paper", seg = nil, tint = "Paper", color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 0.0009, 0), size = Vector3.new(2.8028, 0.1175, 2.8035), hint = "box" },
 		},
 		anchors = {
 		},

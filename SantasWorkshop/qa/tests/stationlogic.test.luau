@@ -258,6 +258,7 @@ do
 	for _, j in L.Jobs do
 		check(L.ElfRateKey[j] ~= nil, "rate key for " .. j)
 		check(L.TunicPal[j] ~= nil and L.Pal[L.TunicPal[j]] ~= nil, "tunic colour for " .. j)
+		check(L.TunicPal[j] ~= "TRED", "tunic contrasts with the red hat for " .. j)
 	end
 	for pad, job in L.HireJob do
 		check(L.ElfRateKey[job] ~= nil, pad .. " maps to a job")

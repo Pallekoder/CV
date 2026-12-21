@@ -59,12 +59,13 @@ local function nameTag(elf: Model, job: string)
 	if not root then
 		return
 	end
-	local head = root:FindFirstChild("Head")
+	-- the Elf manifest's "Above" anchor (y 5, just over the hat) is meant for this
+	local above = root:FindFirstChild("Above")
 	local bb = Instance.new("BillboardGui")
 	bb.Name = "NameTag"
 	bb.Size = UDim2.fromScale(6, 1.2)
-	bb.Adornee = if head and head:IsA("Attachment") then head else root
-	bb.StudsOffsetWorldSpace = if head then Vector3.new(0, 0.9, 0) else Vector3.new(0, 5.6, 0)
+	bb.Adornee = if above and above:IsA("Attachment") then above else root
+	bb.StudsOffsetWorldSpace = if above and above:IsA("Attachment") then Vector3.new(0, 0.6, 0) else Vector3.new(0, 5.6, 0)
 	bb.MaxDistance = 55
 	bb.LightInfluence = 0
 	local name = NAMES[math.random(1, #NAMES)]
@@ -222,6 +223,10 @@ function ElfService.Start()
 	end)
 	PlotService.Released:Connect(function(player: Player)
 		ready[player] = nil
+		ElfService.resetPlayer(player)
+	end)
+	-- reset() alone (no Released) also destroys the elves' folder: drop our records
+	PlotService.Cleared:Connect(function(player: Player)
 		ElfService.resetPlayer(player)
 	end)
 	Players.PlayerRemoving:Connect(function(player: Player)

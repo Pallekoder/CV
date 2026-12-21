@@ -154,11 +154,11 @@ local M: { [string]: any } = {
 	Sack1 = {
 		category = "prop",
 		size = Vector3.new(4.9133, 1.4837, 5.0199),
-		center = Vector3.new(0.0339, 0.7418, -0.0425),
+		center = Vector3.new(-0.0339, 0.7418, 0.0425),
 		tris = 1166,
 		objects = {
-			{ name = "Sack1__Sack", part = "Sack", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(0.0339, 0.7418, -0.0425), size = Vector3.new(4.9133, 1.4837, 5.0199), hint = "cyl:Y" },
-			{ name = "Sack1__Tie", part = "Tie", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0.1375, 0.699, -0.137), size = Vector3.new(1.84, 1.2781, 2.086), hint = "box" },
+			{ name = "Sack1__Sack", part = "Sack", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(-0.0339, 0.7418, 0.0425), size = Vector3.new(4.9133, 1.4837, 5.0199), hint = "cyl:Y" },
+			{ name = "Sack1__Tie", part = "Tie", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(-0.1375, 0.699, 0.137), size = Vector3.new(1.84, 1.2781, 2.086), hint = "box" },
 		},
 		anchors = {
 			Top = Vector3.new(0, 1.484, 0),
@@ -173,11 +173,11 @@ local M: { [string]: any } = {
 	Sack2 = {
 		category = "prop",
 		size = Vector3.new(4.9342, 2.4637, 5.0266),
-		center = Vector3.new(0.0235, 1.2318, -0.0458),
+		center = Vector3.new(-0.0235, 1.2318, 0.0458),
 		tris = 1166,
 		objects = {
-			{ name = "Sack2__Sack", part = "Sack", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(0.0235, 1.2318, -0.0458), size = Vector3.new(4.9342, 2.4637, 5.0266), hint = "cyl:Y" },
-			{ name = "Sack2__Tie", part = "Tie", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 1.679, -0.1385), size = Vector3.new(2.24, 1.2781, 2.483), hint = "box" },
+			{ name = "Sack2__Sack", part = "Sack", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(-0.0235, 1.2318, 0.0458), size = Vector3.new(4.9342, 2.4637, 5.0266), hint = "cyl:Y" },
+			{ name = "Sack2__Tie", part = "Tie", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 1.679, 0.1385), size = Vector3.new(2.24, 1.2781, 2.483), hint = "box" },
 		},
 		anchors = {
 			Top = Vector3.new(0, 2.464, 0),
@@ -192,14 +192,14 @@ local M: { [string]: any } = {
 	Sack3 = {
 		category = "prop",
 		size = Vector3.new(4.9342, 3.9043, 5.0266),
-		center = Vector3.new(0.0235, 1.9522, -0.0458),
+		center = Vector3.new(-0.0235, 1.9522, 0.0458),
 		tris = 1558,
 		objects = {
-			{ name = "Sack3__Sack", part = "Sack", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(0.0235, 1.5818, -0.0458), size = Vector3.new(4.9342, 3.1637, 5.0266), hint = "cyl:Y" },
-			{ name = "Sack3__Tie", part = "Tie", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 2.8222, -0.1393), size = Vector3.new(2.44, 2.1643, 2.6815), hint = "box" },
-			{ name = "Sack3__Ribbon", part = "Ribbon", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.48, 3.1069, 0.18), size = Vector3.new(1.1065, 1.2488, 1.0704), hint = "box" },
-			{ name = "Sack3__GiftGreen", part = "GiftGreen", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.4, 3.11, -0.08), size = Vector3.new(1.3319, 1.2059, 1.4052), hint = "box" },
-			{ name = "Sack3__GiftBlue", part = "GiftBlue", seg = nil, tint = nil, color = Color3.fromRGB(52, 110, 200), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.48, 3.01, 0.18), size = Vector3.new(1.1375, 1.076, 1.126), hint = "box" },
+			{ name = "Sack3__Sack", part = "Sack", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(-0.0235, 1.5818, 0.0458), size = Vector3.new(4.9342, 3.1637, 5.0266), hint = "cyl:Y" },
+			{ name = "Sack3__Tie", part = "Tie", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 2.8222, 0.1393), size = Vector3.new(2.44, 2.1643, 2.6815), hint = "box" },
+			{ name = "Sack3__Ribbon", part = "Ribbon", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.48, 3.1069, -0.18), size = Vector3.new(1.1065, 1.2488, 1.0704), hint = "box" },
+			{ name = "Sack3__GiftGreen", part = "GiftGreen", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.4, 3.11, 0.08), size = Vector3.new(1.3319, 1.2059, 1.4052), hint = "box" },
+			{ name = "Sack3__GiftBlue", part = "GiftBlue", seg = nil, tint = nil, color = Color3.fromRGB(52, 110, 200), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.48, 3.01, -0.18), size = Vector3.new(1.1375, 1.076, 1.126), hint = "box" },
 		},
 		anchors = {
 			Top = Vector3.new(0, 3.904, 0),
@@ -214,15 +214,15 @@ local M: { [string]: any } = {
 	Sack4 = {
 		category = "prop",
 		size = Vector3.new(4.8738, 4.8998, 4.965),
-		center = Vector3.new(0.0232, 2.4499, -0.0452),
+		center = Vector3.new(-0.0232, 2.4499, 0.0452),
 		tris = 1754,
 		objects = {
-			{ name = "Sack4__Sack", part = "Sack", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(0.0232, 1.9068, -0.0452), size = Vector3.new(4.8738, 3.8137, 4.965), hint = "cyl:Y" },
-			{ name = "Sack4__Tie", part = "Tie", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 3.6449, -0.14), size = Vector3.new(2.64, 2.5098, 2.8799), hint = "box" },
-			{ name = "Sack4__Ribbon", part = "Ribbon", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.55, 3.8235, -0.18), size = Vector3.new(1.243, 1.3648, 1.1981), hint = "box" },
-			{ name = "Sack4__GiftGreen", part = "GiftGreen", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.48, 3.82, -0.22), size = Vector3.new(1.5107, 1.387, 1.6182), hint = "box" },
-			{ name = "Sack4__GiftBlue", part = "GiftBlue", seg = nil, tint = nil, color = Color3.fromRGB(52, 110, 200), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.55, 3.74, -0.18), size = Vector3.new(1.3032, 1.2405, 1.2928), hint = "box" },
-			{ name = "Sack4__GiftPurple", part = "GiftPurple", seg = nil, tint = nil, color = Color3.fromRGB(128, 80, 180), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.02, 3.98, 0.55), size = Vector3.new(1.53, 1.5258, 1.4701), hint = "box" },
+			{ name = "Sack4__Sack", part = "Sack", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(-0.0232, 1.9068, 0.0452), size = Vector3.new(4.8738, 3.8137, 4.965), hint = "cyl:Y" },
+			{ name = "Sack4__Tie", part = "Tie", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 3.6449, 0.14), size = Vector3.new(2.64, 2.5098, 2.8799), hint = "box" },
+			{ name = "Sack4__Ribbon", part = "Ribbon", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.55, 3.8235, 0.18), size = Vector3.new(1.243, 1.3648, 1.1981), hint = "box" },
+			{ name = "Sack4__GiftGreen", part = "GiftGreen", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.48, 3.82, 0.22), size = Vector3.new(1.5107, 1.387, 1.6182), hint = "box" },
+			{ name = "Sack4__GiftBlue", part = "GiftBlue", seg = nil, tint = nil, color = Color3.fromRGB(52, 110, 200), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.55, 3.74, 0.18), size = Vector3.new(1.3032, 1.2405, 1.2928), hint = "box" },
+			{ name = "Sack4__GiftPurple", part = "GiftPurple", seg = nil, tint = nil, color = Color3.fromRGB(128, 80, 180), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.02, 3.98, -0.55), size = Vector3.new(1.53, 1.5258, 1.4701), hint = "box" },
 		},
 		anchors = {
 			Top = Vector3.new(0, 4.9, 0),
@@ -237,16 +237,16 @@ local M: { [string]: any } = {
 	Sack5 = {
 		category = "prop",
 		size = Vector3.new(4.8335, 5.9985, 4.924),
-		center = Vector3.new(0.023, 2.9993, -0.0449),
+		center = Vector3.new(-0.023, 2.9993, 0.0449),
 		tris = 2146,
 		objects = {
-			{ name = "Sack5__Sack", part = "Sack", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(0.023, 2.1818, -0.0449), size = Vector3.new(4.8335, 4.3637, 4.924), hint = "cyl:Y" },
-			{ name = "Sack5__Tie", part = "Tie", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 4.2784, -0.1412), size = Vector3.new(2.94, 2.6767, 3.1777), hint = "box" },
-			{ name = "Sack5__Ribbon", part = "Ribbon", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.4731, 4.2666, -0.7778), size = Vector3.new(1.7961, 1.637, 2.3672), hint = "box" },
-			{ name = "Sack5__GiftGreen", part = "GiftGreen", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.4467, 4.8054, -0.3), size = Vector3.new(2.0481, 2.3861, 1.7599), hint = "box" },
-			{ name = "Sack5__GiftBlue", part = "GiftBlue", seg = nil, tint = nil, color = Color3.fromRGB(52, 110, 200), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.4881, 4.2536, -0.738), size = Vector3.new(1.8526, 1.4686, 2.4282), hint = "box" },
-			{ name = "Sack5__GiftPurple", part = "GiftPurple", seg = nil, tint = nil, color = Color3.fromRGB(128, 80, 180), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.1, 4.63, 0.62), size = Vector3.new(1.6506, 1.7308, 1.5835), hint = "box" },
-			{ name = "Sack5__GiftWhite", part = "GiftWhite", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 5.27, -0.05), size = Vector3.new(1.1502, 1.1032, 1.0788), hint = "box" },
+			{ name = "Sack5__Sack", part = "Sack", seg = nil, tint = nil, color = Color3.fromRGB(140, 24, 32), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(-0.023, 2.1818, 0.0449), size = Vector3.new(4.8335, 4.3637, 4.924), hint = "cyl:Y" },
+			{ name = "Sack5__Tie", part = "Tie", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 4.2784, 0.1412), size = Vector3.new(2.94, 2.6767, 3.1777), hint = "box" },
+			{ name = "Sack5__Ribbon", part = "Ribbon", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.4731, 4.2666, 0.7778), size = Vector3.new(1.7961, 1.637, 2.3672), hint = "box" },
+			{ name = "Sack5__GiftGreen", part = "GiftGreen", seg = nil, tint = nil, color = Color3.fromRGB(38, 140, 72), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0.4467, 4.8054, 0.3), size = Vector3.new(2.0481, 2.3861, 1.7599), hint = "box" },
+			{ name = "Sack5__GiftBlue", part = "GiftBlue", seg = nil, tint = nil, color = Color3.fromRGB(52, 110, 200), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.4881, 4.2536, 0.738), size = Vector3.new(1.8526, 1.4686, 2.4282), hint = "box" },
+			{ name = "Sack5__GiftPurple", part = "GiftPurple", seg = nil, tint = nil, color = Color3.fromRGB(128, 80, 180), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(-0.1, 4.63, -0.62), size = Vector3.new(1.6506, 1.7308, 1.5835), hint = "box" },
+			{ name = "Sack5__GiftWhite", part = "GiftWhite", seg = nil, tint = nil, color = Color3.fromRGB(248, 248, 250), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 5.27, 0.05), size = Vector3.new(1.1502, 1.1032, 1.0788), hint = "box" },
 		},
 		anchors = {
 			Top = Vector3.new(0, 5.999, 0),
@@ -260,13 +260,13 @@ local M: { [string]: any } = {
 	},
 	Sleigh = {
 		category = "character",
-		size = Vector3.new(6.48, 5.7612, 11.2608),
-		center = Vector3.new(0, 2.8794, -0.0097),
-		tris = 3816,
+		size = Vector3.new(6.48, 5.7612, 11.2781),
+		center = Vector3.new(0, 2.8794, -0.0184),
+		tris = 3936,
 		objects = {
 			{ name = "Sleigh__Body", part = "Body", seg = nil, tint = nil, color = Color3.fromRGB(204, 40, 48), material = Enum.Material.SmoothPlastic, transparency = 0, collide = true, center = Vector3.new(0, 2.86, 0.34), size = Vector3.new(6.3, 3.52, 9.8), hint = "box" },
 			{ name = "Sleigh__Trim", part = "Trim", seg = nil, tint = nil, color = Color3.fromRGB(240, 186, 60), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 3.4867, 0.2493), size = Vector3.new(6.48, 4.5466, 10.6586), hint = "box" },
-			{ name = "Sleigh__Runners", part = "Runners", seg = nil, tint = nil, color = Color3.fromRGB(196, 150, 70), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 1.7374, -0.0097), size = Vector3.new(5.58, 3.4773, 11.2608), hint = "box" },
+			{ name = "Sleigh__Runners", part = "Runners", seg = nil, tint = nil, color = Color3.fromRGB(196, 150, 70), material = Enum.Material.Metal, transparency = 0, collide = true, center = Vector3.new(0, 1.745, -0.0184), size = Vector3.new(5.58, 3.4925, 11.2781), hint = "box" },
 			{ name = "Sleigh__Seat", part = "Seat", seg = nil, tint = nil, color = Color3.fromRGB(24, 96, 56), material = Enum.Material.Fabric, transparency = 0, collide = true, center = Vector3.new(0, 2.5725, -1.6224), size = Vector3.new(5.6, 2.2449, 2.5551), hint = "box" },
 			{ name = "Sleigh__Floor", part = "Floor", seg = nil, tint = nil, color = Color3.fromRGB(160, 104, 60), material = Enum.Material.WoodPlanks, transparency = 0, collide = true, center = Vector3.new(0, 1.43, 0.85), size = Vector3.new(5.7, 0.06, 8), hint = "box" },
 			{ name = "Sleigh__Lamps", part = "Lamps", seg = nil, tint = nil, color = Color3.fromRGB(255, 214, 120), material = Enum.Material.Neon, transparency = 0, collide = true, center = Vector3.new(0, 5.37, -3.7), size = Vector3.new(6.32, 0.42, 0.28), hint = "cyl:Y" },

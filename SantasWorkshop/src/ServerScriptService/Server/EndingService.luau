@@ -6,14 +6,17 @@ whenever a sleigh fills (StationService.SleighFull) and when a plot becomes read
 The sequence is server-driven, so anyone nearby can watch; the owner's camera follows it
 (Client/Ending.luau, via Net.Ending phases):
 	"start"(camCF)                   camera to the workshop doorway, music swells
-	   the big doors (DoorLeft / DoorRight) slide apart by Layout.Doors.slide
+	   the big doors (DoorLeft / DoorRight, BigDoorLeaf) swing 90 deg OUTWARD (toward the
+	   takeoff field, -Z) about their outer hinge anchor HingeL / HingeR
 	"team"(color, sleigh, i, n)      each team, Red first, Layout.Takeoff.gap s apart: reindeer
 	                                 trot out along Layout.Takeoff[color], run up the slope and
 	                                 lift off in a climbing arc with a sparkle trail, bells ringing
 	"title"({seconds, gifts, stars}) after the last sleigh is gone: the title card
 	"reset"()                        after a New Christmas: client restores everything
 State: completed = true, completedTime = seconds of this Christmas (playTime - runStart).
-The plot gets attribute Complete = true (idle elves cheer).
+The plot gets attribute Complete = true (idle elves cheer). On a rejoin with completed = true
+the end state is restored after Ready: teams hidden (attribute Hidden), doors swung open; the
+line keeps running and gifts sell at the bay bins.
 
 Net.NewChristmas() (only when completed and the sequence is over): fresh state
 (DataService.reset keeps stars/totals), stars + 1, then PlotService.restart (Released -> reset ->
@@ -32,6 +35,7 @@ local Util = require(Shared:WaitForChild("Util"))
 local Path = require(Shared:WaitForChild("Path"))
 local Sounds = require(Shared:WaitForChild("Sounds"))
 local Rig = require(Shared:WaitForChild("Rig"))
+local AssetLib = require(Shared:WaitForChild("AssetLib"))
 local Logic = require(Shared:WaitForChild("StationLogic"))
 local Layout = require(Config:WaitForChild("Layout"))
 
@@ -114,16 +118,74 @@ local function showStars(player: Player)
 end
 
 ---------------------------------------------------------------- doors
-local function openDoors(player: Player, cf: CFrame)
-	local slide = Layout.Doors.slide or 40
-	local leaves: { { model: Model, from: CFrame, dir: number } } = {}
+-- The two 40-wide BigDoorLeaf leaves (DoorLeft / DoorRight) swing OUTWARD, toward the takeoff
+-- field (plot -Z), about their outer hinge anchor (HingeL / HingeR, whichever is farther from
+-- the plot's centre line). The sign of the swing is picked so the leaf ends up on the -Z side.
+-- No hinge anchors (old art): the leaves slide apart along X by Layout.Doors.slide instead.
+local DOOR_SWING = math.rad(90)
+
+type Leaf = { model: Model, from: CFrame, hinge: CFrame?, angle: number, dir: number }
+
+local function doorLeaves(player: Player, cf: CFrame): { Leaf }
+	local out: { Leaf } = {}
 	for name, dir in { DoorLeft = -1, DoorRight = 1 } :: { [string]: number } do
 		local m = BuildService.getModel(player, name)
-		if m then
-			table.insert(leaves, { model = m, from = m:GetPivot(), dir = dir })
+		if not m or m:GetAttribute("DoorOpen") == true then
+			continue
 		end
+		local from = m:GetPivot()
+		local hinge: CFrame? = nil
+		local best = -1
+		for _, an in { "HingeL", "HingeR" } do
+			if AssetLib.anchorLocal(m, an) then
+				local h = AssetLib.anchor(m, an)
+				local x = math.abs(cf:PointToObjectSpace(h.Position).X)
+				if x > best then
+					best = x
+					hinge = h
+				end
+			end
+		end
+		local angle = DOOR_SWING
+		if hinge then
+			local h = hinge :: CFrame
+			local function zAfter(a: number): number
+				local p = (h * CFrame.Angles(0, a, 0) * h:Inverse() * from).Position
+				return cf:PointToObjectSpace(p).Z
+			end
+			angle = if zAfter(DOOR_SWING) <= zAfter(-DOOR_SWING) then DOOR_SWING else -DOOR_SWING
+		end
+		table.insert(out, { model = m, from = from, hinge = hinge, angle = angle, dir = dir })
 	end
+	return out
+end
+
+local function poseLeaf(l: Leaf, u: number, cf: CFrame)
+	if not l.model.Parent then
+		return
+	end
+	local h = l.hinge
+	if h then
+		l.model:PivotTo(h * CFrame.Angles(0, l.angle * u, 0) * h:Inverse() * l.from)
+	else
+		local slide = Layout.Doors.slide or 40
+		l.model:PivotTo(l.from + cf:VectorToWorldSpace(Vector3.new(l.dir * slide * u, 0, 0)))
+	end
+end
+
+-- Opens the big doors over DOOR_TIME (yields), or at once with `instant` (completed rejoin).
+local function openDoors(player: Player, cf: CFrame, instant: boolean?)
+	local leaves = doorLeaves(player, cf)
 	if #leaves == 0 then
+		return
+	end
+	for _, l in leaves do
+		l.model:SetAttribute("DoorOpen", true)
+	end
+	if instant then
+		for _, l in leaves do
+			poseLeaf(l, 1, cf)
+		end
 		return
 	end
 	Sounds.play("Door", leaves[1].model.PrimaryPart)
@@ -133,11 +195,40 @@ local function openDoors(player: Player, cf: CFrame)
 		local u = math.min(1, t / DOOR_TIME)
 		u = u * u * (3 - 2 * u)
 		for _, l in leaves do
-			if l.model.Parent then
-				l.model:PivotTo(l.from + cf:VectorToWorldSpace(Vector3.new(l.dir * slide * u, 0, 0)))
-			end
+			poseLeaf(l, u, cf)
 		end
 	end
+end
+
+-- Hides a flown team member for good: invisible, emitters and lights off, rig not animated.
+local function hideMember(m: Model)
+	Util.setModelVisible(m, false)
+	m:SetAttribute("Hidden", true)
+	for _, d in m:GetDescendants() do
+		if d:IsA("ParticleEmitter") then
+			d.Enabled = false
+		elseif d:IsA("PointLight") then
+			d.Enabled = false
+		elseif d:IsA("BillboardGui") then
+			d.Enabled = false
+		end
+	end
+end
+
+-- Completed plot after a rejoin (critic P2-7): the end state of the sequence. Sleighs, shafts
+-- and reindeer gone, big doors open. The line keeps running; gifts sell at the bay bins.
+local function applyCompletedState(player: Player)
+	local plot = PlotService.getPlot(player)
+	if not plot then
+		return
+	end
+	plot:SetAttribute("Complete", true)
+	for _, color in Logic.Colors do
+		for _, m in StationService.teamModels(player, color) do
+			hideMember(m)
+		end
+	end
+	openDoors(player, PlotService.plotCF(plot), true)
 end
 
 ---------------------------------------------------------------- one team's flight
@@ -238,14 +329,7 @@ local function flyTeam(player: Player, cf: CFrame, color: string)
 	local flown = teamsFlown[player] or {}
 	teamsFlown[player] = flown
 	for _, mem in members do
-		Util.setModelVisible(mem.model, false)
-		for _, d in mem.model:GetDescendants() do
-			if d:IsA("ParticleEmitter") then
-				d.Enabled = false
-			elseif d:IsA("PointLight") then
-				d.Enabled = false
-			end
-		end
+		hideMember(mem.model)
 		table.insert(flown, mem.model)
 	end
 end
@@ -389,7 +473,11 @@ function EndingService.Start()
 		showStars(player)
 		local st = DataService.get(player)
 		if st and st.completed then
-			plot:SetAttribute("Complete", true)
+			local ok, err = pcall(applyCompletedState :: any, player)
+			if not ok then
+				warn("[EndingService] completed state", err)
+				plot:SetAttribute("Complete", true)
+			end
 		else
 			task.delay(2, tryEnding, player)
 		end

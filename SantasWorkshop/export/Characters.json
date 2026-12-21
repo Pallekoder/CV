@@ -1,0 +1,2219 @@
+{
+ "axes": "roblox=(bx,bz,-by); model front faces -Z (Blender +Y); origin = model pivot",
+ "fbx": "Characters.fbx",
+ "models": {
+  "Elf": {
+   "anchors": {
+    "Above": [
+     0.0,
+     5.0,
+     -0.0
+    ],
+    "HandL": [
+     -0.7326,
+     1.3889,
+     -0.02
+    ],
+    "HandR": [
+     0.7326,
+     1.3889,
+     -0.02
+    ],
+    "HipL": [
+     -0.3,
+     1.2,
+     -0.0
+    ],
+    "HipR": [
+     0.3,
+     1.2,
+     -0.0
+    ],
+    "Neck": [
+     0.0,
+     2.58,
+     -0.0
+    ],
+    "ShoulderL": [
+     -0.6,
+     2.22,
+     -0.0
+    ],
+    "ShoulderR": [
+     0.6,
+     2.22,
+     -0.0
+    ]
+   },
+   "category": "character",
+   "center": [
+    0.0,
+    2.4779,
+    -0.0312
+   ],
+   "extra": {},
+   "meta": {
+    "rig": {
+     "joints": [
+      {
+       "at": "Neck",
+       "name": "Neck",
+       "part0": "Torso",
+       "part1": "Head"
+      },
+      {
+       "at": "ShoulderL",
+       "name": "ShoulderL",
+       "part0": "Torso",
+       "part1": "ArmL"
+      },
+      {
+       "at": "ShoulderR",
+       "name": "ShoulderR",
+       "part0": "Torso",
+       "part1": "ArmR"
+      },
+      {
+       "at": "HipL",
+       "name": "HipL",
+       "part0": "Torso",
+       "part1": "LegL"
+      },
+      {
+       "at": "HipR",
+       "name": "HipR",
+       "part0": "Torso",
+       "part1": "LegR"
+      }
+     ],
+     "root": "Torso"
+    }
+   },
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.64,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Elf__Tunic",
+     "part": "Tunic",
+     "seg": "Torso",
+     "size": [
+      1.6,
+      1.92,
+      1.6
+     ],
+     "tint": "Tunic",
+     "transparency": 0,
+     "tris": 396
+    },
+    {
+     "center": [
+      0.0,
+      1.5,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Elf__Belt",
+     "part": "Belt",
+     "seg": "Torso",
+     "size": [
+      1.35,
+      0.22,
+      1.35
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 76
+    },
+    {
+     "center": [
+      0.0,
+      1.7366,
+      -0.6315
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Elf__Gold",
+     "part": "Gold",
+     "seg": "Torso",
+     "size": [
+      0.3536,
+      0.8268,
+      0.217
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 140
+    },
+    {
+     "center": [
+      0.0,
+      2.5,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Elf__Collar",
+     "part": "Collar",
+     "seg": "Torso",
+     "size": [
+      1.4123,
+      0.32,
+      1.4123
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 128
+    },
+    {
+     "center": [
+      0.0,
+      3.18,
+      -0.1012
+     ],
+     "collide": true,
+     "color": [
+      246,
+      200,
+      170
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Elf__Face",
+     "part": "Face",
+     "seg": "Head",
+     "size": [
+      2.6076,
+      1.6,
+      1.5223
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 576
+    },
+    {
+     "center": [
+      0.0,
+      3.2251,
+      -0.3275
+     ],
+     "collide": true,
+     "color": [
+      240,
+      150,
+      150
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Elf__Cheeks",
+     "part": "Cheeks",
+     "seg": "Head",
+     "size": [
+      2.3324,
+      0.6772,
+      0.6547
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 216
+    },
+    {
+     "center": [
+      0.0,
+      3.1742,
+      -0.6629
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Elf__Eyes",
+     "part": "Eyes",
+     "seg": "Head",
+     "size": [
+      0.7308,
+      0.5678,
+      0.1811
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 244
+    },
+    {
+     "center": [
+      0.11,
+      3.8028,
+      0.0137
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Elf__HatTrim",
+     "part": "HatTrim",
+     "seg": "Head",
+     "size": [
+      1.7999,
+      0.9745,
+      1.5494
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 308
+    },
+    {
+     "center": [
+      0.0,
+      3.3736,
+      -0.0067
+     ],
+     "collide": true,
+     "color": [
+      176,
+      128,
+      84
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Elf__Hair",
+     "part": "Hair",
+     "seg": "Head",
+     "size": [
+      1.733,
+      0.3915,
+      1.4656
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 244
+    },
+    {
+     "center": [
+      0.1066,
+      4.2819,
+      0.02
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "Fabric",
+     "name": "Elf__Hat",
+     "part": "Hat",
+     "seg": "Head",
+     "size": [
+      1.5731,
+      1.3282,
+      1.3157
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 220
+    },
+    {
+     "center": [
+      -0.6785,
+      1.9605,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Elf__SleeveL",
+     "part": "SleeveL",
+     "seg": "ArmL",
+     "size": [
+      0.5818,
+      0.969,
+      0.4945
+     ],
+     "tint": "Tunic",
+     "transparency": 0,
+     "tris": 168
+    },
+    {
+     "center": [
+      -0.7326,
+      1.3889,
+      -0.0375
+     ],
+     "collide": true,
+     "color": [
+      246,
+      200,
+      170
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Elf__HandL",
+     "part": "HandL",
+     "seg": "ArmL",
+     "size": [
+      0.2853,
+      0.38,
+      0.375
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 136
+    },
+    {
+     "center": [
+      -0.3,
+      0.8575,
+      -0.2037
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Elf__StockingL",
+     "part": "StockingL",
+     "seg": "LegL",
+     "size": [
+      0.43,
+      1.115,
+      0.8373
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 128
+    },
+    {
+     "center": [
+      -0.3,
+      0.65,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Elf__StripesL",
+     "part": "StripesL",
+     "seg": "LegL",
+     "size": [
+      0.3671,
+      0.42,
+      0.386
+     ],
+     "tint": "Tunic",
+     "transparency": 0,
+     "tris": 40
+    },
+    {
+     "center": [
+      -0.32,
+      0.3437,
+      -0.2679
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Elf__ShoeL",
+     "part": "ShoeL",
+     "seg": "LegL",
+     "size": [
+      0.47,
+      0.6678,
+      1.1538
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 232
+    },
+    {
+     "center": [
+      0.6723,
+      1.9566,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Elf__SleeveR",
+     "part": "SleeveR",
+     "seg": "ArmR",
+     "size": [
+      0.5693,
+      0.9768,
+      0.4945
+     ],
+     "tint": "Tunic",
+     "transparency": 0,
+     "tris": 168
+    },
+    {
+     "center": [
+      0.7326,
+      1.3889,
+      -0.0375
+     ],
+     "collide": true,
+     "color": [
+      246,
+      200,
+      170
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Elf__HandR",
+     "part": "HandR",
+     "seg": "ArmR",
+     "size": [
+      0.2853,
+      0.38,
+      0.375
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 136
+    },
+    {
+     "center": [
+      0.3,
+      0.8575,
+      -0.2037
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Elf__StockingR",
+     "part": "StockingR",
+     "seg": "LegR",
+     "size": [
+      0.43,
+      1.115,
+      0.8373
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 128
+    },
+    {
+     "center": [
+      0.3,
+      0.65,
+      -0.0
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Elf__StripesR",
+     "part": "StripesR",
+     "seg": "LegR",
+     "size": [
+      0.3671,
+      0.42,
+      0.386
+     ],
+     "tint": "Tunic",
+     "transparency": 0,
+     "tris": 40
+    },
+    {
+     "center": [
+      0.32,
+      0.3437,
+      -0.2679
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Elf__ShoeR",
+     "part": "ShoeR",
+     "seg": "LegR",
+     "size": [
+      0.47,
+      0.6678,
+      1.1538
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 232
+    }
+   ],
+   "size": [
+    2.6076,
+    4.9361,
+    1.6623
+   ],
+   "tris": 3956
+  },
+  "Reindeer": {
+   "anchors": {
+    "Above": [
+     0.0,
+     7.0,
+     -2.3
+    ],
+    "HipBL": [
+     -0.54,
+     2.56,
+     1.42
+    ],
+    "HipBR": [
+     0.54,
+     2.56,
+     1.42
+    ],
+    "HipFL": [
+     -0.56,
+     2.46,
+     -1.08
+    ],
+    "HipFR": [
+     0.56,
+     2.46,
+     -1.08
+    ],
+    "HitchBack": [
+     0.0,
+     4.1243,
+     0.05
+    ],
+    "HitchFront": [
+     0.0,
+     3.0977,
+     -2.4258
+    ],
+    "Neck": [
+     0.0,
+     3.5,
+     -1.5
+    ],
+    "TailBase": [
+     0.0,
+     3.42,
+     2.26
+    ]
+   },
+   "category": "character",
+   "center": [
+    0.0,
+    3.2904,
+    -0.3554
+   ],
+   "extra": {},
+   "meta": {
+    "rig": {
+     "joints": [
+      {
+       "at": "Neck",
+       "name": "Neck",
+       "part0": "Body",
+       "part1": "Head"
+      },
+      {
+       "at": "HipFL",
+       "name": "HipFL",
+       "part0": "Body",
+       "part1": "LegFL"
+      },
+      {
+       "at": "HipFR",
+       "name": "HipFR",
+       "part0": "Body",
+       "part1": "LegFR"
+      },
+      {
+       "at": "HipBL",
+       "name": "HipBL",
+       "part0": "Body",
+       "part1": "LegBL"
+      },
+      {
+       "at": "HipBR",
+       "name": "HipBR",
+       "part0": "Body",
+       "part1": "LegBR"
+      },
+      {
+       "at": "TailBase",
+       "name": "TailBase",
+       "part0": "Body",
+       "part1": "Tail"
+      }
+     ],
+     "root": "Body"
+    }
+   },
+   "objects": [
+    {
+     "center": [
+      0.0,
+      2.93,
+      0.18
+     ],
+     "collide": true,
+     "color": [
+      122,
+      80,
+      52
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__Fur",
+     "part": "Fur",
+     "seg": "Body",
+     "size": [
+      2.04,
+      2.14,
+      4.36
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 348
+    },
+    {
+     "center": [
+      0.0,
+      2.06,
+      0.25
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__Belly",
+     "part": "Belly",
+     "seg": "Body",
+     "size": [
+      1.4,
+      0.6,
+      3.1
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 120
+    },
+    {
+     "center": [
+      0.0,
+      3.0285,
+      -1.1779
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "Leather",
+     "name": "Reindeer__Harness",
+     "part": "Harness",
+     "seg": "Body",
+     "size": [
+      2.1802,
+      2.46,
+      2.2558
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 400
+    },
+    {
+     "center": [
+      0.0,
+      3.5346,
+      -1.1879
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "ball",
+     "material": "Metal",
+     "name": "Reindeer__Bells",
+     "part": "Bells",
+     "seg": "Body",
+     "size": [
+      2.235,
+      1.5193,
+      2.5451
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 448
+    },
+    {
+     "center": [
+      0.0,
+      4.33,
+      -1.995
+     ],
+     "collide": true,
+     "color": [
+      122,
+      80,
+      52
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__Head",
+     "part": "Head",
+     "seg": "Head",
+     "size": [
+      2.3623,
+      2.66,
+      1.99
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 450
+    },
+    {
+     "center": [
+      0.0,
+      4.4138,
+      -2.5318
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__Muzzle",
+     "part": "Muzzle",
+     "seg": "Head",
+     "size": [
+      2.2072,
+      1.9224,
+      1.5727
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 388
+    },
+    {
+     "center": [
+      0.0,
+      4.86,
+      -3.3
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__Nose",
+     "part": "Nose",
+     "seg": "Head",
+     "size": [
+      0.42,
+      0.34,
+      0.32
+     ],
+     "tint": "Nose",
+     "transparency": 0,
+     "tris": 80
+    },
+    {
+     "center": [
+      0.0,
+      4.9538,
+      -3.031
+     ],
+     "collide": true,
+     "color": [
+      28,
+      28,
+      34
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__Eyes",
+     "part": "Eyes",
+     "seg": "Head",
+     "size": [
+      0.8716,
+      0.7962,
+      0.5017
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 226
+    },
+    {
+     "center": [
+      0.0013,
+      5.9554,
+      -2.531
+     ],
+     "collide": true,
+     "color": [
+      214,
+      180,
+      140
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__Antlers",
+     "part": "Antlers",
+     "seg": "Head",
+     "size": [
+      2.1458,
+      1.2508,
+      0.839
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 416
+    },
+    {
+     "center": [
+      -0.56,
+      1.6082,
+      -1.08
+     ],
+     "collide": true,
+     "color": [
+      122,
+      80,
+      52
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__LegFL",
+     "part": "LegFL",
+     "seg": "LegFL",
+     "size": [
+      0.8321,
+      2.6237,
+      0.875
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 168
+    },
+    {
+     "center": [
+      -0.56,
+      0.18,
+      -1.1
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__HoofFL",
+     "part": "HoofFL",
+     "seg": "LegFL",
+     "size": [
+      0.6,
+      0.36,
+      0.6
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 72
+    },
+    {
+     "center": [
+      0.56,
+      1.6082,
+      -1.08
+     ],
+     "collide": true,
+     "color": [
+      122,
+      80,
+      52
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__LegFR",
+     "part": "LegFR",
+     "seg": "LegFR",
+     "size": [
+      0.8321,
+      2.6237,
+      0.875
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 168
+    },
+    {
+     "center": [
+      0.56,
+      0.18,
+      -1.1
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__HoofFR",
+     "part": "HoofFR",
+     "seg": "LegFR",
+     "size": [
+      0.6,
+      0.36,
+      0.6
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 72
+    },
+    {
+     "center": [
+      -0.54,
+      1.7005,
+      1.42
+     ],
+     "collide": true,
+     "color": [
+      122,
+      80,
+      52
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__LegBL",
+     "part": "LegBL",
+     "seg": "LegBL",
+     "size": [
+      1.013,
+      2.8391,
+      1.0652
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 168
+    },
+    {
+     "center": [
+      -0.54,
+      0.18,
+      1.4
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__HoofBL",
+     "part": "HoofBL",
+     "seg": "LegBL",
+     "size": [
+      0.6,
+      0.36,
+      0.6
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 72
+    },
+    {
+     "center": [
+      0.54,
+      1.7005,
+      1.42
+     ],
+     "collide": true,
+     "color": [
+      122,
+      80,
+      52
+     ],
+     "hint": "ball",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__LegBR",
+     "part": "LegBR",
+     "seg": "LegBR",
+     "size": [
+      1.013,
+      2.8391,
+      1.0652
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 168
+    },
+    {
+     "center": [
+      0.54,
+      0.18,
+      1.4
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__HoofBR",
+     "part": "HoofBR",
+     "seg": "LegBR",
+     "size": [
+      0.6,
+      0.36,
+      0.6
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 72
+    },
+    {
+     "center": [
+      0.0,
+      3.5784,
+      2.4046
+     ],
+     "collide": true,
+     "color": [
+      250,
+      236,
+      210
+     ],
+     "hint": "cyl:Y",
+     "material": "SmoothPlastic",
+     "name": "Reindeer__Tail",
+     "part": "Tail",
+     "seg": "Tail",
+     "size": [
+      0.6,
+      0.7168,
+      0.6893
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 110
+    }
+   ],
+   "size": [
+    2.3623,
+    6.5808,
+    6.2093
+   ],
+   "tris": 3946
+  },
+  "Sack1": {
+   "anchors": {
+    "Top": [
+     0.0,
+     1.484,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    -0.0339,
+    0.7418,
+    0.0425
+   ],
+   "extra": {
+    "Stage": 1
+   },
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      -0.0339,
+      0.7418,
+      0.0425
+     ],
+     "collide": true,
+     "color": [
+      140,
+      24,
+      32
+     ],
+     "hint": "cyl:Y",
+     "material": "Fabric",
+     "name": "Sack1__Sack",
+     "part": "Sack",
+     "seg": null,
+     "size": [
+      4.9133,
+      1.4837,
+      5.0199
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 690
+    },
+    {
+     "center": [
+      -0.1375,
+      0.699,
+      0.137
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Sack1__Tie",
+     "part": "Tie",
+     "seg": null,
+     "size": [
+      1.84,
+      1.2781,
+      2.086
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 476
+    }
+   ],
+   "size": [
+    4.9133,
+    1.4837,
+    5.0199
+   ],
+   "tris": 1166
+  },
+  "Sack2": {
+   "anchors": {
+    "Top": [
+     0.0,
+     2.464,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    -0.0235,
+    1.2318,
+    0.0458
+   ],
+   "extra": {
+    "Stage": 2
+   },
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      -0.0235,
+      1.2318,
+      0.0458
+     ],
+     "collide": true,
+     "color": [
+      140,
+      24,
+      32
+     ],
+     "hint": "cyl:Y",
+     "material": "Fabric",
+     "name": "Sack2__Sack",
+     "part": "Sack",
+     "seg": null,
+     "size": [
+      4.9342,
+      2.4637,
+      5.0266
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 690
+    },
+    {
+     "center": [
+      0.0,
+      1.679,
+      0.1385
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Sack2__Tie",
+     "part": "Tie",
+     "seg": null,
+     "size": [
+      2.24,
+      1.2781,
+      2.483
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 476
+    }
+   ],
+   "size": [
+    4.9342,
+    2.4637,
+    5.0266
+   ],
+   "tris": 1166
+  },
+  "Sack3": {
+   "anchors": {
+    "Top": [
+     0.0,
+     3.904,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    -0.0235,
+    1.9522,
+    0.0458
+   ],
+   "extra": {
+    "Stage": 3
+   },
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      -0.0235,
+      1.5818,
+      0.0458
+     ],
+     "collide": true,
+     "color": [
+      140,
+      24,
+      32
+     ],
+     "hint": "cyl:Y",
+     "material": "Fabric",
+     "name": "Sack3__Sack",
+     "part": "Sack",
+     "seg": null,
+     "size": [
+      4.9342,
+      3.1637,
+      5.0266
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 690
+    },
+    {
+     "center": [
+      0.0,
+      2.8222,
+      0.1393
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Sack3__Tie",
+     "part": "Tie",
+     "seg": null,
+     "size": [
+      2.44,
+      2.1643,
+      2.6815
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 628
+    },
+    {
+     "center": [
+      -0.48,
+      3.1069,
+      -0.18
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack3__Ribbon",
+     "part": "Ribbon",
+     "seg": null,
+     "size": [
+      1.1065,
+      1.2488,
+      1.0704
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 152
+    },
+    {
+     "center": [
+      0.4,
+      3.11,
+      0.08
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack3__GiftGreen",
+     "part": "GiftGreen",
+     "seg": null,
+     "size": [
+      1.3319,
+      1.2059,
+      1.4052
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    },
+    {
+     "center": [
+      -0.48,
+      3.01,
+      -0.18
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack3__GiftBlue",
+     "part": "GiftBlue",
+     "seg": null,
+     "size": [
+      1.1375,
+      1.076,
+      1.126
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    }
+   ],
+   "size": [
+    4.9342,
+    3.9043,
+    5.0266
+   ],
+   "tris": 1558
+  },
+  "Sack4": {
+   "anchors": {
+    "Top": [
+     0.0,
+     4.9,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    -0.0232,
+    2.4499,
+    0.0452
+   ],
+   "extra": {
+    "Stage": 4
+   },
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      -0.0232,
+      1.9068,
+      0.0452
+     ],
+     "collide": true,
+     "color": [
+      140,
+      24,
+      32
+     ],
+     "hint": "cyl:Y",
+     "material": "Fabric",
+     "name": "Sack4__Sack",
+     "part": "Sack",
+     "seg": null,
+     "size": [
+      4.8738,
+      3.8137,
+      4.965
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 690
+    },
+    {
+     "center": [
+      0.0,
+      3.6449,
+      0.14
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Sack4__Tie",
+     "part": "Tie",
+     "seg": null,
+     "size": [
+      2.64,
+      2.5098,
+      2.8799
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 780
+    },
+    {
+     "center": [
+      -0.55,
+      3.8235,
+      0.18
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack4__Ribbon",
+     "part": "Ribbon",
+     "seg": null,
+     "size": [
+      1.243,
+      1.3648,
+      1.1981
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 152
+    },
+    {
+     "center": [
+      0.48,
+      3.82,
+      0.22
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack4__GiftGreen",
+     "part": "GiftGreen",
+     "seg": null,
+     "size": [
+      1.5107,
+      1.387,
+      1.6182
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    },
+    {
+     "center": [
+      -0.55,
+      3.74,
+      0.18
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack4__GiftBlue",
+     "part": "GiftBlue",
+     "seg": null,
+     "size": [
+      1.3032,
+      1.2405,
+      1.2928
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    },
+    {
+     "center": [
+      -0.02,
+      3.98,
+      -0.55
+     ],
+     "collide": true,
+     "color": [
+      128,
+      80,
+      180
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack4__GiftPurple",
+     "part": "GiftPurple",
+     "seg": null,
+     "size": [
+      1.53,
+      1.5258,
+      1.4701
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    }
+   ],
+   "size": [
+    4.8738,
+    4.8998,
+    4.965
+   ],
+   "tris": 1754
+  },
+  "Sack5": {
+   "anchors": {
+    "Top": [
+     0.0,
+     5.999,
+     -0.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    -0.023,
+    2.9993,
+    0.0449
+   ],
+   "extra": {
+    "Stage": 5
+   },
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      -0.023,
+      2.1818,
+      0.0449
+     ],
+     "collide": true,
+     "color": [
+      140,
+      24,
+      32
+     ],
+     "hint": "cyl:Y",
+     "material": "Fabric",
+     "name": "Sack5__Sack",
+     "part": "Sack",
+     "seg": null,
+     "size": [
+      4.8335,
+      4.3637,
+      4.924
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 690
+    },
+    {
+     "center": [
+      0.0,
+      4.2784,
+      0.1412
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Sack5__Tie",
+     "part": "Tie",
+     "seg": null,
+     "size": [
+      2.94,
+      2.6767,
+      3.1777
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 780
+    },
+    {
+     "center": [
+      -0.4731,
+      4.2666,
+      0.7778
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack5__Ribbon",
+     "part": "Ribbon",
+     "seg": null,
+     "size": [
+      1.7961,
+      1.637,
+      2.3672
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 304
+    },
+    {
+     "center": [
+      0.4467,
+      4.8054,
+      0.3
+     ],
+     "collide": true,
+     "color": [
+      38,
+      140,
+      72
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack5__GiftGreen",
+     "part": "GiftGreen",
+     "seg": null,
+     "size": [
+      2.0481,
+      2.3861,
+      1.7599
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 196
+    },
+    {
+     "center": [
+      -0.4881,
+      4.2536,
+      0.738
+     ],
+     "collide": true,
+     "color": [
+      52,
+      110,
+      200
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack5__GiftBlue",
+     "part": "GiftBlue",
+     "seg": null,
+     "size": [
+      1.8526,
+      1.4686,
+      2.4282
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 88
+    },
+    {
+     "center": [
+      -0.1,
+      4.63,
+      -0.62
+     ],
+     "collide": true,
+     "color": [
+      128,
+      80,
+      180
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack5__GiftPurple",
+     "part": "GiftPurple",
+     "seg": null,
+     "size": [
+      1.6506,
+      1.7308,
+      1.5835
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    },
+    {
+     "center": [
+      0.0,
+      5.27,
+      0.05
+     ],
+     "collide": true,
+     "color": [
+      248,
+      248,
+      250
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sack5__GiftWhite",
+     "part": "GiftWhite",
+     "seg": null,
+     "size": [
+      1.1502,
+      1.1032,
+      1.0788
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 44
+    }
+   ],
+   "size": [
+    4.8335,
+    5.9985,
+    4.924
+   ],
+   "tris": 2146
+  },
+  "Sleigh": {
+   "anchors": {
+    "Bell": [
+     0.0,
+     3.05,
+     -4.78
+    ],
+    "Hitch": [
+     0.0,
+     1.0,
+     -5.0
+    ],
+    "Sack": [
+     0.0,
+     1.46,
+     2.2
+    ],
+    "Seat": [
+     0.0,
+     2.25,
+     -1.95
+    ]
+   },
+   "category": "character",
+   "center": [
+    0.0,
+    2.8794,
+    -0.0184
+   ],
+   "extra": {},
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      2.86,
+      0.34
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "Sleigh__Body",
+     "part": "Body",
+     "seg": null,
+     "size": [
+      6.3,
+      3.52,
+      9.8
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 676
+    },
+    {
+     "center": [
+      0.0,
+      3.4867,
+      0.2493
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Sleigh__Trim",
+     "part": "Trim",
+     "seg": null,
+     "size": [
+      6.48,
+      4.5466,
+      10.6586
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 1988
+    },
+    {
+     "center": [
+      0.0,
+      1.745,
+      -0.0184
+     ],
+     "collide": true,
+     "color": [
+      196,
+      150,
+      70
+     ],
+     "hint": "box",
+     "material": "Metal",
+     "name": "Sleigh__Runners",
+     "part": "Runners",
+     "seg": null,
+     "size": [
+      5.58,
+      3.4925,
+      11.2781
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 976
+    },
+    {
+     "center": [
+      0.0,
+      2.5725,
+      -1.6224
+     ],
+     "collide": true,
+     "color": [
+      24,
+      96,
+      56
+     ],
+     "hint": "box",
+     "material": "Fabric",
+     "name": "Sleigh__Seat",
+     "part": "Seat",
+     "seg": null,
+     "size": [
+      5.6,
+      2.2449,
+      2.5551
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 216
+    },
+    {
+     "center": [
+      0.0,
+      1.43,
+      0.85
+     ],
+     "collide": true,
+     "color": [
+      160,
+      104,
+      60
+     ],
+     "hint": "box",
+     "material": "WoodPlanks",
+     "name": "Sleigh__Floor",
+     "part": "Floor",
+     "seg": null,
+     "size": [
+      5.7,
+      0.06,
+      8.0
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 24
+    },
+    {
+     "center": [
+      0.0,
+      5.37,
+      -3.7
+     ],
+     "collide": true,
+     "color": [
+      255,
+      214,
+      120
+     ],
+     "hint": "cyl:Y",
+     "material": "Neon",
+     "name": "Sleigh__Lamps",
+     "part": "Lamps",
+     "seg": null,
+     "size": [
+      6.32,
+      0.42,
+      0.28
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 56
+    }
+   ],
+   "size": [
+    6.48,
+    5.7612,
+    11.2781
+   ],
+   "tris": 3936
+  },
+  "SleighShaft": {
+   "anchors": {
+    "Back": [
+     0.0,
+     1.0,
+     8.0
+    ],
+    "Pair1": [
+     0.0,
+     0.0,
+     -3.6
+    ],
+    "Pair2": [
+     0.0,
+     0.0,
+     4.0
+    ]
+   },
+   "category": "prop",
+   "center": [
+    0.0,
+    1.0,
+    0.11
+   ],
+   "extra": {
+    "Length": 16,
+    "PairOffsetX": 1.7
+   },
+   "meta": {},
+   "objects": [
+    {
+     "center": [
+      0.0,
+      1.0,
+      -0.01
+     ],
+     "collide": true,
+     "color": [
+      110,
+      68,
+      40
+     ],
+     "hint": "box",
+     "material": "Wood",
+     "name": "SleighShaft__Poles",
+     "part": "Poles",
+     "seg": null,
+     "size": [
+      1.16,
+      0.26,
+      15.48
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 296
+    },
+    {
+     "center": [
+      0.0,
+      1.06,
+      3.15
+     ],
+     "collide": true,
+     "color": [
+      204,
+      40,
+      48
+     ],
+     "hint": "box",
+     "material": "SmoothPlastic",
+     "name": "SleighShaft__Bars",
+     "part": "Bars",
+     "seg": null,
+     "size": [
+      3.2,
+      0.2,
+      7.82
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 88
+    },
+    {
+     "center": [
+      0.0,
+      1.0,
+      0.11
+     ],
+     "collide": true,
+     "color": [
+      240,
+      186,
+      60
+     ],
+     "hint": "cyl:Y",
+     "material": "Metal",
+     "name": "SleighShaft__Fittings",
+     "part": "Fittings",
+     "seg": null,
+     "size": [
+      3.36,
+      0.44,
+      16.12
+     ],
+     "tint": null,
+     "transparency": 0,
+     "tris": 672
+    }
+   ],
+   "size": [
+    3.36,
+    0.44,
+    16.12
+   ],
+   "tris": 1056
+  }
+ },
+ "set": "Characters",
+ "units": "studs",
+ "version": 1
+}
