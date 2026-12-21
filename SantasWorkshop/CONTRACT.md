@@ -28,7 +28,7 @@ Studio import, playtest, sounds and publishing happen in M2 on the owner's PC.
 |---|---|
 | `CONTRACT.md`, `HANDOFF.md`, `TRACKER.md`, `design/GAME_DESIGN.md`, `art3d/lib/swt3d.py`, `tools/*.sh`, `tools/manifest_to_luau.py`, `default.project.json` | Lead |
 | `qa/sim/*`, `src/ReplicatedStorage/Shared/Config/Catalog.luau` (generated), `src/ReplicatedStorage/Shared/Value.luau`, `qa/tests/value.test.luau`, `design/ECONOMY.md` | economy |
-| `src/ServerScriptService/Server/{Main.server,DataService,PlotService,EconomyService,BuildService,PadService,LineService,UpgradeService,WorldService}.luau`, `src/ReplicatedStorage/Shared/{Net,Path,AssetLib,Signal,Util}.luau`, `src/ReplicatedStorage/Shared/Config/Layout.luau`, `src/ServerStorage/Builders/*` | systems |
+| `src/ServerScriptService/Server/{Main.server,DataService,PlotService,EconomyService,BuildService,PadService,LineService,UpgradeService,WorldService}.luau`, `src/ReplicatedStorage/Shared/{Net,Path,AssetLib,AssetFit,Signal,Util}.luau`, `src/ReplicatedStorage/Shared/Config/Layout.luau`, `src/ServerStorage/Builders/*` | systems |
 | `src/ServerScriptService/Server/{StationService,ElfService,EndingService}.luau`, `src/ReplicatedStorage/Shared/{Rig,Sounds}.luau`, `src/StarterPlayer/StarterPlayerScripts/Client/{Interact,WrapGame,SortGame,Ending,Effects,Animate}.luau` | gameplay |
 | `src/StarterPlayer/StarterPlayerScripts/Client/{Boot.client,HUD,Guide,PadLabels,UpgradePanel,Toasts,RoofFader}.luau`, `src/ReplicatedStorage/Shared/{UITheme,Format}.luau` | ui |
 | `art3d/sets/toys.py` + `art3d/sets/decor.py` → export `Toys`, `Decor` | artist-props |
@@ -264,7 +264,8 @@ Main.server.luau requires and starts them in this order: DataService, PlotServic
 ### Client
 - `Boot.client.luau` (ui) requires these and calls `Start()`: HUD, Guide, PadLabels, UpgradePanel, Toasts, RoofFader (ui), and Interact, WrapGame, SortGame, Ending, Effects, Animate (gameplay).
 - `UITheme.luau` (ui) holds the fonts, colours, corner radius, button factory and sounds-quiet rule. Gameplay UIs must use it.
-- **Mobile first:** every action works by tap. Buttons are ≥ 44 px, and nothing important sits under the thumb zone at the bottom-left (jump).
+- **Mobile first:** every action works by tap. Buttons are ≥ 44 px. Keep both bottom corners clear: the thumbstick is bottom-left and jump is bottom-right on Roblox mobile.
+- **Single State listener:** `HUD.onState(fn)` (ui) owns the one `Net.State` connection and replays the latest snapshot. Every client module that needs state subscribes through it, never connecting `Net.State` directly.
 
 ### Feel rules
 - Sounds at about 0.3 volume. `Shared/Sounds.luau` holds the ids. They are empty strings until M2, so code must handle `""` by skipping.

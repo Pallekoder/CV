@@ -5,4 +5,10 @@
 local Art = script.Parent:WaitForChild("Art")
 
 return {
+	Characters = require(Art:WaitForChild("Characters")) :: any,
+	Decor = require(Art:WaitForChild("Decor")) :: any,
+	Machines = require(Art:WaitForChild("Machines")) :: any,
+	Outdoor = require(Art:WaitForChild("Outdoor")) :: any,
+	Toys = require(Art:WaitForChild("Toys")) :: any,
+	Workshop = require(Art:WaitForChild("Workshop")) :: any,
 } :: { [string]: { [string]: any } }
