@@ -27,7 +27,7 @@ type Boat = {
 	model: Model, root: BasePart, stage: number, length: number, beam: number, helm: CFrame,
 	pos: number, -- piece, fractional
 	x: number, shift: number, speed: number, seed: number, foam: { ParticleEmitter }, trail: Trail?, foamOn: boolean,
-	lane: number, berth: number, goal: number, -- other players' boats: where they are heading
+	gold: boolean, lane: number, berth: number, goal: number, -- other players' boats: where they are heading
 }
 type Spinner = { weld: Weld, base: CFrame, rate: number }
 
@@ -81,12 +81,25 @@ local function addWake(boat: Boat)
 	end
 end
 
-local function newBoat(stage: number, solid: boolean, pos: number, x: number, seed: number): Boat
+-- Golden Hull pass: the hull and its caps turn to polished gold; lights and decks stay as they are.
+local GOLD_HULL = Color3.fromRGB(255, 190, 48)
+local function gild(model: Model)
+	for _, p in model:GetDescendants() do
+		if p:IsA("BasePart") and p.Name == "Hull" then
+			p.Color, p.Material, p.Reflectance = GOLD_HULL, Enum.Material.Metal, 0.22
+		end
+	end
+end
+
+local function newBoat(stage: number, solid: boolean, pos: number, x: number, seed: number, gold: boolean): Boat
 	if not templates[stage] then
 		templates[stage] = BoatBuilder.build(stage)
 	end
 	local model = templates[stage]:Clone()
 	local info = BoatBuilder.info(stage)
+	if gold then
+		gild(model)
+	end
 	if not solid then
 		for _, p in model:GetDescendants() do
 			if p:IsA("BasePart") then
@@ -97,7 +110,7 @@ local function newBoat(stage: number, solid: boolean, pos: number, x: number, se
 	local boat: Boat = {
 		model = model, root = model.PrimaryPart :: BasePart, stage = stage, length = info.length, beam = info.beam, helm = info.helm,
 		pos = pos, x = x, shift = 0, speed = 0, seed = seed, foam = {}, trail = nil, foamOn = false,
-		lane = x, berth = 0, goal = pos,
+		gold = gold, lane = x, berth = 0, goal = pos,
 	}
 	addWake(boat)
 	return boat
@@ -386,10 +399,10 @@ function BoatView.start(Ctx: any)
 		end)
 	end
 
-	local function setMine(stage: number)
+	local function setMine(stage: number, gold: boolean)
 		local old = mine
 		local pos = if old then old.pos else math.max(0, Ctx.where().piece)
-		local boat = newBoat(stage, true, pos, Layout.BOAT_X, 0)
+		local boat = newBoat(stage, true, pos, Layout.BOAT_X, 0, gold)
 		local lo, hi = limits(boat)
 		boat.pos = math.clamp(pos, lo, hi)
 		spinners, shows, glows, decks = {}, {}, {}, {}
@@ -440,8 +453,9 @@ function BoatView.start(Ctx: any)
 		walk = Ctx.stats().walk or walk
 		local stage = Core.boatStage(math.max(Ctx.state.maxPiece or 0, Ctx.lite.maxPiece or 0))
 		-- at most one rebuild every two seconds, however fast passages are bought
-		if not mine or (stage ~= mine.stage and clock - builtAt > 2) then
-			setMine(stage)
+		local gold = Core.hasPass(Ctx.state, "goldBoat")
+		if not mine or ((stage ~= mine.stage or gold ~= mine.gold) and clock - builtAt > 2) then
+			setMine(stage, gold)
 		end
 	end
 	Ctx.on("state", checkStage)
@@ -546,8 +560,9 @@ function BoatView.start(Ctx: any)
 			local old = others[p]
 			local isNew = old == nil
 			local boat: Boat = old
-			if not old or old.stage ~= stage then
-				local fresh = newBoat(stage, false, if old then old.pos else piece, if old then old.x else OTHER_LANES[1], p.UserId % 17)
+			local gold = p:GetAttribute("GoldBoat") == true
+			if not old or old.stage ~= stage or old.gold ~= gold then
+				local fresh = newBoat(stage, false, if old then old.pos else piece, if old then old.x else OTHER_LANES[1], p.UserId % 17, gold)
 				if old then
 					fresh.shift = old.shift
 				end
@@ -629,7 +644,7 @@ function BoatView.start(Ctx: any)
 			if math.abs(throttle) < 0.01 then
 				throttle = 0
 			end
-			local want = boat.pos + throttle * walk * SAIL_SPEED * dt / PIECE
+			local want = boat.pos + throttle * walk * SAIL_SPEED * Core.sailBoost(Ctx.state) * dt / PIECE
 			boat.pos = math.clamp(want, lo, hi)
 			if boat.pos ~= want then
 				throttle *= 0.8 -- ease off against the end of the route

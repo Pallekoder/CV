@@ -83,8 +83,11 @@ function Data.save(userId: number, state: any, release: boolean): boolean
 			owner[userId] = nil
 		end
 	end
+	local wrote = false
 	local ok, err = retry(function()
+		wrote = false
 		return (store :: DataStore):UpdateAsync("p" .. userId, function(old: any)
+			wrote = false
 			if not release and owner[userId] ~= state then
 				return nil -- left meanwhile; the final save has the last word
 			end
@@ -94,6 +97,7 @@ function Data.save(userId: number, state: any, release: boolean): boolean
 			end
 			rec.state = state
 			rec.lock = if release then nil else { job = JOB, at = os.time() }
+			wrote = true
 			return rec
 		end)
 	end)
@@ -103,7 +107,7 @@ function Data.save(userId: number, state: any, release: boolean): boolean
 	if not ok then
 		warn("[Boat] save failed for", userId, err)
 	end
-	return ok
+	return ok and wrote -- purchases are only confirmed once they are really stored
 end
 
 -- ---------------------------------------------------------------- leaderboards

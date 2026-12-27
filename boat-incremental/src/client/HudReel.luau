@@ -65,7 +65,7 @@ function Reel.start(Ctx: any, parent: any): any
 		if r and r.pool and Core.roomOpen(Ctx.state, room) then
 			return r.pool
 		end
-		return if Ctx.state.hall.autoRoll then Core.awayPool(Ctx.state) else nil
+		return if Core.canRollAway(Ctx.state) then Core.awayPool(Ctx.state) else nil
 	end
 	local function fill(id: string)
 		pool = id

@@ -12,6 +12,8 @@ A Rojo project. `rojo build -o build/BoatIncremental.rbxlx` makes a place file.
 | `src/shared/BoatBuilder.luau` | `build(stage: 1..24): Model` |
 | `src/server/World.luau` | `build(parent)`: static world, once at start |
 | `src/server/Main.server.luau`, `Data.luau` | Sessions, requests, saving, leaderboards |
+| `src/shared/ShopData.luau` | Everything sold: ids, Robux and star prices, bundles, Abyss Pack crew and odds |
+| `src/server/Shop.luau` | Purchases: receipts, passes, gifts, region rules, codes |
 | `src/client/*.luau` | One module per concern, each exporting `start(Ctx)` |
 | `tools/` | Headless tests, balance simulation, previews (run with Lune) |
 
@@ -57,19 +59,29 @@ Client to server: `Ctx.act(name, a, b)`
 | `set` | `autoRoll`, `autoPassage`, `sound`, `music`, `otherBoats` | boolean |
 | `ware` | stock id or `"stars"` | ware id |
 | `gift` | index | |
+| `shop` | `buy` or `stars` | `{ key, to = userId? }` |
+| `shop` | `code`, `use`, `seen` | text, `{ kind, n }`, `starter` or `brews` |
 
 Server to client: `full` (whole state, at most 2 per second), `lite` (5 per second; see `lite()` in Main), `ev` (list of Core events),
-`leaders`, `say {text, color}`.
+`leaders`, `say {text, color}`, `shop {text, good}` (a message for this player). `lite.packs` says whether packs are allowed for this player.
 
 `Ctx.on("ev:<kind>", fn)` receives Core events: `pieces n`, `passage n`, `room id`, `upgrade id`, `node id`, `poster id`,
 `find {zone,item,first}`, `shiny {zone,item}`, `salvage {zone, got={[index]=n}}`, `rank {id,new,pool}`, `pickup {cur,n,gold,room,x,z}`,
 `catch {fish,n}`, `pearls n`, `potion kind`, `ware id`, `gift i`, `mile id`, `voyage n`, `rite n`, `gateOpen region`, `fightStart {room,boss}`,
-`hazard {id,kind,x,z,r,a,w,warn,age}`, `hurt hearts`, `fightEnd {won,boss,why,key}`, `finale`.
+`pack {got={ids}, fresh={[id]=true}, stars}`, `bought key`, `swapped n` (a double purchase became n potions), `hazard {id,kind,x,z,r,a,w,warn,age}`, `hurt hearts`, `fightEnd {won,boss,why,key}`, `finale`.
 
-Player attributes for drawing others: `Stage`, `Piece`, `Voyage`, `Title`, `TitleTier`.
+Player attributes for drawing others: `Stage`, `Piece`, `Voyage`, `Title`, `TitleTier`, `VIP`, `GoldBoat`.
+
+## Shop
+To put an item on sale, create it on the Creator Dashboard and fill its number in `ShopData.luau`: `id` for game passes and
+developer products, and `giftId` for each pass (a developer product, because passes cannot be gifted). While an id is 0 the item
+shows "Soon" in the live game and is a free test purchase in Studio. With an id, the price shown comes from Roblox; `robux` is the
+suggested price, so set the same one on the dashboard. Bundle and offer savings are worked out from the prices of their parts.
+A receipt is confirmed only after the save that contains both its id and what it granted. Packs are hidden and refused
+unless PolicyService says paid random items are allowed. Codes are in `Shop.luau` on the server only.
 
 ## Rules for contributors
-- No image, mesh or audio asset ids: parts, emoji and `rbxasset://` built-ins only, so nothing needs uploading.
+- No image, mesh or audio asset ids (shop item ids in `ShopData.luau` are the exception): parts, emoji and `rbxasset://` built-ins only, so nothing needs uploading.
 - Never use the reference game's names, models or art.
 - Prices, odds and effects are read from Config/Core, never retyped.
 - Client code must survive streaming: tagged parts come and go. Use GetInstanceAddedSignal/RemovedSignal.

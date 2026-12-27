@@ -4,7 +4,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Ui = require(script.Parent:WaitForChild("Ui")) :: any
 local Kit = require(script.Parent:WaitForChild("HudKit")) :: any
 local Art = require(script.Parent:WaitForChild("MenuArt")) :: any
+local ShopKit = require(script.Parent:WaitForChild("ShopKit")) :: any
 local Config, Core, Format = Kit.Config, Kit.Core, Kit.Format
+Art.CREW.abyss = {}
+for i, c in ShopKit.Data.Crew do
+	Art.CREW.abyss[i] = c.icon
+end
 
 type Api = { Ctx: any, close: () -> (), w: number, h: number }
 local Pages: { [string]: any } = {}
@@ -141,7 +146,7 @@ function Pages.Map.build(body: any, api: Api)
 end
 
 -- ================================================================ crew
-Pages.Inventory = { icon = "🎖️", title = "Crew Ranks", color = Color3.fromRGB(50, 110, 230), w = 960, h = 580 }
+Pages.Inventory = { icon = "🎖️", title = "Inventory", color = Color3.fromRGB(50, 110, 230), w = 960, h = 580 }
 local lastPool = "harbor"
 function Pages.Inventory.build(body: any, api: Api)
 	local Ctx = api.Ctx
@@ -150,12 +155,86 @@ function Pages.Inventory.build(body: any, api: Api)
 	local update: () -> ()
 	local paint: (string) -> ()
 	local cw, ch = (api.w - 24) / 4, 118
+	local bagFace: (() -> ())? = nil
+	-- potion bag: choose how many, then use them
+	local function drawBag()
+		local faces = {}
+		for i, item in ShopKit.Data.groups.potion do
+			local kind = item.potion
+			local color = Ui.rgb(item.colour)
+			local f = box(grid, shade(color, 0.45), (i - 1) * (cw + 8), 2, cw, 366, 16, 3)
+			f.Name, f.UIStroke.Color = "Potion_" .. kind, color
+			local disc = box(f, color, cw / 2 - 54, 14, 108, 108, 54, 4)
+			text(disc, item.icon, 70, 17, 17, 74, 74)
+			local have = text(f, "", 26, cw - 72, 12, 62, 34, RIGHT)
+			text(f, item.name, 25, 8, 128, cw - 16, 32)
+			text(f, item.desc, 19, 8, 158, cw - 16, 22, { TextColor3 = Kit.CREAM })
+			text(f, `{Config.POTION_TIME // 60} min each`, 16, 8, 179, cw - 16, 19, { TextColor3 = Kit.CREAM })
+			local active = text(f, "", 18, 8, 198, cw - 16, 22, { TextColor3 = Color3.fromRGB(160, 255, 170) })
+			local amount = 1
+			local face: () -> ()
+			local function most(): number
+				return math.min(Ctx.state.bag[kind] or 0, Core.potionRoom(Ctx.state, kind))
+			end
+			local function step(d: number)
+				amount = math.clamp(amount + d, 1, math.max(1, most()))
+				face()
+			end
+			Ui.button("-", Ui.BLUE, function()
+				step(-1)
+			end, { Name = "Less", Position = UDim2.fromOffset(12, 222), Size = UDim2.fromOffset(48, 48), Parent = f })
+			local count = text(f, "", 32, 64, 224, cw - 184, 44)
+			Ui.button("+", Ui.BLUE, function()
+				step(1)
+			end, { Name = "More", Position = UDim2.fromOffset(cw - 116, 222), Size = UDim2.fromOffset(48, 48), Parent = f })
+			Ui.button("Max", Ui.BLUE, function()
+				step(999)
+			end, { Name = "Most", Position = UDim2.fromOffset(cw - 62, 222), Size = UDim2.fromOffset(52, 48), Parent = f })
+			local use = Ui.button("", Ui.GREEN, function()
+				if most() >= amount then
+					Ctx.act("shop", "use", { kind = kind, n = amount })
+					amount = 1
+				end
+			end, { Name = "Use_" .. kind, Position = UDim2.fromOffset(12, 284), Size = UDim2.fromOffset(cw - 24, 62), Parent = f })
+			use.Label.Position, use.Label.Size = UDim2.fromOffset(8, 15), UDim2.new(1, -16, 0, 32)
+			face = function()
+				local n, room = Ctx.state.bag[kind] or 0, Core.potionRoom(Ctx.state, kind)
+				amount = math.clamp(amount, 1, math.max(1, most()))
+				put(have, "Text", `x{n}`)
+				put(count, "Text", tostring(amount))
+				local t = Ctx.state.potions[kind]
+				put(active, "Text", if t then `Active {Format.time(t)}` else "")
+				put(use, "BackgroundColor3", if most() > 0 then Ui.GREEN else Ui.GREY)
+				put(use.Label, "Text", if n == 0 then "None in the bag" elseif room < 1 then "Time is full" else `Use {amount}`)
+			end
+			table.insert(faces, face)
+		end
+		bagFace = function()
+			for _, fn in faces do
+				fn()
+			end
+		end
+		update()
+	end
 	local function show(id: string)
 		lastPool = id
+		bagFace = nil
 		paint(id)
 		grid:ClearAllChildren()
 		cells = {}
-		for i, r in Config.Pools[id].ranks do
+		if id == "bag" then
+			drawBag()
+			return
+		end
+		local ranks: { any } = {}
+		if id == "abyss" then
+			for i, c in ShopKit.Data.Crew do
+				ranks[i] = Config.RankById[c.id]
+			end
+		else
+			ranks = Config.Pools[id].ranks
+		end
+		for i, r in ranks do
 			local color = Ui.TIERS[r.tier]
 			local b = card(grid, shade(color, 0.6), (i - 1) % 4 * (cw + 8), math.floor((i - 1) / 4) * (ch + 8) + 2, cw, ch, function()
 				if Ctx.state.ranks[r.id] then
@@ -166,7 +245,7 @@ function Pages.Inventory.build(body: any, api: Api)
 			local disc = box(b, color, 8, 10, 56, 56, 28, 3)
 			local pic = text(disc, "", 36, 8, 8, 40, 40)
 			local name = text(b, "", 22, 70, 6, cw - 78, 32, { TextColor3 = color:Lerp(WHITE, 0.35), TextXAlignment = Enum.TextXAlignment.Left })
-			text(b, Kit.odds(r.odds), 18, 70, 38, 92, 24, Kit.LEFT)
+			text(b, if id == "abyss" then `{Kit.short(ShopKit.Data.Crew[i].pct)}%` else Kit.odds(r.odds), 18, 70, 38, 92, 24, Kit.LEFT)
 			local n = text(b, "", 18, cw - 66, 38, 56, 24, RIGHT)
 			text(b, Kit.statLine(r.stats), 18, 8, 68, cw - 16, 22, { TextColor3 = Kit.CREAM })
 			local tag = text(b, "", 18, 8, 91, cw - 16, 22)
@@ -176,22 +255,27 @@ function Pages.Inventory.build(body: any, api: Api)
 	end
 	local list = {}
 	for i, id in Config.PoolOrder do
-		table.insert(list, { id = id, label = Config.Pools[id].name, color = ({ Ui.BLUE, Color3.fromRGB(240, 120, 130), Color3.fromRGB(230, 90, 150), Color3.fromRGB(50, 180, 120) })[i], x = (i - 1) * (api.w / 4), y = 2, w = api.w / 4 - 8, h = 38 })
+		table.insert(list, { id = id, label = Config.Pools[id].name, color = ({ Ui.BLUE, Color3.fromRGB(240, 120, 130), Color3.fromRGB(230, 90, 150), Color3.fromRGB(50, 180, 120) })[i], x = (i - 1) * (api.w / 6), y = 2, w = api.w / 6 - 8, h = 38 })
 	end
+	table.insert(list, { id = "abyss", label = "Abyss Crew", color = Color3.fromRGB(140, 80, 240), x = 4 * (api.w / 6), y = 2, w = api.w / 6 - 8, h = 38 })
+	table.insert(list, { id = "bag", label = "🧪 Potions", color = Color3.fromRGB(225, 120, 40), x = 5 * (api.w / 6), y = 2, w = api.w / 6 - 8, h = 38 })
 	paint = tabs(body, list, show)
 	local foot = box(body, Ui.PANEL, 0, 430, api.w, 60, 16, 3)
-	local slotsText = text(foot, "", 23, 12, 6, 130, 48)
+	local slotsText = text(foot, "", 23, 10, 6, 88, 48)
 	local chips = {}
-	for i = 1, 4 do
-		local c = box(foot, Kit.DEEP, 148 + (i - 1) * 142, 9, 136, 42, 12, 2)
-		chips[i] = { f = c, l = text(c, "", 18, 6, 4, 124, 34) }
+	for i = 1, 6 do -- one, three from merchants, two from a pass
+		local c = box(foot, Kit.DEEP, 104 + (i - 1) * 104, 9, 99, 42, 12, 2)
+		chips[i] = { f = c, l = text(c, "", 17, 4, 4, 91, 34) }
 	end
 	Ui.button("Equip Best", Ui.GREEN, function()
 		Ctx.act("equipBest")
-	end, { Name = "First", Position = UDim2.fromOffset(api.w - 200, 6), Size = UDim2.fromOffset(190, 48), Parent = foot })
+	end, { Name = "First", Position = UDim2.fromOffset(api.w - 184, 6), Size = UDim2.fromOffset(174, 48), Parent = foot })
 	update = function()
 		local s = Ctx.state
 		local slots = Ctx.stats().slots
+		if bagFace then
+			bagFace()
+		end
 		for _, c in cells do
 			local have = s.ranks[c.r.id] or 0
 			local on = table.find(s.equip, c.r.id) ~= nil
@@ -200,7 +284,7 @@ function Pages.Inventory.build(body: any, api: Api)
 			put(c.n, "Text", if have > 0 then "x" .. Format.num(have) else "")
 			put(c.b, "BackgroundColor3", shade(c.color, if on then 0.4 elseif have > 0 then 0.62 else 0.85))
 			put(c.disc, "BackgroundColor3", if have > 0 then c.color else DIM)
-			put(c.tag, "Text", if on then "✅ On duty" elseif have == 0 then "Not recruited yet" elseif #s.equip < slots then "Tap to equip" else "Slots full")
+			put(c.tag, "Text", if on then "✅ On duty" elseif have == 0 then (if lastPool == "abyss" then `Only in the {ShopKit.Data.PACK_NAME}` else "Not recruited yet") elseif #s.equip < slots then "Tap to equip" else "Slots full")
 			put(c.tag, "TextColor3", if on then Color3.fromRGB(150, 255, 140) else Kit.SOFT)
 		end
 		put(slotsText, "Text", `On duty {#s.equip}/{slots}`)
@@ -385,7 +469,7 @@ function Pages.Settings.build(body: any, api: Api)
 	for i, r in {
 		{ "sound", "🔊", "Sound effects", "Splashes, coins and cannon fire" }, { "music", "🎵", "Music", "Background tunes" },
 		{ "otherBoats", "🚤", "Other boats", "Show other captains' boats" },
-		{ "autoPassage", "⛵", "Auto passage", "Unlocks after your first voyage" }, { "autoRoll", "🎲", "Auto roll", `Unlocks at the {Config.RoomById.ranks1.name}` },
+		{ "autoPassage", "⛵", "Auto passage", "After your first voyage, or with Auto Captain" }, { "autoRoll", "🎲", "Auto roll", `Unlocks at the {Config.RoomById.ranks1.name}` },
 	} do
 		local key: any = r[1]
 		local can = if key == "autoPassage" then Kit.canAuto elseif key == "autoRoll" then Kit.canRoll else nil
@@ -423,42 +507,10 @@ function Pages.Settings.build(body: any, api: Api)
 	end
 end
 
--- ================================================================ star shop
-Pages.Shop = { icon = "🛒", title = "Star Shop", color = Color3.fromRGB(240, 150, 40), w = 900, h = 440 }
-function Pages.Shop.build(body: any, api: Api)
-	local Ctx = api.Ctx
-	local purse = box(body, Kit.DEEP, 0, 2, 220, 44, 22, 3)
-	purse.UIStroke.Color = Kit.PURPLE
-	local stars = text(purse, "", 28, 12, 5, 196, 34)
-	text(body, "Earn stars from guardians, milestones and gifts. No Robux, ever!", 21, 236, 12, api.w - 240, 24, { TextColor3 = Kit.SOFT })
-	local cells = {}
-	local n = #Config.StarShop
-	local cw = (api.w - (n - 1) * 10) / n
-	for i, id in Config.StarShop do
-		local w = Config.WareById[id]
-		local cost = Core.starPrice(w)
-		local f = box(body, Color3.fromRGB(74, 48, 130), (i - 1) * (cw + 10), 60, cw, 288, 18, 3)
-		local disc = box(f, Color3.fromRGB(190, 150, 255), cw / 2 - 45, 14, 90, 90, 45, 4)
-		text(disc, w.icon, 58, 14, 14, 62, 62)
-		text(f, w.name, 24, 8, 110, cw - 16, 30)
-		text(f, w.desc, 19, 10, 142, cw - 20, 48, { TextColor3 = Kit.CREAM })
-		local left = text(f, "", 19, 8, 192, cw - 16, 26, { TextColor3 = Color3.fromRGB(150, 255, 170) })
-		local b = Ui.button(`{cost} {Config.Currencies.stars.icon}`, Ui.GREEN, function()
-			if Ctx.cur("stars") >= cost then
-				Ctx.act("ware", "stars", id)
-			end
-		end, { Name = if i == 1 then "First" else id, Position = UDim2.fromOffset(12, 226), Size = UDim2.fromOffset(cw - 24, 50), Parent = f })
-		table.insert(cells, { w = w, cost = cost, b = b, left = left })
-	end
-	return function()
-		local have = Ctx.cur("stars")
-		put(stars, "Text", `{Config.Currencies.stars.icon} {Format.num(have)}`)
-		for _, c in cells do
-			put(c.b, "BackgroundColor3", if have >= c.cost then Ui.GREEN else Ui.GREY)
-			local t = c.w.potion and Ctx.state.potions[c.w.potion]
-			put(c.left, "Text", if t then `Active {Format.time(t)}` elseif c.w.give then `+{Kit.money(c.w.give.cur, Core.rate(Ctx.state, Ctx.rt, c.w.give.cur) * c.w.give.seconds)}` else "")
-		end
-	end
+-- ================================================================ shop
+Pages.Shop = require(script.Parent:WaitForChild("ShopPage")) :: any
+for name, page in require(script.Parent:WaitForChild("ShopOffer")) :: any do
+	Pages[name] = page
 end
 
 -- ================================================================ milestones

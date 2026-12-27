@@ -12,18 +12,19 @@ local function tag(player: Player, head: BasePart)
 	local gui = Ui.make("BillboardGui", {
 		Name = "NameTag", Size = UDim2.fromOffset(240, 52), StudsOffsetWorldSpace = Vector3.new(0, 2.4, 0), MaxDistance = 110, LightInfluence = 0, ResetOnSpawn = false,
 	})
-	local title = Ui.label("", { Name = "Title", Size = UDim2.fromOffset(240, 24), RichText = false, Parent = gui })
+	local title = Ui.label("", { Name = "Title", Size = UDim2.fromOffset(240, 24), Parent = gui })
 	local name = Ui.label("", { Name = "PlayerName", Size = UDim2.fromOffset(240, 26), Position = UDim2.fromOffset(0, 25), RichText = false, Parent = gui })
 	local function refresh()
 		local rank = player:GetAttribute("Title")
 		local tier = player:GetAttribute("TitleTier")
-		title.Text = if type(rank) == "string" and rank ~= "" then `[{rank}]` else ""
+		local vip = if player:GetAttribute("VIP") == true then `<font color="#FFCB42">[VIP]</font> ` else ""
+		title.Text = vip .. (if type(rank) == "string" and rank ~= "" then `[{rank}]` else "")
 		title.TextColor3 = if type(tier) == "number" and Ui.TIERS[tier] then Ui.TIERS[tier] else Color3.new(1, 1, 1)
 		name.Text = `{player.DisplayName} ⭐{player:GetAttribute("Voyage") or 0}`
 	end
 	refresh()
 	local links = {}
-	for _, a in { "Title", "TitleTier", "Voyage" } do
+	for _, a in { "Title", "TitleTier", "Voyage", "VIP" } do
 		table.insert(links, player:GetAttributeChangedSignal(a):Connect(refresh))
 	end
 	gui.Destroying:Once(function()

@@ -42,3 +42,8 @@ For the shop: `Emu.purchases` is `"accept"`, `"decline"` or `"ignore"`, `Emu.sho
 - Physics is a walking body with floors, walls and falling. There are no forces, joints or real character animation.
 - UI geometry knows positions, anchors and `UIScale`, but not list or grid layouts.
 - Purchases are pretend. Test real prompts in Studio and on a published place.
+
+## Other tools
+- `lune run tools/shop.luau`: Robux shop tests on fresh builds of the current code (about 30 s).
+- `lune run tools/balance.luau run 12`: a bot plays 12 full games and prints how long each step takes. `fit` rewrites `Balance.luau`.
+- `lune run tools/check_config.luau`: checks the data tables.

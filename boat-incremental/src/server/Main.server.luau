@@ -9,6 +9,7 @@ local Config = require(Shared:WaitForChild("Config")) :: any
 local Core = require(Shared:WaitForChild("Core")) :: any
 local Layout = require(Shared:WaitForChild("Layout")) :: any
 local Data = require(script.Parent:WaitForChild("Data")) :: any
+local Shop = require(script.Parent:WaitForChild("Shop")) :: any
 
 local net = Instance.new("Folder")
 net.Name = "Net"
@@ -24,7 +25,7 @@ local World = require(script.Parent:WaitForChild("World")) :: any
 World.build(workspace)
 Players.CharacterAutoLoads = false
 
-type Session = { s: any, rt: any, save: boolean, pos: any, ready: boolean, full: boolean, sinceFull: number, budget: number, moved: number }
+type Session = { s: any, rt: any, save: boolean, pos: any, ready: boolean, full: boolean, sinceFull: number, budget: number, moved: number, [string]: any }
 local sessions: { [Player]: Session } = {}
 local early: { [Player]: boolean } = {} -- clients that said `ready` while their save was still loading
 local leaders: any = {}
@@ -77,12 +78,16 @@ local function refreshPublic(player: Player, ses: Session)
 	local rank = ses.s.equip[1] and Config.RankById[ses.s.equip[1]]
 	player:SetAttribute("Title", rank and rank.name or "")
 	player:SetAttribute("TitleTier", rank and rank.tier or 0)
+	player:SetAttribute("VIP", Core.isVip(ses.s))
+	player:SetAttribute("GoldBoat", Core.hasPass(ses.s, "goldBoat"))
 	local char = player.Character
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	if hum then
 		hum.WalkSpeed = Core.stats(ses.s, ses.rt).walk
 	end
 end
+
+Shop.start({ sessions = sessions, Sync = Sync, refresh = refreshPublic })
 
 local function say(text: string, color: { number })
 	Sync:FireAllClients("say", { text = text, color = color })
@@ -160,6 +165,9 @@ local handlers: { [string]: (Player, Session, any, any) -> () } = {
 	mile = function(_, ses, id)
 		Core.claimMile(ses.s, ses.rt, str(id))
 	end,
+	shop = function(player, ses, verb, arg)
+		task.spawn(Shop.act, player, ses, verb, arg) -- purchases wait for web calls
+	end,
 	teleport = function(player, ses, roomId)
 		roomId = str(roomId)
 		if Core.roomOpen(ses.s, roomId) and not ses.rt.fight then
@@ -205,6 +213,7 @@ local function join(player: Player)
 	local ses: Session = { s = state, rt = rt, save = canSave, pos = Layout.locate(0, 0, 0), ready = early[player] == true, full = true, sinceFull = 0, budget = 40, moved = 0 }
 	sessions[player] = ses
 	early[player] = nil
+	Shop.join(player, ses)
 	refreshPublic(player, ses)
 	player.CharacterAdded:Connect(function(char)
 		onCharacter(player, char)
@@ -272,7 +281,7 @@ game:BindToClose(function()
 end)
 
 -- ---------------------------------------------------------------- the loop
-local GLOBAL_FINDS = { rank = true, find = true, shiny = false, voyage = false, finale = true }
+local GLOBAL_FINDS = { rank = true, pack = true, find = true, shiny = false, voyage = false, finale = true }
 local function announce(player: Player, e: any)
 	if not GLOBAL_FINDS[e.kind] then
 		return
@@ -284,6 +293,13 @@ local function announce(player: Player, e: any)
 		end
 	elseif e.kind == "find" and e.data.item == 10 then
 		say(`{player.DisplayName} found {Config.Zones[e.data.zone].items[10].name}!`, { 150, 230, 255 })
+	elseif e.kind == "pack" then
+		for id in e.data.fresh do
+			local r = Config.RankById[id]
+			if r.tier >= 11 then
+				say(`{player.DisplayName} pulled [{r.name}] from the abyss!`, { 190, 130, 255 })
+			end
+		end
 	elseif e.kind == "finale" then
 		say(`{player.DisplayName} beat The Drowned Captain and reached the edge of the sea!`, { 120, 255, 180 })
 	end
@@ -294,6 +310,11 @@ local function step(player: Player, ses: Session, dt: number)
 	if root then
 		local p = root.Position
 		ses.pos = Layout.locate(p.X, p.Y - 3, p.Z)
+	end
+	local vip = ses.s.vipOn
+	Core.refreshVip(ses.s, ses.rt, os.time())
+	if ses.s.vipOn ~= vip then
+		ses.full = true -- started or ran out: the client, the name tag and the walk speed follow
 	end
 	Core.tick(ses.s, ses.rt, dt, ses.pos)
 	-- walking off the built end of the route buys the next passage (REF)
@@ -323,7 +344,14 @@ local function lite(ses: Session): any
 		field = ses.pos.room and rt.fields[ses.pos.room] or nil,
 		fight = f and { room = f.room, boss = f.boss, hp = f.hp, max = f.max, hearts = f.hearts, maxHearts = f.maxHearts, left = f.left, phase = f.phase } or nil,
 		friends = rt.friends, rolls = s.stats.rankRolls, crates = s.stats.crates,
+		packs = ses.packs == true, now = os.time(), -- shop: packs allowed for this player, and the clock VIP and bundles run on
 	}
+end
+-- What the client gets as "full": all but the purchase book-keeping.
+local function public(s: any): any
+	local out = table.clone(s)
+	out.receipts, out.pending = nil, nil
+	return out
 end
 
 local acc, liteAcc = 0, 0
@@ -355,7 +383,7 @@ RunService.Heartbeat:Connect(function(dt)
 			ses.sinceFull += d
 			if ses.ready and ses.full and ses.sinceFull >= 0.5 then
 				ses.sinceFull, ses.full = 0, false
-				Sync:FireClient(player, "full", ses.s)
+				Sync:FireClient(player, "full", public(ses.s))
 				refreshPublic(player, ses)
 			end
 		end

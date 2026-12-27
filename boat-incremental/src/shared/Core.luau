@@ -4,6 +4,7 @@
 
 local Config = require("./Config")
 local Balance = require("./Balance")
+local ShopData = require("./ShopData")
 
 local Core = {}
 
@@ -22,7 +23,10 @@ function Core.newState(): State
 		lv = {}, zlv = {}, tree = {}, cargo = {}, shiny = {}, ranks = {}, equip = {}, hall = {},
 		kills = {}, key = false, passed = {}, slots = {}, rites = 0, den = 0, denLevel = 0, potions = {},
 		merchant = {}, miles = {}, stats = { time = 0, cash = 0 }, gifts = {}, session = 0,
-		set = { autoRoll = false, autoPassage = false, sound = true, music = true, otherBoats = true }, gauge = 0, done = false,
+		set = { autoRoll = false, autoPassage = false, sound = true, music = true, otherBoats = true }, gauge = 0, traded = 0, done = false,
+		-- shop: pass = owned on Roblox (asked at every join), passStars = bought with stars, passGift = received as a gift
+		pass = {}, passStars = {}, passGift = {}, vipUntil = 0, vipOn = false, bag = {}, codes = {}, offer = {},
+		receipts = {}, pending = {}, -- purchases already delivered; gifts on their way: product id -> who it is for
 	}
 end
 
@@ -40,6 +44,7 @@ function Core.migrate(s: State): State
 		end
 	end
 	s.session, s.gifts = 0, {}
+	s.pass, s.vipOn = {}, false -- never trusted from the save
 	return s
 end
 
@@ -83,6 +88,37 @@ end
 
 local function bump(s: State, stat: string, n: number)
 	s.stats[stat] = (s.stats[stat] or 0) + n
+end
+
+-- ================================================================ passes and VIP
+-- Pack crew are ordinary ranks that no crew office rolls.
+for _, c in ShopData.Crew do
+	Config.RankById[c.id] = { id = c.id, name = c.name, odds = 100 / c.pct, stats = c.stats, tier = c.tier }
+end
+
+function Core.hasPass(s: State, key: string): boolean
+	return s.pass[key] == true or s.passStars[key] == true or s.passGift[key] == true
+end
+function Core.isVip(s: State): boolean
+	return s.vipOn == true or Core.hasPass(s, "vip")
+end
+-- Timed VIP runs on the real clock, which only the server's `now` decides.
+function Core.refreshVip(s: State, rt: Runtime, now: number)
+	local on = now < s.vipUntil
+	if on ~= s.vipOn then
+		s.vipOn = on
+		rt.dirty = true
+	end
+end
+function Core.canAuto(s: State): boolean
+	return s.voyage >= 1 or Core.hasPass(s, "autoCaptain")
+end
+function Core.canRollAway(s: State): boolean
+	return s.hall.autoRoll == true or Core.hasPass(s, "autoCaptain")
+end
+-- How much faster the boat sails.
+function Core.sailBoost(s: State): number
+	return if Core.hasPass(s, "engine") then ShopData.byKey.engine.sail :: number else 1
 end
 
 -- ================================================================ prices
@@ -412,9 +448,24 @@ function Core.computeStats(s: State, rt: Runtime): { [string]: number }
 		shinies += 1
 	end
 	m("cash", Config.SHINY_CASH ^ shinies)
-	for _, id in s.equip do
+	local berths = Config.StatBase.slots -- crew beyond the berths you have (a pass still being checked) add nothing
+	for _ in s.slots do
+		berths += 1
+	end
+	for _, item in ShopData.Items do
+		if item.kind == "pass" and (if item.key == "vip" then Core.isVip(s) else Core.hasPass(s, item.key)) then
+			for stat, v in item.stats or {} do
+				m(stat, v)
+			end
+			for stat, v in item.flat or {} do
+				a(stat, v)
+				berths += if stat == "slots" then v else 0
+			end
+		end
+	end
+	for i, id in s.equip do
 		local r = Config.RankById[id]
-		if r then
+		if r and i <= berths then
 			for stat, v in r.stats do
 				m(stat, v)
 			end
@@ -480,6 +531,9 @@ function Core.zoneRate(s: State, rt: Runtime, zoneId: string): (number, number, 
 	local l = s.zlv[zoneId] or {}
 	local crates = math.floor((1 + (l.crates or 0)) * st.crates + 0.5)
 	local every = math.max(Config.SALVAGE_MIN, Config.SALVAGE_TIME / (1 + 0.2 * (l.speed or 0)) / st.salvageSpeed)
+	if Core.hasPass(s, "winch2") then -- after the limit, so it always doubles
+		every /= ShopData.byKey.winch2.winch :: number
+	end
 	local luck = st.luck * (1 + 0.1 * (l.luck or 0))
 	return crates, every, luck
 end
@@ -683,7 +737,9 @@ local function catch(s: State, rt: Runtime, quiet: boolean)
 end
 
 function Core.pearlPreview(s: State, rt: Runtime): number
-	return math.floor(math.sqrt(get(s, "fish") / Config.PEARL_COST) * Core.stats(s, rt).pearls)
+	-- counts every fish traded so far, so many small trades pay exactly what one big trade does
+	local before = s.traded or 0
+	return math.floor((math.sqrt((before + get(s, "fish")) / Config.PEARL_COST) - math.sqrt(before / Config.PEARL_COST)) * Core.stats(s, rt).pearls + 1e-6)
 end
 
 function Core.tradePearls(s: State, rt: Runtime): number
@@ -691,15 +747,184 @@ function Core.tradePearls(s: State, rt: Runtime): number
 	if n < 1 or not Core.roomOpen(s, "pearls") then
 		return 0
 	end
+	s.traded = (s.traded or 0) + get(s, "fish")
 	s.cur.fish = 0
 	give(s, "pearls", n)
 	emit(rt, "pearls", n)
 	return n
 end
 
+-- ================================================================ shop: every grant lives here, so it can be tested without Roblox
+local POTION_CAP = 4 * 3600
+local BAG_ORDER = { "cash", "luck", "rank", "local" }
+
+local function bagAdd(s: State, kind: string, n: number)
+	s.bag[kind] = (s.bag[kind] or 0) + n
+end
+
+-- Uses up to n potions from the bag; never one that would be cut off by the time limit. Returns how many were used.
+function Core.potionRoom(s: State, kind: string): number
+	return math.floor((POTION_CAP - (s.potions[kind] or 0)) / Config.POTION_TIME)
+end
+function Core.usePotion(s: State, rt: Runtime, kind: string, n: number): number
+	if not Config.Potions[kind] or n ~= n then
+		return 0
+	end
+	n = math.min(math.floor(n), s.bag[kind] or 0, Core.potionRoom(s, kind))
+	if n < 1 then
+		return 0
+	end
+	s.bag[kind] = if s.bag[kind] > n then s.bag[kind] - n else nil
+	for _ = 1, n do
+		Core.addPotion(s, rt, kind)
+	end
+	return n
+end
+
+-- Something paid for twice (a gift of a pass you own, VIP days on top of VIP forever) becomes potions of the same worth.
+function Core.swapCount(robux: number): number
+	return math.max(1, math.ceil(robux / ShopData.byKey.potCash.robux * (ShopData.byKey.potCash.count :: number)))
+end
+function Core.compensate(s: State, rt: Runtime, robux: number)
+	local n = Core.swapCount(robux)
+	for i, kind in BAG_ORDER do
+		local share = math.floor((n + #BAG_ORDER - i) / #BAG_ORDER)
+		if share > 0 then
+			bagAdd(s, kind, share)
+		end
+	end
+	emit(rt, "swapped", n)
+end
+
+local function rollCrew(rt: Runtime): ShopData.Crew
+	local at = rt.rand() * 100
+	for _, c in ShopData.Crew do
+		at -= c.pct
+		if at < 0 then
+			return c
+		end
+	end
+	return ShopData.Crew[1]
+end
+
+-- Returns the crew ids in the order they came out.
+function Core.openPacks(s: State, rt: Runtime, n: number): { string }
+	local got, fresh, stars = {}, {}, 0
+	for _ = 1, n do
+		local c = rollCrew(rt)
+		table.insert(got, c.id)
+		if s.ranks[c.id] then
+			stars += c.dup
+		else
+			fresh[c.id] = true
+		end
+		s.ranks[c.id] = (s.ranks[c.id] or 0) + 1
+	end
+	give(s, "stars", stars)
+	bump(s, "packs", n)
+	if next(fresh) then
+		Core.equipBest(s, rt)
+	end
+	emit(rt, "pack", { got = got, fresh = fresh, stars = stars })
+	return got
+end
+
+-- Berths can shrink (a pass that turned out not to be owned); extra crew then go off duty.
+function Core.fitEquip(s: State, rt: Runtime)
+	local n = Core.stats(s, rt).slots
+	while #s.equip > n do
+		table.remove(s.equip)
+		rt.dirty = true
+	end
+end
+
+-- Hands over an item. For passes, source is "pass" (this session only; Roblox remembers), "passStars" or "passGift".
+local function grant(s: State, rt: Runtime, item: ShopData.Item, now: number, source: string?)
+	if item.kind == "pass" then
+		if Core.hasPass(s, item.key) and source ~= "pass" then
+			Core.compensate(s, rt, item.robux)
+			return
+		end
+		s[source or "passGift"][item.key] = true
+		rt.dirty = true
+		if item.flat and item.flat.slots then
+			Core.equipBest(s, rt)
+		end
+	elseif item.days then
+		if Core.hasPass(s, "vip") then
+			Core.compensate(s, rt, item.robux)
+		else
+			s.vipUntil = math.max(now, s.vipUntil) + item.days * 86400
+			Core.refreshVip(s, rt, now)
+		end
+	elseif item.packs then
+		Core.openPacks(s, rt, item.packs)
+	elseif item.potion then
+		bagAdd(s, item.potion, item.count or 1)
+	elseif item.seconds then
+		give(s, "cash", Core.packCash(s, rt, item.seconds))
+	end
+	for _, part in item.gives or {} do
+		for _ = 1, part.n do
+			grant(s, rt, ShopData.byKey[part.key], now, source)
+		end
+	end
+end
+function Core.packCash(s: State, rt: Runtime, seconds: number): number
+	return math.max(100, Core.rate(s, rt, "cash") * seconds)
+end
+function Core.grant(s: State, rt: Runtime, key: string, now: number, source: string?): boolean
+	local item = ShopData.byKey[key]
+	if not item then
+		return false
+	end
+	grant(s, rt, item, now, source)
+	emit(rt, "bought", key)
+	return true
+end
+
+-- True when buying the item would give this player nothing new.
+function Core.owns(s: State, key: string): boolean
+	local item = ShopData.byKey[key]
+	return item ~= nil and (if item.days then Core.hasPass(s, "vip") else item.kind == "pass" and Core.hasPass(s, key))
+end
+
+-- Pay with earned stars, for yourself or for another player's state.
+function Core.starBuy(s: State, rt: Runtime, key: string, now: number, toS: State?, toRt: Runtime?): boolean
+	local item = ShopData.byKey[key]
+	local ts, trt = toS or s, toRt or rt
+	if not item or not item.stars or Core.owns(ts, key) or not pay(s, "stars", item.stars) then
+		return false
+	end
+	return Core.grant(ts, trt, key, now, "passStars")
+end
+
+function Core.redeem(s: State, code: string, reward: { stars: number?, bag: { [string]: number }? }): boolean
+	if s.codes[code] then
+		return false
+	end
+	s.codes[code] = true
+	give(s, "stars", reward.stars or 0)
+	for kind, n in reward.bag or {} do
+		bagAdd(s, kind, n)
+	end
+	return true
+end
+
+-- Receipts already delivered, newest last. Kept in the save together with what they granted.
+function Core.hasReceipt(s: State, id: string): boolean
+	return table.find(s.receipts, id) ~= nil
+end
+function Core.addReceipt(s: State, id: string)
+	table.insert(s.receipts, id)
+	while #s.receipts > 100 do
+		table.remove(s.receipts, 1)
+	end
+end
+
 -- ================================================================ potions, merchant, gifts, milestones
 function Core.addPotion(s: State, rt: Runtime, kind: string)
-	s.potions[kind] = math.min(4 * 3600, (s.potions[kind] or 0) + Config.POTION_TIME)
+	s.potions[kind] = math.min(POTION_CAP, (s.potions[kind] or 0) + Config.POTION_TIME)
 	rt.dirty = true
 	emit(rt, "potion", kind)
 end
@@ -862,11 +1087,11 @@ end
 
 local ZONE_KEEP = {
 	grotto = "keepGrotto", canyon = "keepCanyon", fossil = "keepCanyon", reef = "keepReef", sunken = "keepReef",
-	frost = "keepFrost", icebound = "keepFrost", lantern = "keepFrost", temple = "keepFrost", cinder = "keepForge", obsidian = "keepForge",
+	frost = "keepFrost", icebound = "keepFrost", lantern = "keepFrost", temple = "keepFrost", cinder = "keepForge", obsidian = "keepForge", candy = "always",
 }
-local TREE_KEEP = { t1 = "keepT1", t2 = "keepT2", t3 = "keepT3", t4 = "keepForge" }
-local ROOM_KEEP = { gems = "keepGarden", fishing = "keepFish", pearls = "keepFish", forge = "keepForge", den = "keepT2" }
-local CUR_KEEP = { gems = "keepGarden", fish = "keepFish", pearls = "keepFish", magma = "keepForge", stars = "always" }
+local TREE_KEEP = { t1 = "keepT1", t2 = "keepT2", t3 = "keepT3", t4 = "keepForge", t5 = "always" }
+local ROOM_KEEP = { gems = "keepGarden", fishing = "keepFish", pearls = "keepFish", forge = "keepForge", den = "keepT2", factory = "always" }
+local CUR_KEEP = { gems = "keepGarden", fish = "keepFish", pearls = "keepFish", magma = "keepForge", sugar = "always", stars = "always" }
 
 -- Lists for the confirmation panel, so the player sees exactly what goes.
 local KEEP_LIST: { { from: number, flag: string?, text: string } } = { -- flag nil: nothing can keep it
@@ -881,21 +1106,26 @@ local KEEP_LIST: { { from: number, flag: string?, text: string } } = { -- flag n
 	{ from = 4, flag = "keepFish", text = "Fishing, Koi Shrine, fish and pearls" },
 	{ from = 4, flag = "keepT3", text = "Shipyard Chart III" },
 	{ from = 6, flag = "keepForge", text = "Magma Forge, its cargo and Chart IV" },
-	{ from = 7, flag = nil, text = "Sugar Works, sugar, Candy Cargo and Shipyard Chart V" },
+	{ from = 7, flag = "always", text = "Sugar Works, sugar, Candy Cargo and Shipyard Chart V" },
 	{ from = 8, flag = nil, text = "Echo Graveyard, echoes, Ghost Cargo and Shipyard Chart VI" },
 }
 function Core.voyagePreview(s: State): { keep: { string }, lose: { string } }
-	local keep = { "Crew ranks", "Shiny cargo", "Guardian wins", "Crew Hall posters", "Stars, potions and milestones" }
+	local keep = { "Crew ranks", "Shiny cargo", "Guardian wins", "Crew Hall posters", "Stars, potions and milestones", "Passes, VIP and your potion bag" }
 	local lose = { "This region's passages, your cash and fuel", "Harbour Office, Fuel Dock and Crew Office boards" }
 	local reached = Core.regionOf(s.maxPiece)
 	for _, k in KEEP_LIST do
-		if k.flag and s.hall[k.flag] then
+		if (k.flag == "always" and reached >= k.from) or (k.flag and s.hall[k.flag]) then
 			table.insert(keep, k.text)
 		elseif reached >= k.from then
 			table.insert(lose, k.text)
 		end
 	end
 	return { keep = keep, lose = lose }
+end
+
+-- "always": the Sugar Works chain only starts in region 7, and a voyage there would cost half an hour to rebuild (REF: back in 3 min)
+local function keeps(s: State, flag: string?): boolean
+	return flag == "always" or (flag ~= nil and s.hall[flag] == true)
 end
 
 function Core.doVoyage(s: State, rt: Runtime): boolean
@@ -907,31 +1137,34 @@ function Core.doVoyage(s: State, rt: Runtime): boolean
 	s.piece = Config.Regions[s.voyage].from - 1 -- back to the start of the region you just finished (REF)
 	for cur in s.cur do
 		local flag = CUR_KEEP[cur]
-		if flag ~= "always" and not (flag and s.hall[flag]) then
+		if not keeps(s, flag) then
 			s.cur[cur] = 0
 		end
 	end
 	for id in s.lv do
 		local flag = ROOM_KEEP[upgradeRoom[id]]
-		if not (flag and s.hall[flag]) then
+		if not keeps(s, flag) then
 			s.lv[id] = nil
 		end
 	end
 	for id in s.zlv do
-		if not (ZONE_KEEP[id] and s.hall[ZONE_KEEP[id]]) then
+		if not keeps(s, ZONE_KEEP[id]) then
 			s.zlv[id] = nil
 		end
 	end
 	for id in s.cargo do
-		if not (ZONE_KEEP[id] and s.hall[ZONE_KEEP[id]]) then
+		if not keeps(s, ZONE_KEEP[id]) then
 			s.cargo[id] = nil
 		end
 	end
 	for id in s.tree do
 		local flag = TREE_KEEP[string.sub(id, 1, 2)]
-		if not (flag and s.hall[flag]) then
+		if not keeps(s, flag) then
 			s.tree[id] = nil
 		end
+	end
+	if s.cur.pearls == 0 then
+		s.traded = 0
 	end
 	s.gauge = 0
 	if rt.fight then
@@ -980,9 +1213,12 @@ function Core.fightBlock(s: State, rt: Runtime, roomId: string): (string?, any?)
 	return nil
 end
 
-function Core.bossHp(roomId: string): number
+-- Pass the player to get the real fight: guardians never fall in seconds, however strong you are (REF: fights last 10-30 s).
+function Core.bossHp(roomId: string, s: State?, rt: Runtime?): number
 	local room = Config.RoomById[roomId]
-	return Core.cashAt(room.piece) * Config.Bosses[room.boss :: string].hpK
+	local boss = Config.Bosses[room.boss :: string]
+	local hp = Core.cashAt(room.piece) * boss.hpK
+	return if s and rt then math.max(hp, Core.dps(s, rt, boss) * (if boss.id == "captain" then 40 else 18)) else hp
 end
 
 function Core.dps(s: State, rt: Runtime, boss: Config.Boss): number
@@ -996,7 +1232,7 @@ function Core.startFight(s: State, rt: Runtime, roomId: string): boolean
 		return false
 	end
 	local boss = Config.Bosses[Config.RoomById[roomId].boss :: string]
-	local hp = Core.bossHp(roomId)
+	local hp = Core.bossHp(roomId, s, rt)
 	local hearts = Core.stats(s, rt).hearts
 	rt.fight = { room = roomId, boss = boss.id, hp = hp, max = hp, hearts = hearts, maxHearts = hearts, left = boss.time, t = 0, next = 2.5, hazards = {}, safe = 0, taps = 0, phase = 1, n = 0 }
 	emit(rt, "fightStart", { room = roomId, boss = boss.id })
@@ -1226,7 +1462,7 @@ function Core.tick(s: State, rt: Runtime, dt: number, pos: Pos?)
 
 	local poolId = if here and Core.roomOpen(s, here.id) then here.pool else nil
 	if s.set.autoRoll then
-		if not poolId and s.hall.autoRoll then
+		if not poolId and Core.canRollAway(s) then
 			poolId = Core.awayPool(s)
 		end
 		if poolId then
@@ -1258,7 +1494,7 @@ function Core.tick(s: State, rt: Runtime, dt: number, pos: Pos?)
 		rt.t.auto = 0
 		autoBuy(s, rt)
 	end
-	if s.set.autoPassage and s.voyage >= 1 then
+	if s.set.autoPassage and Core.canAuto(s) then
 		for _ = 1, 3 do
 			if not Core.buyPassage(s, rt) then
 				break

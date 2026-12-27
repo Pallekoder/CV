@@ -555,7 +555,7 @@ function Kinds.boss(b: any): () -> ()
 	local w = W - 48
 	local u = (H - TOP - 24) / 100 -- one percent of the space below the title
 	text(b.gui, "❤️ Health", 26, TOP + u, w * 0.5, 11 * u, { align = "left", max = 34 })
-	text(b.gui, Format.num(Core.bossHp(room.id)), W * 0.5, TOP + u, W * 0.5 - 26, 11 * u, { align = "right", max = 38, color = b.accent:Lerp(Kit.WHITE, 0.35) })
+	text(b.gui, Format.num(Core.bossHp(room.id, Ctx.state, Ctx.rt)), W * 0.5, TOP + u, W * 0.5 - 26, 11 * u, { align = "right", max = 38, color = b.accent:Lerp(Kit.WHITE, 0.35) })
 	local dmgName = text(b.gui, "", 26, TOP + 13 * u, w * 0.62, 11 * u, { align = "left", max = 34 })
 	local dmg = text(b.gui, "", W * 0.64, TOP + 13 * u, W * 0.36 - 26, 11 * u, { align = "right", max = 38 })
 	local bar = Kit.bar(b.gui, 26, TOP + 26 * u, w - 4, math.floor(6 * u), Ui.GREEN)
@@ -572,7 +572,7 @@ function Kinds.boss(b: any): () -> ()
 	end, 78)
 	return function()
 		local s, rt = Ctx.state, Ctx.rt
-		local hp = Core.bossHp(room.id)
+		local hp = Core.bossHp(room.id, Ctx.state, Ctx.rt)
 		local dps = Core.dps(s, rt, boss)
 		local ratio = dps * boss.time / hp
 		local kills = s.kills[boss.id] or 0

@@ -5,6 +5,7 @@ local UserInputService = game:GetService("UserInputService")
 local Ui = require(script.Parent:WaitForChild("Ui")) :: any
 local Kit = require(script.Parent:WaitForChild("HudKit")) :: any
 local Pages = require(script.Parent:WaitForChild("MenuPages")) :: any
+local Shop = require(script.Parent:WaitForChild("Shop")) :: any
 local Config, Core = Kit.Config, Kit.Core
 
 local Menus = {}
@@ -108,11 +109,15 @@ function Menus.open(name: string)
 	end
 	local win, body = shell(name, page.icon, page.title, page.color, page.w, page.h, false)
 	current = win
-	win.update = page.build(body, { Ctx = ctx, close = Menus.close, w = page.w - 36, h = page.h - 86 })
+	win.update = page.build(body, { Ctx = ctx, close = Menus.close, frame = win.frame, w = page.w - 36, h = page.h - 86 })
 	if win.update then
 		win.update("open")
 	end
 	focus(win)
+end
+
+function Menus.isOpen(): boolean
+	return current ~= nil or dialog ~= nil
 end
 
 function Menus.toggle(name: string)
@@ -223,6 +228,7 @@ function Menus.start(Ctx: any)
 			end
 		end
 	end)
+	Shop.start(Ctx, Menus)
 	local last = 0
 	local function update(kind: string)
 		for _, win in { current or false, dialog or false } do

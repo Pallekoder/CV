@@ -342,6 +342,8 @@ local function fightBoss(c: any, id: string, seconds: number): boolean
 	check(Emu.untilTrue(function()
 		return rt.fight
 	end, 1), `{id}: the fight does not start ({w.core.fightBlock(s, rt, id)})`)
+	-- the board tour may already have started this fight while the player was far richer
+	rt.fight.hp = math.min(rt.fight.hp, w.core.dps(s, rt, boss) * 30)
 	local kills = s.kills[boss.id] or 0
 	local n = 0
 	Emu.run(1)

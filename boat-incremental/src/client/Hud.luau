@@ -310,7 +310,7 @@ function Hud.start(Ctx: any)
 		face()
 		return face
 	end
-	local faceAuto = toggle("autoPassage", "Auto", 0, Kit.canAuto, "Auto passage unlocks after your first voyage")
+	local faceAuto = toggle("autoPassage", "Auto", 0, Kit.canAuto, "Auto passage unlocks after your first voyage, or with the Auto Captain pass")
 	local faceRoll = toggle("autoRoll", "Roll", 172, Kit.canRoll, `Auto roll unlocks at the {Config.RoomById.ranks1.name}`)
 	local chips: { [string]: any } = {}
 	local function drawPotions()

@@ -1031,12 +1031,13 @@ test("two wins open the next region", function()
 		unlock(s, id)
 		local need = C.BossNeed[C.RoomById[id].boss :: string]
 		local function win()
-			s.lv.moreCash = 1e200
+			s.lv.moreCash = 0 -- health follows the damage you start with, so the giant hit comes after the start
 			rt.dirty, rt.events = true, {}
 			if need then
 				s.cur[need.cur] = need.amount
 			end
 			check(Core.startFight(s, rt, id), `{id} refused`)
+			s.lv.moreCash, rt.dirty = 1e200, true
 			Core.tick(s, rt, 0.1, at(id))
 			check(count(rt, "fightEnd") == 1, `{id} did not fall`)
 		end
@@ -1250,8 +1251,8 @@ test("fight rules", function()
 	end
 	local s, rt = fresh()
 	unlock(s, "den")
-	s.lv.moreCash = 1e30
 	Core.startFight(s, rt, "den")
+	s.lv.moreCash, rt.dirty = 1e30, true
 	Core.tick(s, rt, 0.1, at("den"))
 	check(s.denLevel == 1 and s.den > 0 and (s.cur.bubbles or 0) > 0, "den win pays bubbles and starts the timer")
 	check(not s.key and next(s.passed) ~= nil and not s.passed["3"], "the den gave a key or a gate")
@@ -1260,6 +1261,23 @@ test("fight rules", function()
 	check((Core.fightBlock(s, rt, "den")) == "cooldown", "den timer too short")
 	Core.tick(s, rt, 2)
 	check(not Core.fightBlock(s, rt, "den") and s.den == 0, "den timer too long")
+end)
+
+test("strong players still get a fight", function()
+	for _, r in C.Rooms do
+		if r.boss then
+			local s, rt = fresh()
+			unlock(s, r.id)
+			s.lv.moreCash, rt.dirty = 1e200, true
+			local need = C.BossNeed[r.boss]
+			if need then
+				s.cur[need.cur] = need.amount
+			end
+			Core.startFight(s, rt, r.id)
+			local t = rt.fight.hp / Core.dps(s, rt, C.Bosses[r.boss])
+			check(t >= 15 and t <= C.Bosses[r.boss].time * 0.5, `{r.id} lasts {t} s for a very strong player`)
+		end
+	end
 end)
 
 test("hazards hit exactly inside their shape", function()

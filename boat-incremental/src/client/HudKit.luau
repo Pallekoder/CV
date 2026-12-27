@@ -171,7 +171,7 @@ function Kit.flip(Ctx: any, key: string)
 	Ctx.act("set", key, v)
 end
 function Kit.canAuto(s: any): boolean
-	return s.voyage >= 1
+	return Kit.Core.canAuto(s)
 end
 function Kit.canRoll(s: any): boolean
 	return s.maxPiece >= Config.RoomById.ranks1.piece
