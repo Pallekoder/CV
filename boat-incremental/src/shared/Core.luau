@@ -754,6 +754,11 @@ local function applyWare(s: State, rt: Runtime, w: Config.Ware)
 	emit(rt, "ware", w.id)
 end
 
+-- What a ware costs in the star shop. Wares the merchants sell for other currencies have one flat star price.
+function Core.starPrice(w: any): number
+	return if w.price.cur == "stars" then w.price.amount else 5
+end
+
 function Core.buyWare(s: State, rt: Runtime, stockId: string, wareId: string, now: number): boolean
 	local w = Config.WareById[wareId]
 	if not w or (w.slot and s.slots[w.slot]) then
@@ -763,7 +768,7 @@ function Core.buyWare(s: State, rt: Runtime, stockId: string, wareId: string, no
 		if not table.find(Config.StarShop, wareId) then
 			return false
 		end
-		local cost = if w.price.cur == "stars" then w.price.amount :: number else 5
+		local cost = Core.starPrice(w)
 		if not pay(s, "stars", cost) then
 			return false
 		end
