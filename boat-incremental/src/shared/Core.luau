@@ -74,7 +74,7 @@ end
 Core.give = give
 
 local function pay(s: State, cur: string, n: number): boolean
-	if n ~= n or n < 0 or get(s, cur) < n then
+	if n ~= n or n < 0 or not (get(s, cur) >= n) then -- written so that a NaN balance fails too
 		return false
 	end
 	s.cur[cur] = get(s, cur) - n
@@ -869,14 +869,30 @@ local ROOM_KEEP = { gems = "keepGarden", fishing = "keepFish", pearls = "keepFis
 local CUR_KEEP = { gems = "keepGarden", fish = "keepFish", pearls = "keepFish", magma = "keepForge", stars = "always" }
 
 -- Lists for the confirmation panel, so the player sees exactly what goes.
+local KEEP_LIST: { { from: number, flag: string?, text: string } } = { -- flag nil: nothing can keep it
+	{ from = 1, flag = "keepGrotto", text = "Grotto Cargo" },
+	{ from = 1, flag = "keepT1", text = "Shipyard Chart I" },
+	{ from = 2, flag = "keepCanyon", text = "Canyon and Fossil Cargo" },
+	{ from = 2, flag = "keepGarden", text = "Gem Garden and gems" },
+	{ from = 3, flag = "keepReef", text = "Reef and Sunken Cargo" },
+	{ from = 3, flag = "keepT2", text = "Shipyard Chart II and Puffer Den upgrades" },
+	{ from = 3, flag = nil, text = "Bubbles" },
+	{ from = 4, flag = "keepFrost", text = "Frost to Temple Cargo" },
+	{ from = 4, flag = "keepFish", text = "Fishing, Koi Shrine, fish and pearls" },
+	{ from = 4, flag = "keepT3", text = "Shipyard Chart III" },
+	{ from = 6, flag = "keepForge", text = "Magma Forge, its cargo and Chart IV" },
+	{ from = 7, flag = nil, text = "Sugar Works, sugar, Candy Cargo and Shipyard Chart V" },
+	{ from = 8, flag = nil, text = "Echo Graveyard, echoes, Ghost Cargo and Shipyard Chart VI" },
+}
 function Core.voyagePreview(s: State): { keep: { string }, lose: { string } }
 	local keep = { "Crew ranks", "Shiny cargo", "Guardian wins", "Crew Hall posters", "Stars, potions and milestones" }
 	local lose = { "This region's passages, your cash and fuel", "Harbour Office, Fuel Dock and Crew Office boards" }
-	for _, p in { { "keepGrotto", "Grotto Cargo" }, { "keepT1", "Shipyard Chart I" }, { "keepCanyon", "Canyon and Fossil Cargo" }, { "keepGarden", "Gem Garden and gems" }, { "keepReef", "Reef and Sunken Cargo" }, { "keepT2", "Shipyard Chart II" }, { "keepFrost", "Frost to Temple Cargo" }, { "keepFish", "Fishing, Koi Shrine, fish and pearls" }, { "keepT3", "Shipyard Chart III" }, { "keepForge", "Magma Forge, its cargo and Chart IV" } } do
-		if s.hall[p[1]] then
-			table.insert(keep, p[2])
-		elseif Core.regionOf(s.maxPiece) >= (if p[1] == "keepGrotto" or p[1] == "keepT1" then 1 elseif p[1] == "keepCanyon" or p[1] == "keepGarden" then 2 elseif p[1] == "keepReef" or p[1] == "keepT2" then 3 elseif p[1] == "keepForge" then 6 else 4) then
-			table.insert(lose, p[2])
+	local reached = Core.regionOf(s.maxPiece)
+	for _, k in KEEP_LIST do
+		if k.flag and s.hall[k.flag] then
+			table.insert(keep, k.text)
+		elseif reached >= k.from then
+			table.insert(lose, k.text)
 		end
 	end
 	return { keep = keep, lose = lose }
@@ -918,6 +934,9 @@ function Core.doVoyage(s: State, rt: Runtime): boolean
 		end
 	end
 	s.gauge = 0
+	if rt.fight then
+		emit(rt, "fightEnd", { won = false, boss = rt.fight.boss, why = "left", key = false })
+	end
 	rt.fields, rt.t, rt.fight, rt.dirty = {}, {}, nil, true
 	Core.equipBest(s, rt)
 	emit(rt, "voyage", s.voyage)

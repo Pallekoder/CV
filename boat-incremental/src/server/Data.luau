@@ -19,6 +19,9 @@ do
 end
 local JOB = if game.JobId ~= "" then game.JobId else "studio"
 
+local owner: { [number]: any } = {} -- the state each player is playing with here; late autosaves of an older one are dropped
+local closing: { [number]: number } = {} -- final saves still on their way
+
 local function retry(fn: () -> any): (boolean, any)
 	local ok, res
 	for i = 1, 4 do
@@ -37,6 +40,9 @@ function Data.load(userId: number): (any?, boolean)
 		return Core.newState(), false
 	end
 	local key = "p" .. userId
+	while closing[userId] do -- rejoined before the last save landed
+		task.wait(0.2)
+	end
 	for attempt = 1, 6 do
 		local locked = false
 		local out = nil
@@ -54,7 +60,9 @@ function Data.load(userId: number): (any?, boolean)
 			end)
 		end)
 		if ok and not locked then
-			return Core.migrate(out or Core.newState()), true
+			local state = Core.migrate(out or Core.newState())
+			owner[userId] = state
+			return state, true
 		end
 		if not ok then
 			warn("[Boat] load failed for", userId, err)
@@ -69,8 +77,17 @@ function Data.save(userId: number, state: any, release: boolean): boolean
 	if not store then
 		return false
 	end
+	if release then
+		closing[userId] = (closing[userId] or 0) + 1
+		if owner[userId] == state then
+			owner[userId] = nil
+		end
+	end
 	local ok, err = retry(function()
 		return (store :: DataStore):UpdateAsync("p" .. userId, function(old: any)
+			if not release and owner[userId] ~= state then
+				return nil -- left meanwhile; the final save has the last word
+			end
 			local rec = old or {}
 			if rec.lock and rec.lock.job ~= JOB then
 				return nil -- another server owns this player now
@@ -80,6 +97,9 @@ function Data.save(userId: number, state: any, release: boolean): boolean
 			return rec
 		end)
 	end)
+	if release then
+		closing[userId] = if closing[userId] > 1 then closing[userId] - 1 else nil
+	end
 	if not ok then
 		warn("[Boat] save failed for", userId, err)
 	end

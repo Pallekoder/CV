@@ -298,9 +298,9 @@ function Route.start(Ctx: any)
 		end
 		tipAt = built
 		local at = frame(built)
-		barrier.CFrame = at * CFrame.new(0, 6, -0.5)
+		barrier.CFrame = at * CFrame.new(0, 6, -1.9) -- far enough out to walk straight through the door of a room at the tip
 		for k, p in boom do
-			p.CFrame = at * CFrame.new((k - 3.5) * 2, 2.6, -0.6)
+			p.CFrame = at * CFrame.new((k - 3.5) * 2, 2.6, -1.4)
 		end
 		for k, p in ghosts do
 			p.CFrame = frame(built + (k - 0.5) / PLANKS) * CFrame.new(0, -0.2, 0)

@@ -26,6 +26,7 @@ Players.CharacterAutoLoads = false
 
 type Session = { s: any, rt: any, save: boolean, pos: any, ready: boolean, full: boolean, sinceFull: number, budget: number, moved: number }
 local sessions: { [Player]: Session } = {}
+local early: { [Player]: boolean } = {} -- clients that said `ready` while their save was still loading
 local leaders: any = {}
 local names: { [number]: string } = {}
 
@@ -169,6 +170,9 @@ local handlers: { [string]: (Player, Session, any, any) -> () } = {
 
 Act.OnServerEvent:Connect(function(player: Player, name: any, a: any, b: any)
 	local ses = sessions[player]
+	if not ses and name == "ready" and player.Parent then
+		early[player] = true
+	end
 	local fn = type(name) == "string" and handlers[name]
 	if not ses or not fn or ses.budget <= 0 then
 		return
@@ -190,7 +194,7 @@ local function join(player: Player)
 		return
 	end
 	if not state then
-		player:Kick("Your save is still open on another server. Please rejoin in a minute; nothing was lost.")
+		player:Kick("Your save could not be opened. It may still be in use on another server. Please rejoin in a minute; nothing was lost.")
 		return
 	end
 	names[player.UserId] = player.DisplayName
@@ -198,8 +202,9 @@ local function join(player: Player)
 	local rt = Core.newRuntime(function()
 		return rng:NextNumber()
 	end)
-	local ses: Session = { s = state, rt = rt, save = canSave, pos = Layout.locate(0, 0, 0), ready = false, full = true, sinceFull = 0, budget = 40, moved = 0 }
+	local ses: Session = { s = state, rt = rt, save = canSave, pos = Layout.locate(0, 0, 0), ready = early[player] == true, full = true, sinceFull = 0, budget = 40, moved = 0 }
 	sessions[player] = ses
+	early[player] = nil
 	refreshPublic(player, ses)
 	player.CharacterAdded:Connect(function(char)
 		onCharacter(player, char)
@@ -242,6 +247,7 @@ end
 Players.PlayerRemoving:Connect(function(player)
 	local ses = sessions[player]
 	sessions[player] = nil
+	early[player] = nil
 	if ses and ses.save then
 		Data.save(player.UserId, ses.s, true)
 		Data.publish(player.UserId, ses.s)
@@ -368,8 +374,8 @@ end)
 task.spawn(function()
 	while true do
 		task.wait(120)
-		for player, ses in sessions do
-			if ses.save then
+		for player, ses in table.clone(sessions) do -- players come and go during the waits
+			if ses.save and sessions[player] == ses then
 				task.spawn(Data.save, player.UserId, ses.s, false)
 				task.spawn(Data.publish, player.UserId, ses.s)
 				task.wait(1)
