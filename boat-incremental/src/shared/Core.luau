@@ -530,7 +530,12 @@ function Core.salvage(s: State, rt: Runtime, zoneId: string, crates: number, luc
 		end
 	end
 	bump(s, "crates", crates)
-	return got
+	-- text keys: RemoteEvents can cut a numbered table off at its first gap
+	local out: { [string]: number } = {}
+	for i, n in got do
+		out[tostring(i)] = n
+	end
+	return out
 end
 
 function Core.rankPrice(poolId: string): number
@@ -1067,6 +1072,7 @@ local function stepFight(s: State, rt: Runtime, dt: number, pos: Pos)
 		elseif kind == "flood" then
 			local ang = rt.rand() * math.pi * 2
 			h.x, h.z, h.r, h.warn = math.cos(ang) * 15, math.sin(ang) * 15, 7, 2.2
+			f.next += 1.3 -- the next attack waits until the flood has passed
 		else
 			h.x, h.z, h.warn = 0, 0, 0.8
 		end
@@ -1083,7 +1089,7 @@ local function stepFight(s: State, rt: Runtime, dt: number, pos: Pos)
 			if r1 > 0 then
 				local r0 = math.max(0, before - h.warn) * Core.WAVE_SPEED
 				local d = math.sqrt(pos.x ^ 2 + pos.z ^ 2)
-				if d >= r0 - 1 and d <= r1 + 1 and pos.y < 2.2 then
+				if d >= r0 and d <= r1 and pos.y < 2.2 then
 					hit = true
 				end
 				if r1 > 40 then
