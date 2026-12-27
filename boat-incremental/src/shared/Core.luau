@@ -20,7 +20,7 @@ function Core.newState(): State
 	return {
 		v = 1, cur = { cash = 0, stars = 0 }, piece = 0, maxPiece = 0, voyage = 0,
 		lv = {}, zlv = {}, tree = {}, cargo = {}, shiny = {}, ranks = {}, equip = {}, hall = {},
-		kills = {}, key = false, slots = {}, rites = 0, den = 0, denLevel = 0, potions = {},
+		kills = {}, key = false, passed = {}, slots = {}, rites = 0, den = 0, denLevel = 0, potions = {},
 		merchant = {}, miles = {}, stats = { time = 0, cash = 0 }, gifts = {}, session = 0,
 		set = { autoRoll = false, autoPassage = false, sound = true, music = true, otherBoats = true }, gauge = 0, done = false,
 	}
@@ -139,8 +139,14 @@ function Core.passageBlock(s: State, rt: Runtime): (string?, any?)
 	if n > Config.TOTAL then
 		return "end"
 	end
-	if Core.regionOf(n) > s.voyage + 1 then
-		return "voyage", Core.regionOf(n)
+	-- Each guardian is beaten twice: once for the key to a New Voyage, once more to open the next region (REF).
+	local region = Core.regionOf(n)
+	if region > 1 and n == Config.Regions[region].from then
+		if s.voyage < region - 1 then
+			return "voyage", region
+		elseif not s.passed[tostring(region - 1)] then
+			return "boss", "boss" .. (region - 1)
+		end
 	end
 	local room = roomAtPiece[n]
 	if room and room.rateGate then
@@ -150,7 +156,10 @@ function Core.passageBlock(s: State, rt: Runtime): (string?, any?)
 		end
 	end
 	local final = Config.RoomById.boss8
-	if n > final.piece and not s.done then
+	if n > final.piece and not s.passed["8"] then
+		if s.voyage < 8 then
+			return "voyage", 8
+		end
 		return "boss", final.id
 	end
 	local cur, price = Core.passage(n)
@@ -180,6 +189,10 @@ function Core.buyPassage(s: State, rt: Runtime): boolean
 		rt.dirty = true
 	end
 	emit(rt, "passage", n)
+	if n == Config.TOTAL and not s.done then
+		s.done = true
+		emit(rt, "finale")
+	end
 	return true
 end
 
@@ -848,7 +861,7 @@ local CUR_KEEP = { gems = "keepGarden", fish = "keepFish", pearls = "keepFish", 
 -- Lists for the confirmation panel, so the player sees exactly what goes.
 function Core.voyagePreview(s: State): { keep: { string }, lose: { string } }
 	local keep = { "Crew ranks", "Shiny cargo", "Guardian wins", "Crew Hall posters", "Stars, potions and milestones" }
-	local lose = { "Passages, cash and fuel", "Harbour Office, Fuel Dock and Crew Office boards" }
+	local lose = { "This region's passages, your cash and fuel", "Harbour Office, Fuel Dock and Crew Office boards" }
 	for _, p in { { "keepGrotto", "Grotto Cargo" }, { "keepT1", "Shipyard Chart I" }, { "keepCanyon", "Canyon and Fossil Cargo" }, { "keepGarden", "Gem Garden and gems" }, { "keepReef", "Reef and Sunken Cargo" }, { "keepT2", "Shipyard Chart II" }, { "keepFrost", "Frost to Temple Cargo" }, { "keepFish", "Fishing, Koi Shrine, fish and pearls" }, { "keepT3", "Shipyard Chart III" }, { "keepForge", "Magma Forge, its cargo and Chart IV" } } do
 		if s.hall[p[1]] then
 			table.insert(keep, p[2])
@@ -865,7 +878,7 @@ function Core.doVoyage(s: State, rt: Runtime): boolean
 	end
 	s.voyage += 1
 	s.key = false
-	s.piece = 0
+	s.piece = Config.Regions[s.voyage].from - 1 -- back to the start of the region you just finished (REF)
 	for cur in s.cur do
 		local flag = CUR_KEEP[cur]
 		if flag ~= "always" and not (flag and s.hall[flag]) then
@@ -968,6 +981,7 @@ function Core.tap(rt: Runtime)
 end
 
 -- Hazards, all in room coordinates, all telegraphed for `warn` seconds:
+--   flood: the whole arena, safe only inside the bubble at x,z radius r (REF: "get in a bubble")
 --   slam: circle x,z,r    line: lane through x,z at angle a, half width w    wave: ring growing from x,z; jump it
 Core.WAVE_SPEED = 18
 function Core.hazardHits(h: any, x: number, z: number, y: number): boolean
@@ -976,6 +990,8 @@ function Core.hazardHits(h: any, x: number, z: number, y: number): boolean
 		return dx * dx + dz * dz <= h.r * h.r and y < 14
 	elseif h.kind == "line" then
 		return math.abs(dx * math.sin(h.a) - dz * math.cos(h.a)) <= h.w and y < 14
+	elseif h.kind == "flood" then
+		return dx * dx + dz * dz > h.r * h.r
 	end
 	return false
 end
@@ -994,13 +1010,12 @@ local function endFight(s: State, rt: Runtime, won: boolean, why: string?)
 			give(s, "bubbles", Core.rate(s, rt, "bubbles") * Config.DEN_BUBBLES)
 		else
 			bump(s, "bossWins", 1)
-			if boss.id == "captain" then
-				if not s.done then
-					s.done = true
-					emit(rt, "finale")
-				end
-			elseif Config.RoomById[f.room].region == s.voyage + 1 then
+			local region = Config.RoomById[f.room].region
+			if region == s.voyage + 1 then
 				s.key = true
+			elseif region <= s.voyage and not s.passed[tostring(region)] then
+				s.passed[tostring(region)] = true
+				emit(rt, "gateOpen", region)
 			end
 		end
 	end
@@ -1044,6 +1059,9 @@ local function stepFight(s: State, rt: Runtime, dt: number, pos: Pos)
 		elseif kind == "line" then
 			h.a = math.atan2(pos.z, pos.x)
 			h.x, h.z, h.w = 0, 0, 4.5
+		elseif kind == "flood" then
+			local ang = rt.rand() * math.pi * 2
+			h.x, h.z, h.r, h.warn = math.cos(ang) * 15, math.sin(ang) * 15, 7, 2.2
 		else
 			h.x, h.z, h.warn = 0, 0, 0.8
 		end

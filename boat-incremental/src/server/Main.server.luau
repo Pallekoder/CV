@@ -41,6 +41,17 @@ local function place(player: Player, roomId: string)
 	end
 end
 
+-- The last room you opened: where you respawn, rejoin and start a voyage from.
+local function frontier(s: any): string
+	local id = "home"
+	for _, r in Config.Rooms do
+		if Core.roomOpen(s, r.id) then
+			id = r.id
+		end
+	end
+	return id
+end
+
 local function onCharacter(player: Player, char: Model)
 	local hum = char:WaitForChild("Humanoid", 10) :: Humanoid?
 	local ses = sessions[player]
@@ -55,14 +66,7 @@ local function onCharacter(player: Player, char: Model)
 		end
 	end)
 	task.wait(0.1)
-	-- come back to the last room you opened
-	local home = "home"
-	for _, r in Config.Rooms do
-		if Core.roomOpen(ses.s, r.id) then
-			home = r.id
-		end
-	end
-	place(player, home)
+	place(player, frontier(ses.s))
 end
 
 local function refreshPublic(player: Player, ses: Session)
@@ -126,7 +130,7 @@ local handlers: { [string]: (Player, Session, any, any) -> () } = {
 	end,
 	voyage = function(player, ses)
 		if Core.doVoyage(ses.s, ses.rt) then
-			place(player, "home")
+			place(player, frontier(ses.s))
 			say(`{player.DisplayName} set sail on Voyage {ses.s.voyage}!`, { 255, 210, 90 })
 			task.spawn(Data.publish, player.UserId, ses.s)
 		end

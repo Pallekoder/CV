@@ -27,7 +27,7 @@ The server builds shared scenery. Everything that differs per player is drawn by
 |---|---|---|
 | `Board` | `Kind`, `Room`, `Arg` | Puts an interactive SurfaceGui (Adornee, parented to PlayerGui) on the part's **Front** face |
 | `RoomDoor` | `Room` | Hides it and turns off collision locally once the room is open; shows name and passage number before |
-| `RegionGate` | `Region` | Blocks the boardwalk and canal at the start of a region until voyage >= Region - 1 |
+| `RegionGate` | `Region` | Blocks the boardwalk and canal at the start of a region until `state.passed[tostring(Region - 1)]` |
 | `TreeTile` | `Node` | Colours the floor tile by state and labels its Top face |
 | `RankMachine` | `Room` | Screen part (Front face): price, reel |
 | `Machine` | `Index` 1..6 | Sugar Works machines, ghosted until bought (level of upgrade `machines`) |
@@ -39,6 +39,12 @@ Board kinds: `upgrades` (the room's own `board` list), `zoneTable`, `zoneBuffs`,
 (Arg = pool id), `poster` (Arg = poster id), `merchant` (Arg = stock id), `voyage` (boss rooms), `boss` (boss rooms and den:
 requirements), `leader` (Arg = cash | passages | rolls | time), `fish`, `pearls`, `rite`, `forge` (gauge), `works` (sugar/sec),
 `sign` (Arg = plain text title of the room).
+
+## Guardians and voyages
+Each region guardian is beaten twice. The first win gives `state.key`; the key plus cash starts a New Voyage, which returns the
+route to the start of that same region (`Regions[voyage].from - 1`), not to zero. The second win sets `state.passed[region]` and opens
+the next region. There are 8 voyages; the captain works the same way, and passage 1010 fires `finale`. Hazard kinds: `slam`,
+`line`, `wave`, `flood` (only the bubble at x,z radius r is safe).
 
 ## Network
 Client to server: `Ctx.act(name, a, b)`
@@ -57,7 +63,7 @@ Server to client: `full` (whole state, at most 2 per second), `lite` (5 per seco
 
 `Ctx.on("ev:<kind>", fn)` receives Core events: `pieces n`, `passage n`, `room id`, `upgrade id`, `node id`, `poster id`,
 `find {zone,item,first}`, `shiny {zone,item}`, `salvage {zone, got={[index]=n}}`, `rank {id,new,pool}`, `pickup {cur,n,gold,room,x,z}`,
-`catch {fish,n}`, `pearls n`, `potion kind`, `ware id`, `gift i`, `mile id`, `voyage n`, `rite n`, `fightStart {room,boss}`,
+`catch {fish,n}`, `pearls n`, `potion kind`, `ware id`, `gift i`, `mile id`, `voyage n`, `rite n`, `gateOpen region`, `fightStart {room,boss}`,
 `hazard {id,kind,x,z,r,a,w,warn,age}`, `hurt hearts`, `fightEnd {won,boss,why,key}`, `finale`.
 
 Player attributes for drawing others: `Stage`, `Piece`, `Voyage`, `Title`, `TitleTier`.

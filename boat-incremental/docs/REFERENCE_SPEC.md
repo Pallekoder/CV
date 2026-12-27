@@ -220,6 +220,18 @@ These readings replace anything above that disagrees. "Measured" means taken fro
 - Boss prompt: "Are you sure you want to fight...". Playtime gifts: a card grid. SEEN
 - Top ranks: 1 in 10M and 1 in 1M. SEEN
 
+## 8b. Third pass (V3, one frame every 10 s)
+
+- **Every region boss is fought twice:** win, key, rebirth, rebuy that region's track, win again, enter the next region. LIKELY for all, SEEN for most
+- **A rebirth resets the track to the start of the current region**, not to zero. LIKELY
+- **There are 8 rebirths.** SEEN: 6 = x100B cash and Candy, 7 = x1T and Haunted, 8 = x10T
+- Boss names SEEN: Rockslide Golem, Sandstone Serpent, Spider Crab, Frost Yeti, Guardian Lion, Magma Dragon, Caramel Colossus,
+  Lantern Wraith. Fights last 10-30 s, about two phases, "ENRAGED!" on the second
+- Attack prompts SEEN: red lane, red fan, "GET IN A BUBBLE!" with safe circles, expanding ring with "JUMP!"
+- Time per region in minutes: Grove 22, Canyon 18, Lagoon 16, Frost 39, Blossom 11.5, Magma 20, Candy 39, Haunted 20
+- The train changes only once on screen (red to glowing blue). Our boat's steady growth into a yacht is our own addition
+- No ending scene is shown; the video stops at an unbought "1.4T Souls" piece
+
 ## 9. What our build does where the reference is unknown
 Prices, growth rates, boss health, attack patterns, later rebirth multipliers and most odds are **our own design**, tuned by
 simulation. In `Config.luau`, values taken from the reference carry a `REF` comment; everything else is ours.
