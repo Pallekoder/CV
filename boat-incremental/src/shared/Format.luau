@@ -24,6 +24,7 @@ function Format.num(n: number): string
 		local tens = math.floor(k / 10)
 		suf = if TENS[tens] then ONES[k % 10 + 1] .. TENS[tens] else "e" .. (e * 3)
 	end
+	-- three significant digits, always, so ticking counters keep a steady width
 	return (if v >= 100 then string.format("%.0f", v) elseif v >= 10 then string.format("%.1f", v) else string.format("%.2f", v)) .. suf
 end
 

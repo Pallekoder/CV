@@ -19,7 +19,7 @@ local rooms = Config.Rooms
 function Layout.sway(piece: number): number
 	for i = 1, #rooms - 1 do
 		local a, b = rooms[i].piece + 5.5, rooms[i + 1].piece - 5.5
-		if piece >= a and piece <= b then
+		if piece > a and piece < b then
 			local amp = math.min(14, (b - a) * 0.9)
 			return amp * math.sin(math.pi * (piece - a) / (b - a)) ^ 2
 		end
