@@ -1,0 +1,10 @@
+const fs=require('fs');const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+const c=a=>`rgb(${a.map(Math.round)})`;
+function h(n,pw,ph){if(!Array.isArray(n.kids))n.kids=[];if(n.Visible===false)return'';if(!['Frame','TextLabel','TextButton','ScreenGui','SurfaceGui'].includes(n.k))return'';
+ let w=pw,hh=ph,x=0,y=0;if(n.Size){w=n.Size[0]*pw+n.Size[1];hh=n.Size[2]*ph+n.Size[3];const q=n.kids.find(k=>k.k==='UISizeConstraint');if(q){w=Math.max(q.MinSize?.[0]||0,Math.min(w,q.MaxSize[0]));hh=Math.max(q.MinSize?.[1]||0,Math.min(hh,q.MaxSize[1]))}
+ const p=n.Position||[0,0,0,0];x=p[0]*pw+p[1]-(n.AnchorPoint?.[0]||0)*w;y=p[2]*ph+p[3]-(n.AnchorPoint?.[1]||0)*hh}
+ const st=n.kids.find(k=>k.k==='UIStroke'),r=n.kids.find(k=>k.k==='UICorner');let s=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:${r?r.r:0}px;overflow:${n.n==='bar'?'hidden':'visible'};`;
+ if(n.BackgroundColor3&&n.BackgroundTransparency<1&&n.k!=='TextLabel')s+=`background:rgba(${n.BackgroundColor3.map(Math.round)},${1-n.BackgroundTransparency});`+(st?`box-shadow:0 0 0 ${st.th}px ${c(st.Color)};`:'');
+ let t='';if(n.k==='TextLabel'&&n.Text){let f=hh*.8;f=Math.min(f,w/[...n.Text].length*1.75);const j={Left:'flex-start',Right:'flex-end',Center:'center'}[n.al||'Center'];s+=`display:flex;align-items:center;justify-content:${j};color:${c(n.TextColor3)};font:700 ${f}px Arial Black,DejaVu Sans,sans-serif;white-space:nowrap;text-shadow:2px 2px 0 #0c0e1c,-2px 2px 0 #0c0e1c,2px -2px 0 #0c0e1c,-2px -2px 0 #0c0e1c;`;t=n.Text}
+ return`<div style="${s}">${t}${n.kids.map(k=>h(k,w,hh)).join('')}</div>`}
+(async()=>{const b=await chromium.launch();for(const [f,W,H,o] of [['fight_gui',1280,720,'gui_fight'],['fight_gui',844,390,'gui_fight_phone'],['win_gui',1280,720,'gui_win'],['sign_gui',440,224,'gui_sign']]){const p=await b.newPage({viewport:{width:W,height:H}});await p.setContent(`<body style="margin:0;background:#4a5a80">${h(JSON.parse(fs.readFileSync(f+'.json')),W,H)}</body>`);await p.screenshot({path:o+'.png'})}await b.close()})()

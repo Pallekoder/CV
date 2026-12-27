@@ -1,0 +1,3 @@
+document.fonts.load('20px F').then(()=>{window.small=[];for(const t of document.querySelectorAll('.t')){const s=t.firstChild,W=t.clientWidth,H=t.clientHeight;let m=parseFloat(t.dataset.max);const st=s.style;
+const set=x=>{t.style.fontSize=x+'px'};if(t.dataset.fit=='true'){m=Math.min(m,H);for(;m>3;m-=.5){set(m);st.whiteSpace='nowrap';st.maxWidth='none';st.flexShrink=0;if(s.offsetWidth<=W+.5&&s.offsetHeight<=H+1)break;st.whiteSpace='normal';st.flexShrink=1;st.maxWidth=W+'px';st.minWidth='0';if(s.scrollWidth<=W+.5&&s.offsetHeight<=H+1)break;}}else set(m);
+if(m<9.5&&/[a-z0-9]{2}/i.test(s.textContent))window.small.push(m.toFixed(1)+' '+s.textContent)}document.body.dataset.done=1})

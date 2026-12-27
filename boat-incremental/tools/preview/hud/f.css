@@ -1,0 +1,4 @@
+@font-face{font-family:F;src:url(node_modules/@fontsource/fredoka-one/files/fredoka-one-latin-400-normal.woff2)}
+*{box-sizing:border-box}body{font-family:F,'Noto Color Emoji',sans-serif}
+.t{position:absolute;inset:0;display:flex;align-items:center;line-height:1.0;z-index:0}
+.t span{white-space:normal;max-width:100%}

@@ -1,0 +1,1 @@
+const fs=require('fs');const k=process.argv[2]||'idle';fs.writeFileSync('v.json',JSON.stringify((process.argv[3]||'golem,serpent,puffer,crab,leviathan,guardian,wyrm,kraken,captain').split(',').map(b=>({file:`boss_${b}_${k}.json`,eye:[13,13,-44],look:[0,9,0],fov:40,ground:[400,'#8a7a68',0],bg:'#56688c'}))))
