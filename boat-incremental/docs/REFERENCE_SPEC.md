@@ -254,6 +254,27 @@ All SEEN. Door side first, three columns left to right:
 - Over the head: "[Leviathan Tamer]" in the title's colour, then name and star count ("OTTER *3")
 - Every resource bar has its own per-second tag; the map marker is the player's face
 
+## 8d. Shop (about 25 frames, enlarged; wording mostly unreadable)
+
+Red header "Shop" with a **Robux / stars switch**, star balance and close button. Switching to stars turns every green price button
+purple (SEEN 1:27:00): items can be bought with either. Nearly every item has a **gift button** beside its price. SEEN
+One long scrolling page, in this order:
+
+| Section | What is there | Certainty |
+|---|---|---|
+| Featured bundle | Wide card, old price struck out, red tag. Purple with gold art early, blue at 2:18:00, so it changes | SEEN |
+| VIP | Wide yellow card with crown and **three** stacked price buttons, each giftable | SEEN; "VIP" LIKELY; what the three are is unknown |
+| Void Pack | Black and purple. Five exclusive titles with odds, about 62.5 / 28 / 6 / 3 / 0.5 %, [Nova] second, the rarest framed. Buttons for one, several, many | SEEN; exact odds unclear |
+| Passes | Wide green (cash art); then six half cards: blue, grey, orange, blue, blue, orange; then a wide orange card. "Owned" tags | SEEN: 8 passes. What each does is unreadable |
+| Potions | Four cards: green, purple, orange, pink | SEEN |
+| Cash | Three cards of growing size | SEEN |
+| Codes | Blue card with a text box and a green button | SEEN |
+
+- Opening several packs: dark purple screen, eight reels side by side, then the best result with a button. SEEN 1:40:30
+- Offer pop-ups: a starter offer at 13:40 (cash, crown, potions, red discount tag, green buy and grey "no" button), and a potion offer
+  at 40:50 with "Don't show this again". SEEN
+- Bought potions go to the Inventory and are used from there, one or more at a time. SEEN 1:41:30, 1:53:20
+
 ## 9. What our build does where the reference is unknown
 Prices, growth rates, boss health, attack patterns, later rebirth multipliers and most odds are **our own design**, tuned by
 simulation. In `Config.luau`, values taken from the reference carry a `REF` comment; everything else is ours.
