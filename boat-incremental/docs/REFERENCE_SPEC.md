@@ -184,3 +184,42 @@ Full-resolution pauses at these moments settle most unknowns, best first. Times 
 | 2:13:26, 2:20:13 | Candy factory boards |
 | 2:43-2:58 | Souls, graves, Soul Rites |
 | 3:03:24-3:03:55 | Final boss |
+
+## 8. Second pass (V2 frames, 298 images)
+
+These readings replace anything above that disagrees. "Measured" means taken from pixel positions, about +-3 pieces.
+
+**Track**
+- "Next room in N" counts from where the player **stands**. The bar's fill is the track built; the marker is the player. LIKELY
+- Rooms sit at about 8, 24, 40, 56 and 71% of a region, about 20 pieces apart, boss at about 89%. Measured
+- Region ends, measured: 110, 230, 360, 490, 620, 745, 870, 1010. Haunted Hollow has 5 rooms. SEEN
+- **Late track costs the local resource, not cash.** SEEN: 260 Souls for piece 898; 3.1B Sugar near the Candy tree.
+  LIKELY: about 1.4T Souls near piece 1000.
+- Pop-ups every 10 pieces: "70 PIECES!", "110 PIECES!", "830 PIECES!", "940 PIECES!". SEEN
+
+**Room order**
+
+| Region | Rooms |
+|---|---|
+| Amber | Canyon dig, crystal garden, fossil dig, merchant, automation, boss |
+| Coral | Reef dig, Puffer Den, tree, Sunken dig, ranks, crab |
+| Frost | Frost dig, fishing, tree, Glacier dig, special upgrades, Yeti |
+| Blossom | Lantern dig, tea merchant, Koi Shrine with pearl awakening, Temple dig, ranks, Guardian |
+| Magma | Forge, Cinder dig, tree IV, Obsidian dig, automation, Magma Dragon |
+| Candy | Factory, candy dig, sweet shop, tree, boss |
+| Haunted | Soul graveyard, ghost dig, tree VI, seance ranks, boss |
+
+**Systems**
+- Magma: a boiler fills a gauge (cap 480 early, 128M at 5 towers); stand in the ring to collect. Up to 8 towers,
+  "NEXT TOWER x3 FILL". SEEN
+- Sugar: machines are bought one by one on pads along the line; 4/sec with the first, 9/sec with the second. Boards: Line Speed,
+  Carry More, Quality. SEEN, names slightly unclear
+- Rebirth button also has a cash price. LIKELY
+- Shiny Cargo is a poster you buy. Trees also hold Swift Feet (+4 walk speed), Pickup Range and Shiny Chance. SEEN
+- Every upgrade column has two buttons, LIKELY buy one and buy max. Walk Speed has 5 levels. LIKELY
+- Boss prompt: "Are you sure you want to fight...". Playtime gifts: a card grid. SEEN
+- Top ranks: 1 in 10M and 1 in 1M. SEEN
+
+## 9. What our build does where the reference is unknown
+Prices, growth rates, boss health, attack patterns, later rebirth multipliers and most odds are **our own design**, tuned by
+simulation. In `Config.luau`, values taken from the reference carry a `REF` comment; everything else is ours.
