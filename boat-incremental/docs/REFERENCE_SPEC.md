@@ -232,6 +232,28 @@ These readings replace anything above that disagrees. "Measured" means taken fro
 - The train changes only once on screen (red to glowing blue). Our boat's steady growth into a yacht is our own addition
 - No ending scene is shown; the video stops at an unbought "1.4T Souls" piece
 
+## 8c. Clear screenshot: Frost tree (user, IMG_4294)
+
+All SEEN. Door side first, three columns left to right:
+
+| Row | Left | Middle | Right |
+|---|---|---|---|
+| 1 | Cargo Luck VII x2 | More Cash XIX x2 | More Fish I x2 |
+| 2 | More Cash XX x2 | Fish Luck I x1.5 | Fish Value I x2 |
+| 3 | Rank Speed III x1.25 | More Cargo VII x2 crates per roll | More Cash XXI x2.5 |
+| 4 | More Cash XXII x3 | Faster Fishing I x1.25 | More Fish II x2 |
+| 5 | Fish Value II x3 | More Cash XXIII x3 | Fish Luck II x1.5 |
+| 6 (step up) | Cargo Luck VIII x2 | More Cash XXIV x3 (last digit unclear) | More Fish III x2 (unclear) |
+| 7 | Rank Luck IV x1.? | More Cash XXV x4 | Swift Feet VI |
+
+- A further section behind a fence: "REACH PIECE 500 TO UNLOCK". Contents unknown
+- Resources there: cash 1.95Dd at +52.8Ud/s, fish 128M at +2.26M/s, 77 stars
+- HUD bottom left: gift timer, Milestones, "20% Luck", "0% Luck" (friends icon), three potion timers (cash 42:44, two at 12:47)
+- HUD bottom centre: "Auto: Off", "Roll: On". Bottom right: yellow Stop button and a sideways rank reel with a pointer; cards show
+  title and odds, border coloured by rarity: Coral Engineer 1 in 250, Beacon Keeper 1 in 600
+- Over the head: "[Leviathan Tamer]" in the title's colour, then name and star count ("OTTER *3")
+- Every resource bar has its own per-second tag; the map marker is the player's face
+
 ## 9. What our build does where the reference is unknown
 Prices, growth rates, boss health, attack patterns, later rebirth multipliers and most odds are **our own design**, tuned by
 simulation. In `Config.luau`, values taken from the reference carry a `REF` comment; everything else is ours.

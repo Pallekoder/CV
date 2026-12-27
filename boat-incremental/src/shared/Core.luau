@@ -296,7 +296,7 @@ function Core.nodeState(s: State, id: string): string
 		return "owned"
 	end
 	local n = Config.NodeById[id]
-	if n.voyage > s.voyage or (n.row > 1 and not s.tree[`{n.tree}_{n.row - 1}_{n.col}`]) then
+	if n.voyage > s.voyage or (n.piece and s.maxPiece < n.piece) or (n.row > 1 and not s.tree[`{n.tree}_{n.row - 1}_{n.col}`]) then
 		return "locked"
 	end
 	return "open"

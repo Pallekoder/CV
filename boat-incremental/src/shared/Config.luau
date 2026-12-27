@@ -112,8 +112,8 @@ end
 -- Late passages cost the local resource, not cash (REF). Prices interpolate on a log scale.
 -- REF points: 3.1B sugar near the tree, 300T sugar near the boss, 260 echoes at 898, about 1.4T echoes near 1000.
 Config.LocalPassage = {
-	{ cur = "sugar", from = 762, to = 870, points = { { 762, 40 }, { 817, 3.1e9 }, { 860, 3e14 } } },
-	{ cur = "echoes", from = 889, to = 1010, points = { { 889, 40 }, { 898, 260 }, { 1000, 1.4e12 } } },
+	{ cur = "sugar", from = 762, to = 870, points = { { 762, 40 }, { 817, 3.1e9 }, { 860, 3e14 }, { 870, 3.5e14 } } },
+	{ cur = "echoes", from = 889, to = 1010, points = { { 889, 40 }, { 898, 260 }, { 1000, 1.4e12 }, { 1010, 2e12 } } },
 } :: { { cur: string, from: number, to: number, points: { { number } } } }
 
 -- ---------------------------------------------------------------- upgrades (wall boards)
@@ -138,37 +138,37 @@ end
 up("moreCash", "More Cash", "cash", "lin", 0.5, 50, "cash", 11, 95, 1.5)
 up("fastCash", "Faster Cash", "cashSpeed", "lin", 0.1, 10, "cash", 12, 60, 4)
 up("walk", "Walk Speed", "walk", "flat", 2, 5, "cash", 12, 90, 4) -- REF: "?/5"
-up("fuelValue", "Fuel Value", "fuel", "lin", 0.5, 25, "fuel", 10, 1.28)
-up("fuelCount", "More Barrels", "fuelCount", "flat", 1, 10, "fuel", 25, 1.7)
-up("fuelCash", "Fuel Power", "cash", "lin", 0.25, 40, "fuel", 15, 1.25)
+up("fuelValue", "Fuel Value", "fuel", "lin", 0.5, 25, "fuel", 10, 1.16)
+up("fuelCount", "More Barrels", "fuelCount", "flat", 1, 10, "fuel", 25, 1.4)
+up("fuelCash", "Fuel Power", "cash", "lin", 0.25, 40, "fuel", 15, 1.12)
 up("rankLuck", "Rank Luck", "rankLuck", "lin", 0.1, 10, "cash", 81, 40, 3) -- REF: 10/10 = x2
 up("rankSpeed", "Rank Speed", "rankSpeed", "lin", 0.1, 10, "cash", 81, 40, 3) -- REF: 10/10 = 1.5s
-up("gemGrow", "Faster Growth", "gemGrow", "lin", 0.15, 20, "gems", 8, 1.4)
-up("gemValue", "Gem Value", "gems", "lin", 0.5, 25, "gems", 12, 1.35)
-up("gemPlots", "More Plots", "gemPlots", "flat", 1, 12, "gems", 20, 1.7)
-up("gemCash", "Gem Shine", "cash", "lin", 0.5, 30, "gems", 15, 1.35)
-up("bubbleCash", "Bubble Boost", "cash", "lin", 0.5, 25, "bubbles", 10, 1.35)
-up("bubbleHaul", "Bubble Lift", "crates", "flat", 1, 10, "bubbles", 20, 1.8)
-up("bubbleDamage", "Bubble Cannon", "damage", "lin", 0.2, 15, "bubbles", 15, 1.5)
-up("fishSpeed", "Faster Casts", "fishSpeed", "lin", 0.15, 20, "fish", 20, 1.5)
-up("fishValue", "Bigger Catch", "fish", "lin", 0.5, 40, "fish", 15, 1.35)
-up("fishLuck", "Lucky Lure", "fishLuck", "lin", 0.2, 20, "fish", 40, 1.6)
-up("fishCash", "Fish Market", "cash", "lin", 0.5, 40, "fish", 25, 1.35)
-up("pearlCash", "Pearl Trade", "cash", "lin", 1, 25, "pearls", 3, 1.4)
-up("pearlFish", "Pearl Bait", "fish", "lin", 0.5, 25, "pearls", 3, 1.4)
-up("pearlLuck", "Pearl Fortune", "luck", "lin", 0.1, 10, "pearls", 5, 1.7)
+up("gemGrow", "Faster Growth", "gemGrow", "lin", 0.15, 20, "gems", 8, 1.33)
+up("gemValue", "Gem Value", "gems", "lin", 0.5, 25, "gems", 12, 1.28)
+up("gemPlots", "More Plots", "gemPlots", "flat", 1, 12, "gems", 20, 1.5)
+up("gemCash", "Gem Shine", "cash", "lin", 0.5, 30, "gems", 15, 1.28)
+up("bubbleCash", "Bubble Boost", "cash", "lin", 0.5, 25, "bubbles", 10, 1.28)
+up("bubbleHaul", "Bubble Lift", "crates", "lin", 0.1, 10, "bubbles", 20, 1.7)
+up("bubbleDamage", "Bubble Cannon", "damage", "lin", 0.2, 15, "bubbles", 15, 1.35)
+up("fishSpeed", "Faster Casts", "fishSpeed", "lin", 0.15, 20, "fish", 20, 2)
+up("fishValue", "Bigger Catch", "fish", "lin", 0.5, 40, "fish", 15, 1.55)
+up("fishLuck", "Lucky Lure", "fishLuck", "lin", 0.2, 20, "fish", 40, 2.2)
+up("fishCash", "Fish Market", "cash", "lin", 0.5, 40, "fish", 25, 1.55)
+up("pearlCash", "Pearl Trade", "cash", "lin", 1, 25, "pearls", 3, 1.6)
+up("pearlFish", "Pearl Bait", "fish", "lin", 0.5, 25, "pearls", 3, 1.6)
+up("pearlLuck", "Pearl Fortune", "luck", "lin", 0.05, 10, "pearls", 5, 1.7)
 up("pearlHeart", "Extra Heart", "hearts", "flat", 1, 2, "pearls", 40, 8)
-up("koiCash", "Koi Blessing", "cash", "pow", 1.5, 15, "fish", 5e4, 3.2)
-up("koiFortune", "Koi Fortune", "luck", "lin", 0.15, 10, "fish", 1e5, 4)
-up("koiFish", "Koi Spirit", "fish", "pow", 1.4, 12, "fish", 5e4, 3)
+up("koiCash", "Koi Blessing", "cash", "pow", 1.5, 15, "fish", 5e4, 5)
+up("koiFortune", "Koi Fortune", "luck", "lin", 0.08, 10, "fish", 1e5, 6)
+up("koiFish", "Koi Spirit", "fish", "pow", 1.4, 12, "fish", 5e4, 5)
 up("towers", "Next Tower", "magma", "pow", 3, 8, "magma", 60, 14) -- REF: eight towers, "NEXT TOWER x3 FILL"
-up("magmaHeat", "Furnace Heat", "magma", "lin", 0.5, 40, "magma", 15, 1.4)
-up("magmaTank", "Bigger Gauge", "magmaCap", "pow", 2, 40, "magma", 20, 2)
-up("magmaCash", "Magma Engine", "cash", "lin", 1, 40, "magma", 25, 1.5)
-up("machines", "Next Machine", "sugar", "pow", 3.5, 6, "sugar", 100, 45) -- REF: pads on the line, 420 sugar and up
-up("sugarBelt", "Line Speed", "sugar", "lin", 0.5, 40, "sugar", 15, 1.55) -- REF: Line Speed, Carry More, Quality
-up("sugarCarry", "Carry More", "sugar", "lin", 0.5, 40, "sugar", 30, 1.6)
-up("sugarQuality", "Quality", "sugar", "pow", 1.4, 25, "sugar", 60, 2.4)
+up("magmaHeat", "Furnace Heat", "magma", "lin", 0.5, 40, "magma", 15, 1.5)
+up("magmaTank", "Bigger Gauge", "magmaCap", "pow", 2, 10, "magma", 40, 4)
+up("magmaCash", "Magma Engine", "cash", "lin", 1, 40, "magma", 25, 1.58)
+up("machines", "Next Machine", "sugar", "pow", 3.5, 6, "sugar", 420, 60) -- REF: pads on the line, 420 sugar and up
+up("sugarBelt", "Line Speed", "sugar", "lin", 0.5, 40, "sugar", 15, 1.85) -- REF: Line Speed, Carry More, Quality
+up("sugarCarry", "Carry More", "sugar", "lin", 0.5, 40, "sugar", 30, 1.9)
+up("sugarQuality", "Quality", "sugar", "pow", 1.5, 25, "sugar", 60, 3.3)
 up("sugarCash", "Sugar Rush", "cash", "lin", 1, 40, "sugar", 30, 1.6)
 up("echoCount", "More Echoes", "echoCount", "flat", 1, 10, "echoes", 20, 2)
 up("echoValue", "Louder Echoes", "echoes", "lin", 0.5, 40, "echoes", 12, 1.35)
@@ -192,24 +192,24 @@ local function zone(id: string, name: string, cur: string, scale: number, side: 
 		table.insert(items, {
 			id = id .. i, name = n, odds = if i == 1 then 1 else math.floor(BASE_ODDS[i] * scale + 0.5), cash = BASE_CASH[i],
 			side = if i == 4 or i == 8 then side elseif i == 6 or i == 10 then "luck" else nil,
-			sideAmt = if i == 4 then 0.04 elseif i == 8 then 0.12 elseif i == 6 then 0.01 elseif i == 10 then 0.03 else 0,
+			sideAmt = if i == 4 then 0.04 elseif i == 8 then 0.12 elseif i == 6 then 0.003 elseif i == 10 then 0.007 else 0,
 		})
 	end
 	Config.Zones[id] = { id = id, name = name, cur = cur, items = items, base = base, k = 3, at = at, color = { 0, 0, 0 } }
 end
 zone("grotto", "Grotto Cargo", "cash", 1, "fuel", 0, 20, { "Driftwood", "Rope Coil", "Apple Crate", "Lamp Oil", "Copper Kettle", "Glowcap Jar", "Brass Compass", "Silver Bell", "Gilded Oar", "Starfish Idol" })
-zone("canyon", "Canyon Cargo", "cash", 1.3, "gems", 0, 120, { "Sandstone", "Clay Pot", "Cactus Fruit", "Amber Chip", "Painted Tile", "Desert Rose", "Sun Mask", "Ruby Flask", "Golden Scarab", "Sunstone" })
-zone("fossil", "Fossil Cargo", "gems", 1.6, "gems", 15, 0, { "Shell Print", "Ancient Coral", "Shark Tooth", "Trilobite", "Sea Urchin", "Whale Rib", "Plesiosaur Fin", "Ichthyosaur Skull", "Megalodon Jaw", "Sky Iron" })
-zone("reef", "Reef Cargo", "gems", 2, "bubbles", 150, 0, { "Kelp Bundle", "Sand Dollar", "Pink Coral", "Clam", "Sea Glass", "Blue Tang", "Coral Harp", "Nautilus", "Mermaid Comb", "Trident Shard" })
-zone("sunken", "Sunken Cargo", "bubbles", 2.5, "bubbles", 60, 0, { "Barnacle Plank", "Wine Bottle", "Anchor Chain", "Ship's Wheel", "Porthole", "Cannon", "Treasure Map", "Captain's Log", "Coin Chest", "Crown of Tides" })
-zone("frost", "Frost Cargo", "bubbles", 3, "fish", 1500, 0, { "Ice Block", "Wool Coat", "Sled Rope", "Frozen Herring", "Snow Globe", "Seal Charm", "Polar Lens", "Narwhal Horn", "Aurora Bottle", "Heart of Ice" })
-zone("icebound", "Icebound Cargo", "fish", 3.6, "fish", 2000, 0, { "Frozen Sail", "Whaler's Pipe", "Ice Pick", "Fur Chest", "Sextant", "Silver Harpoon", "Mammoth Tusk", "Lost Logbook", "Glacier Ruby", "Frozen Star" })
-zone("lantern", "Lantern Cargo", "fish", 4.2, "fish", 2e6, 0, { "Paper Lantern", "Tea Tin", "Silk Fan", "Koi Scale", "Lotus Bowl", "Jade Ring", "Moon Flute", "Dragon Kite", "Blossom Blade", "Emperor's Pearl" })
-zone("temple", "Temple Cargo", "pearls", 5, "fish", 40, 0, { "Incense Box", "Stone Fox", "Prayer Bell", "Ink Scroll", "Gold Leaf", "Tiger Mask", "Spirit Gong", "Crane Statue", "Temple Key", "Sleeping Dragon" })
-zone("cinder", "Cinder Cargo", "magma", 6, "magma", 60, 0, { "Pumice", "Ash Brick", "Iron Ingot", "Lava Lamp", "Fire Clay", "Fire Opal", "Ember Core", "Basalt Crown", "Phoenix Ash", "Molten Heart" })
-zone("obsidian", "Obsidian Cargo", "magma", 7, "magma", 5e4, 0, { "Black Glass", "Slag Heap", "Forge Tongs", "Smoky Quartz", "Obsidian Knife", "Magnet Stone", "Dark Mirror", "Volcano Egg", "Titan's Anvil", "Core of the World" })
-zone("candy", "Candy Cargo", "sugar", 8, "sugar", 150, 0, { "Toffee", "Jelly Bean", "Liquorice", "Sugar Cube", "Lollipop", "Candy Cane", "Fudge Bar", "Rock Candy", "Golden Wrapper", "Eternal Gobstone" }) -- REF: door at about 150 sugar
-zone("ghost", "Ghost Cargo", "echoes", 9, "echoes", 400, 0, { "Torn Sail", "Rusted Key", "Bone Dice", "Ghost Lantern", "Cursed Coin", "Widow's Veil", "Skull Goblet", "Siren's Mirror", "Black Pearl", "Captain's Soul" })
+zone("canyon", "Canyon Cargo", "cash", 1.5, "gems", 0, 120, { "Sandstone", "Clay Pot", "Cactus Fruit", "Amber Chip", "Painted Tile", "Desert Rose", "Sun Mask", "Ruby Flask", "Golden Scarab", "Sunstone" })
+zone("fossil", "Fossil Cargo", "gems", 2.5, "gems", 15, 0, { "Shell Print", "Ancient Coral", "Shark Tooth", "Trilobite", "Sea Urchin", "Whale Rib", "Plesiosaur Fin", "Ichthyosaur Skull", "Megalodon Jaw", "Sky Iron" })
+zone("reef", "Reef Cargo", "gems", 6, "bubbles", 150, 0, { "Kelp Bundle", "Sand Dollar", "Pink Coral", "Clam", "Sea Glass", "Blue Tang", "Coral Harp", "Nautilus", "Mermaid Comb", "Trident Shard" })
+zone("sunken", "Sunken Cargo", "bubbles", 12, "bubbles", 60, 0, { "Barnacle Plank", "Wine Bottle", "Anchor Chain", "Ship's Wheel", "Porthole", "Cannon", "Treasure Map", "Captain's Log", "Coin Chest", "Crown of Tides" })
+zone("frost", "Frost Cargo", "bubbles", 60, "fish", 1500, 0, { "Ice Block", "Wool Coat", "Sled Rope", "Frozen Herring", "Snow Globe", "Seal Charm", "Polar Lens", "Narwhal Horn", "Aurora Bottle", "Heart of Ice" })
+zone("icebound", "Icebound Cargo", "fish", 250, "fish", 2000, 0, { "Frozen Sail", "Whaler's Pipe", "Ice Pick", "Fur Chest", "Sextant", "Silver Harpoon", "Mammoth Tusk", "Lost Logbook", "Glacier Ruby", "Frozen Star" })
+zone("lantern", "Lantern Cargo", "fish", 500, "fish", 2e6, 0, { "Paper Lantern", "Tea Tin", "Silk Fan", "Koi Scale", "Lotus Bowl", "Jade Ring", "Moon Flute", "Dragon Kite", "Blossom Blade", "Emperor's Pearl" })
+zone("temple", "Temple Cargo", "pearls", 1200, "fish", 150, 0, { "Incense Box", "Stone Fox", "Prayer Bell", "Ink Scroll", "Gold Leaf", "Tiger Mask", "Spirit Gong", "Crane Statue", "Temple Key", "Sleeping Dragon" })
+zone("cinder", "Cinder Cargo", "magma", 3000, "magma", 60, 0, { "Pumice", "Ash Brick", "Iron Ingot", "Lava Lamp", "Fire Clay", "Fire Opal", "Ember Core", "Basalt Crown", "Phoenix Ash", "Molten Heart" })
+zone("obsidian", "Obsidian Cargo", "magma", 8000, "magma", 300000.0, 0, { "Black Glass", "Slag Heap", "Forge Tongs", "Smoky Quartz", "Obsidian Knife", "Magnet Stone", "Dark Mirror", "Volcano Egg", "Titan's Anvil", "Core of the World" })
+zone("candy", "Candy Cargo", "sugar", 12000, "sugar", 150, 0, { "Toffee", "Jelly Bean", "Liquorice", "Sugar Cube", "Lollipop", "Candy Cane", "Fudge Bar", "Rock Candy", "Golden Wrapper", "Eternal Gobstone" }) -- REF: door at about 150 sugar
+zone("ghost", "Ghost Cargo", "echoes", 20000, "echoes", 400, 0, { "Torn Sail", "Rusted Key", "Bone Dice", "Ghost Lantern", "Cursed Coin", "Widow's Veil", "Skull Goblet", "Siren's Mirror", "Black Pearl", "Captain's Soul" })
 -- per-zone upgrades, same three on every salvage board (REF: three columns)
 Config.ZoneUpgrades = {
 	{ key = "crates", name = "Bigger Hauls", kind = "flat", amt = 1, max = 10, unit = "crates" }, -- REF: about 11 crates per 0.5s
@@ -255,7 +255,7 @@ Config.RANK_TIME = 3 -- REF: 1.5s at max speed
 -- Three columns per chart (REF). Each row is bought after the tile below it in its column.
 export type Node = {
 	id: string, tree: string, col: number, row: number, name: string, stat: string, mult: number, flat: number?,
-	cur: string, at: number?, k: number?, cost: number?, voyage: number,
+	cur: string, at: number?, k: number?, cost: number?, voyage: number, piece: number?,
 }
 Config.Trees = {} :: { [string]: { id: string, rows: number, nodes: { Node } } }
 Config.TreeOrder = { "t1", "t2", "t3", "t4", "t5", "t6" }
@@ -281,7 +281,7 @@ end
 Config.Roman = roman
 -- spec per row: { col1, col2, col3 }, each "stat:mult:currency:price"; cash price is a multiple of the cash curve.
 -- walk and range tiles add flat studs. REF: teal owned, one multiplier per tile, roman numerals count across the game.
-local function tree(id: string, at0: number, at1: number, rows: { { string } }, voyageAt: (number) -> number)
+local function tree(id: string, at0: number, at1: number, rows: { { string } }, voyageAt: (number) -> number, pieceAt: ((number) -> number?)?)
 	local nodes = {}
 	for row, cols in rows do
 		for col, spec in cols do
@@ -290,7 +290,7 @@ local function tree(id: string, at0: number, at1: number, rows: { { string } }, 
 			count[stat] = (count[stat] or 0) + 1
 			local n: Node = {
 				id = `{id}_{row}_{col}`, tree = id, col = col, row = row, name = `{STAT_LABEL[stat] or stat} {roman(count[stat])}`,
-				stat = stat, mult = mult, cur = cur, voyage = voyageAt(row),
+				stat = stat, mult = mult, cur = cur, voyage = voyageAt(row), piece = pieceAt and pieceAt(row) or nil,
 			}
 			if stat == "walk" or stat == "range" then
 				n.flat, n.mult = mult, 1
@@ -326,15 +326,18 @@ tree("t2", 281, 345, { -- REF: More Cash XII x2, More Cargo V x1.5
 	{ "cash:2:bubbles:2500", "gems:3:gems:8e4", "rankLuck:1.5:bubbles:2000" },
 	{ "cash:2:cash:6", "bubbles:2:bubbles:5000", "luck:1.5:bubbles:7000" },
 }, function() return 2 end)
-tree("t3", 412, 474, { -- REF: More Cash XXIV x3, Cargo Luck x2, Shiny Chance I x1.25
-	{ "cash:2:cash:3", "fish:1.5:fish:300", "luck:1.25:bubbles:8000" },
-	{ "cash:2:fish:1200", "fish:2:fish:1500", "crates:1.5:cash:4" },
-	{ "cash:3:bubbles:2e4", "fishSpeed:1.25:fish:6000", "damage:1.25:fish:8000" },
-	{ "cash:2:fish:3e4", "fish:2:fish:2.5e4", "luck:2:cash:5" },
-	{ "cash:3:cash:5", "fishLuck:1.5:fish:1e5", "shiny:1.25:fish:8e4" },
-	{ "cash:3:fish:4e5", "fish:2:fish:3e5", "crates:1.5:fish:5e5" },
-	{ "cash:3:cash:6", "fishSpeed:1.25:fish:8e5", "walk:4:fish:1e6" },
-}, function() return 3 end)
+tree("t3", 412, 474, { -- REF: rows 1-7 are read from a clear screenshot (Rank Luck IV and Swift Feet sizes are guesses); row 8 is ours
+	{ "luck:2:cash:3", "cash:2:fish:300", "fish:2:bubbles:8000" },
+	{ "cash:2:fish:1200", "fishLuck:1.5:fish:1500", "fish:2:cash:4" },
+	{ "rankSpeed:1.25:bubbles:2e4", "crates:2:fish:6000", "cash:2.5:fish:8000" },
+	{ "cash:3:fish:8e4", "fishSpeed:1.25:fish:6e4", "fish:2:cash:5" },
+	{ "fish:3:cash:5", "cash:3:fish:4e5", "fishLuck:1.5:fish:4e5" },
+	{ "luck:2:fish:2e6", "cash:3:fish:2e6", "fish:2:fish:3e6" },
+	{ "rankLuck:1.5:cash:6", "cash:4:fish:8e6", "walk:4:fish:1e7" },
+	{ "luck:1.5:fish:3e7", "cash:3:fish:2e7", "shiny:1.25:fish:4e7" },
+}, function() return 3 end, function(row)
+	return if row == 8 then 500 else nil -- REF: "REACH PIECE 500 TO UNLOCK"
+end)
 tree("t4", 671, 730, { -- REF: More Magma II x1.5
 	{ "cash:2:cash:3", "magma:1.5:magma:400", "luck:1.25:magma:600" },
 	{ "cash:3:magma:3000", "magma:1.5:magma:4000", "crates:1.5:magma:7000" },
@@ -403,15 +406,15 @@ end
 -- hp = seconds of the player's cash rate at the time the price curve expects them there.
 export type Boss = { id: string, name: string, hpK: number, time: number, phases: { { string } }, stat: string?, color: { number }, stars: number, gap: number }
 Config.Bosses = {
-	golem = { id = "golem", name = "Wreck Golem", hpK = 4, time = 90, phases = { { "slam" } }, color = { 90, 150, 150 }, stars = 5, gap = 2.6 },
-	serpent = { id = "serpent", name = "Dune Serpent", hpK = 4, time = 90, phases = { { "line", "slam" } }, color = { 230, 170, 70 }, stars = 8, gap = 2.4 },
-	puffer = { id = "puffer", name = "Prickle the Puffer", hpK = 3, time = 90, phases = { { "wave", "slam" }, { "wave", "line" } }, color = { 230, 60, 60 }, stars = 4, gap = 2.2 }, -- REF: two phases, jumping
-	crab = { id = "crab", name = "Titan Crab", hpK = 4, time = 110, phases = { { "line", "slam" }, { "slam", "slam", "wave" } }, color = { 220, 60, 40 }, stars = 10, gap = 2.2 },
-	leviathan = { id = "leviathan", name = "Frost Leviathan", hpK = 4, time = 110, phases = { { "line", "wave" }, { "wave", "slam" } }, stat = "fish", color = { 150, 210, 255 }, stars = 12, gap = 2.1 }, -- REF: damage tied to fish
-	guardian = { id = "guardian", name = "Lantern Guardian", hpK = 4, time = 120, phases = { { "slam", "line" }, { "wave", "line" } }, color = { 255, 150, 180 }, stars = 14, gap = 2 },
-	wyrm = { id = "wyrm", name = "Magma Wyrm", hpK = 4, time = 120, phases = { { "line", "line" }, { "slam", "wave" }, { "line", "wave", "slam" } }, stat = "magma", color = { 255, 110, 40 }, stars = 16, gap = 1.9 },
-	kraken = { id = "kraken", name = "Gumdrop Kraken", hpK = 4, time = 120, phases = { { "slam", "slam" }, { "line", "wave" }, { "slam", "wave", "line" } }, stat = "sugar", color = { 255, 120, 200 }, stars = 18, gap = 1.8 },
-	captain = { id = "captain", name = "The Drowned Captain", hpK = 5, time = 150, phases = { { "line", "slam" }, { "wave", "line" }, { "wave", "slam", "line" } }, stat = "echoes", color = { 90, 255, 160 }, stars = 30, gap = 1.7 },
+	golem = { id = "golem", name = "Wreck Golem", hpK = 5, time = 90, phases = { { "slam" } }, color = { 90, 150, 150 }, stars = 5, gap = 2.6 },
+	serpent = { id = "serpent", name = "Dune Serpent", hpK = 8, time = 90, phases = { { "line", "slam" } }, color = { 230, 170, 70 }, stars = 8, gap = 2.4 },
+	puffer = { id = "puffer", name = "Prickle the Puffer", hpK = 3, time = 90, phases = { { "line", "wave" }, { "flood", "wave", "line" } }, color = { 230, 60, 60 }, stars = 4, gap = 2.2 }, -- REF: two phases, jumping
+	crab = { id = "crab", name = "Titan Crab", hpK = 40, time = 110, phases = { { "line", "slam" }, { "slam", "slam", "wave" } }, color = { 220, 60, 40 }, stars = 10, gap = 2.2 },
+	leviathan = { id = "leviathan", name = "Frost Leviathan", hpK = 25, time = 110, phases = { { "line", "wave" }, { "wave", "slam" } }, stat = "fish", color = { 150, 210, 255 }, stars = 12, gap = 2.1 }, -- REF: damage tied to fish
+	guardian = { id = "guardian", name = "Lantern Guardian", hpK = 50, time = 120, phases = { { "slam", "line" }, { "wave", "line" } }, color = { 255, 150, 180 }, stars = 14, gap = 2 },
+	wyrm = { id = "wyrm", name = "Magma Wyrm", hpK = 60, time = 120, phases = { { "line", "line" }, { "slam", "wave" }, { "line", "wave", "slam" } }, stat = "magma", color = { 255, 110, 40 }, stars = 16, gap = 1.9 },
+	kraken = { id = "kraken", name = "Gumdrop Kraken", hpK = 100, time = 120, phases = { { "slam", "slam" }, { "line", "wave" }, { "slam", "wave", "line" } }, stat = "sugar", color = { 255, 120, 200 }, stars = 18, gap = 1.8 },
+	captain = { id = "captain", name = "The Drowned Captain", hpK = 3000, time = 150, phases = { { "line", "slam" }, { "flood", "line" }, { "wave", "slam", "flood", "line" } }, stat = "echoes", color = { 90, 255, 160 }, stars = 30, gap = 1.7 },
 } :: { [string]: Boss }
 Config.BossOrder = { "golem", "serpent", "crab", "leviathan", "guardian", "wyrm", "kraken", "captain" }
 Config.DEN_COOLDOWN = 45 * 60 -- REF: 45 minute return timer
@@ -419,21 +422,22 @@ Config.HEARTS = 3
 
 -- Local currency needed before a region boss will fight you.
 Config.BossNeed = {
-	golem = nil, serpent = { cur = "gems", amount = 500 }, crab = { cur = "bubbles", amount = 1500 },
-	leviathan = { cur = "fish", amount = 1e5 }, guardian = { cur = "fish", amount = 1e8 },
-	wyrm = { cur = "magma", amount = 1e8 }, kraken = { cur = "sugar", amount = 3e14 }, captain = { cur = "echoes", amount = 5e11 },
+	golem = nil, serpent = { cur = "gems", amount = 500 }, crab = { cur = "bubbles", amount = 500 },
+	leviathan = { cur = "fish", amount = 1e5 }, guardian = { cur = "fish", amount = 1e9 },
+	wyrm = { cur = "magma", amount = 1e9 }, kraken = { cur = "sugar", amount = 3e14 }, captain = { cur = "echoes", amount = 5e11 },
 } :: { [string]: { cur: string, amount: number }? }
 
 -- ---------------------------------------------------------------- voyages (rebirths)
 Config.VOYAGE_PRICE = 6 -- each voyage also costs this multiple of the cash curve at the boss (REF: a cash price on the button)
-Config.Voyages = { -- REF: the first gives x1K cash, x3 fuel and opens region 2
-	{ cash = 1000, other = { fuel = 3 } },
-	{ cash = 300, other = { gems = 3, fuel = 2 } },
-	{ cash = 300, other = { bubbles = 3, gems = 2 } },
-	{ cash = 300, other = { fish = 3, bubbles = 2 } },
-	{ cash = 300, other = { fish = 5, luck = 1.5 } },
-	{ cash = 300, other = { magma = 4, luck = 1.5 } },
-	{ cash = 300, other = { fish = 3, luck = 1.5 } }, -- REF: rebirth 7 has no sugar bonus
+Config.Voyages = { -- REF: 1 = x1K, 6 = x100B, 7 = x1T, 8 = x10T cash; the first also gives x3 fuel. The rest are ours.
+	{ cash = 1e3, other = { fuel = 3 } },
+	{ cash = 1e5, other = { gems = 3, fuel = 2 } },
+	{ cash = 1e7, other = { bubbles = 3, gems = 2 } },
+	{ cash = 1e8, other = { fish = 3, bubbles = 2 } },
+	{ cash = 1e10, other = { fish = 5, luck = 1.25 } },
+	{ cash = 1e11, other = { magma = 4, luck = 1.25 } },
+	{ cash = 1e12, other = { fish = 3, luck = 1.25 } }, -- REF: rebirth 7 has no sugar bonus
+	{ cash = 1e13, other = { echoes = 4, luck = 1.25 } },
 } :: { { cash: number, other: { [string]: number } } }
 
 -- Echo rites: resets echoes, their board and wrecks only (REF: soul rites)
@@ -489,7 +493,7 @@ miles("Salvage", "shinies", "Find # shiny items", { 1, 10, 30, 60, 100 }, 2)
 miles("Fishing", "catches", "Catch # times", { 10, 200, 2000 }, 2)
 miles("Guardians", "bossWins", "Beat # guardians", { 1, 5, 12, 25 }, 3) -- REF: five and twelve bosses
 miles("Guardians", "denWins", "Beat Prickle # times", { 1, 3, 10 }, 3) -- REF: puffer three times
-miles("Voyage", "voyage", "Finish voyage #", { 1, 2, 3, 4, 5, 6, 7 }, 3)
+miles("Voyage", "voyage", "Finish voyage #", { 1, 2, 3, 4, 5, 6, 7, 8 }, 3)
 
 -- ---------------------------------------------------------------- fish
 Config.Fish = {
@@ -502,15 +506,15 @@ Config.PEARL_COST = 1000 -- fish for the first pearl; pearls = sqrt(fish / this)
 
 -- ---------------------------------------------------------------- pickup fields
 Config.Fields = {
-	fuel = { cur = "fuel", stat = "fuelCount", every = 1.2, value = 1, goldOdds = 20, goldMult = 10, auto = "autoFuel" },
+	fuel = { cur = "fuel", stat = "fuelCount", every = 0.4, value = 1, goldOdds = 20, goldMult = 10, auto = "autoFuel" },
 	gems = { cur = "gems", stat = "gemPlots", every = 8, value = 1, grid = true, goldOdds = 30, goldMult = 5, auto = "autoGems" },
-	echo = { cur = "echoes", stat = "echoCount", every = 1.5, value = 1, goldOdds = 25, goldMult = 10, auto = "none" },
+	echo = { cur = "echoes", stat = "echoCount", every = 0.4, value = 1, goldOdds = 25, goldMult = 10, auto = "none" },
 } :: { [string]: { cur: string, stat: string, every: number, value: number, grid: boolean?, goldOdds: number, goldMult: number, auto: string } }
 -- The forge fills a gauge; stand in the ring to collect it (REF). The works pays out nonstop.
 Config.FORGE_CAP = 480 -- REF: gauge "?/480" with one tower
 Config.FORGE_RATE = 2
 Config.FACTORY_RATE = 4 -- REF: "4 Sugar/sec" with the first machine
-Config.BUBBLE_RATE = 0.5 -- per second per den level after the first Puffer win
+Config.BUBBLE_RATE = 1 -- per second per den level after the first Puffer win
 Config.DEN_BUBBLES = 120 -- seconds of bubbles paid per win
 
 Config.StatBase = {

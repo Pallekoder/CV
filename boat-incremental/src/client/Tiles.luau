@@ -114,7 +114,7 @@ function Tiles.start(Ctx: any)
 			t.price.TextColor3 = l.text
 		end
 		-- a row waiting for a voyage says so; a row waiting for the tile below shows its price
-		Kit.put(t.price, "Text", if look == "owned" then "OWNED" elseif n.voyage > Ctx.state.voyage then `🔒 Voyage {n.voyage}` else (if look == "locked" then "🔒 " else "") .. Kit.neat(Kit.money(n.cur, price)))
+		Kit.put(t.price, "Text", if look == "owned" then "OWNED" elseif n.voyage > Ctx.state.voyage then `🔒 Voyage {n.voyage}` elseif n.piece and Ctx.state.maxPiece < n.piece then `🔒 Reach passage {n.piece}` else (if look == "locked" then "🔒 " else "") .. Kit.neat(Kit.money(n.cur, price)))
 	end
 
 	watch("TreeTile", function(part)
